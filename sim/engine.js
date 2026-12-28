@@ -32,7 +32,7 @@ const kw=(g,s,u,k)=>{if(u.cond&&g.att===u)return 0;const id=u.d.id;
 /* Vader, Might of the Empire: Raid 1 for units that cost 3 or more, deployed or not */
 const raid=(g,s,u)=>u.d.raid+u.rd+(!u.lead&&u.d.c>=3&&g.P[s].D.L.id=='HMW_007'?1:0)+g.P[s].fort;
 function uval(g,s,u){const w=pw(g,s,u),h=rem(u);if(h<=0)return 0;let v=1+w*1.15+Math.min(h,9)*.8+u.sh*1.7+u.d.raid*.7+u.d.rest*.7;
- if(kw(g,s,u,'sentinel'))v+=.8;if(u.d.k.overwhelm)v+=.4;if(u.d.k.saboteur)v+=.4;if(u.cond)v*=.45;if(u.lock)v*=.25;if(u.debt)v*=.25;
+ if(kw(g,s,u,'sentinel'))v+=.8;if(u.d.k.overwhelm)v+=.4;if(u.d.k.saboteur)v+=.4;if(u.cond)v*=.45;if(u.lock)v=v*.25-(u.lock==2?4:0);/* Shadow of Stygeon Prime also hurts its controller's base every round */if(u.debt)v*=.25;
  const id=u.d.id;v+=(EV[id]||0)+u.rd*.7+u.rs*.7+u.sb*.4;if(id=='HMW_066')v+=nf(g,s)*.7;if(!u.ex)v+=.4+w*.12;return v}
 const EV={LAW_173:.8,LAW_174:1,LOF_130:.8,HMW_045:1,HMW_062:.8,JTL_237:3.5,JTL_240:1.5,ASH_146:1,HMW_115:.6,LAW_037:1.6,IC27_026:2,JTL_151:1,JTL_250:1.5,SEC_148:1,IC27_151:.7,JTL_162:1.5,ASH_153:1,HMW_044:.6,IC27_124:3,LAW_101:2,LAW_224:1.5,HMW_111:0,SEC_133:.8,IC27_102:.5,ASH_179:1,IC27_035:1,HMW_056:1,LOF_200:1.5,SEC_051:1.5};
 // ---- effects
@@ -181,15 +181,8 @@ function acts(g){const s=g.cur,p=g.P[s],e=E(s),L=[];const m=p.rd+p.cr,tx=tax(g,s
 function side(g,s){const p=g.P[s];let v=p.hp*1.25;if(p.hp<15)v-=(15-p.hp)*W.low;let atk=0;for(const u of p.us){v+=uval(g,s,u);atk+=u.lock||u.np?0:pw(g,s,u)}v+=p.hand.length*W.hand+p.res*1.6+p.rd*.08+p.cr*1.3+p.fort*4+(p.F.HMW_070||0)*4+(p.F.HMW_112||0)*2.5+(p.F.HMW_271||0)*3+(p.F.HMW_206||0)*2.6+(p.F.HMW_172||0)*4+(p.F.HMW_081||0)*4.5;if(!p.dep)v+=p.lex?0:.35;return[v,atk]}
 const W={hand:3,low:.9,race:.9};
 function score(g,s){if(g.win>=0)return g.win==s?1e4:-1e4;const[a,aa]=side(g,s),[b,ba]=side(g,E(s));let v=a-b;const oh=g.P[E(s)].hp,mh=g.P[s].hp;v+=W.race*5*Math.min(1.5,aa/Math.max(1,oh))-W.race*7*Math.min(1.5,ba/Math.max(1,mh));return v}
-/* The score after the opponent's strongest attack, judged from the board alone: their hand is never used */
-function reply(g,s,m){const e=E(s),q=g.P[e];if(g.win>=0||q.done)return m;g.cur=e;const L=[];
- q.us.forEach((u,i)=>{if(!u.ex)for(const t of targets(g,e,u))L.push([avalue(g,e,u,t),i,t?g.P[s].us.indexOf(t):-1])});if(L.length>REPLIES)L.sort((x,y)=>y[0]-x[0]);
- for(let i=0;i<L.length&&i<REPLIES;i++){const c=clone(g),sd=seed;apply(c,{k:'atk',u:L[i][1],t:L[i][2]});seed=sd;m=Math.min(m,score(c,s))}return m}
-const TOP=4,REPLIES=3; // how many of its own actions, and of the opponent's attacks, get the second look
-function choose(g){const s=g.cur,L=acts(g);if(L.length==1)return L[0];const b0=score(g,s),R=[];for(const a of L){if(a.k=='pass'||a.k=='init'){R.push({a,v:b0,x:a.k=='init'?.25:0});continue}
-  const c=clone(g);const sd=seed;apply(c,a);seed=sd;if(!c.bad)R.push({a,c,v:score(c,s),x:a.k=='atk'||a.k=='lead'?.5:0})}
- R.sort((x,y)=>y.v+y.x-x.v-x.x);if(R.length<2||R[0].v>5e3)return R[0].a;
- let b=null,bv=-1e9;for(const r of R.slice(0,TOP)){const v=reply(r.c||clone(g),s,r.v)+r.x;if(v>bv){bv=v;b=r.a}}return b}
+function choose(g){const s=g.cur,L=acts(g);if(L.length==1)return L[0];const b0=score(g,s);let b=null,bv=-1e9;for(const a of L){if(a.k=='pass'){if(b0>bv){bv=b0;b=a}continue}if(a.k=='init'){if(b0+.25>bv){bv=b0+.25;b=a}continue}
+  const c=clone(g);const sd=seed;apply(c,a);seed=sd;if(c.bad)continue;let v=score(c,s);if(a.k=='atk'||a.k=='lead')v+=.5;if(v>bv){bv=v;b=a}}return b}
 function resource(g,s,n){const p=g.P[s];while(n--&&p.hand.length){const cap=Math.max(7,p.D.mx);if(p.res>=cap||(p.res>=6&&p.hand.length<=1))return;const cnt={};p.hand.forEach(c=>cnt[c.id]=(cnt[c.id]||0)+1);let b=0,bv=1e9;p.hand.forEach((c,i)=>{const k=p.D.cost[c.id],r=p.res+1;let v=k<=r+1?5+k*.25:5-(k-r-1)*1.1;if(cnt[c.id]>1&&c.u)v-=2;if(c.t!='Unit'&&r<=2)v-=.8;if(k<=2&&r<=2)v+=2;if(k<=2&&r>=6)v-=1.5;if(v<bv){bv=v;b=i}});rput(p,p.hand.splice(b,1)[0])}}
 function game(A,B,first,sd,log){seed=sd;const P=[A,B].map(D=>{const dk=[...D.main];const sh=a=>{for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}};sh(dk);const p={D,hp:D.B.h,hand:dk.splice(-6),deck:dk,disc:[],res:0,rd:0,cr:0,us:[],dep:0,ep:0,pl:NOU,lex:0,fort:0,F:{},gun:0,done:0,vindi:0};
   if(!p.hand.some(c=>c.t=='Unit'&&D.cost[c.id]<=3)||p.hand.filter(c=>D.cost[c.id]<=3).length<2){p.deck.push(...p.hand);sh(p.deck);p.hand=p.deck.splice(-6)}return p});
