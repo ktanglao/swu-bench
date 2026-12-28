@@ -6,14 +6,15 @@ Card art is loaded live from swu-db.com. Decks are saved in your own browser.
 
 ## What's on the page
 
-- **Home:** choose a deck. Newest changes come first, with each deck's simulated and tournament win rate, matchups and how many of its cards you own. Your saved and unsaved decks are listed with the recommended ones.
+- **Home:** choose a deck. Newest changes come first, each showing one win rate. Tap a deck for its tournament result, matchups, card list and how many of its cards you own. Your saved and unsaved decks are listed with the recommended ones.
 - **Background:** a starfield drawn on a canvas (`sky` in `index.html`). Stars follow scrolling, touch, the mouse and phone tilt, stretch when you scroll fast, and jump when a deck opens. The planet and moon behind them are painted once by the page, with no image files. The animation slows down at rest, stops in a hidden tab, and stays still when the device asks for reduced motion.
-- **Deck:** its win rates, how to play it and matchups, then three views: the whole deck, full-width cards, and (on phones) an editable list. **Mark cards I own** lets you tap cards to set your count.
+- **Deck:** its win rates, how to play it and matchups, then three views: the whole deck, full-width cards, and (on phones) an editable list. **Find cards** searches the pool and adds to the deck, and **Mark owned** lets you tap cards to set your count.
 - **Shopping list:** what you still need for any mix of decks, with art and Amazon and TCGplayer searches.
-- **Cards you own:** mark None, 1, 2 or 3+ on any card, in the full-width view or a card's details. This is saved in your browser; copy it to another device from Import / export.
-- **Meta:** the ten most played leaders, how each works, how to beat it, and which recommended decks do best against it (`META` in `index.html`).
-- **Active deck:** the strip above the tabs shows the deck that Deck, Cards and the shopping list work on. Tap Switch to change it.
-- **Rig and Cards:** build around one unit, and search the card pool.
+- **Add cards:** build your collection by typing a card's set number or tapping through a set. Any count up to 999 works, and an empty box means not marked. It's saved in your browser; copy it to another device from the same page.
+- **Planned: Scan cards.** The button is a placeholder. The scanner will replace `scan()` in `index.html` and call `bump(id, 1)` for each card it recognises, with an id such as `HMW_024`.
+- **Meta:** the ten most played leaders, how each works, how to beat it, and which recommended decks do best against it (`META` in `index.html`). It also charts every recommended deck's simulated win rate.
+- **Active deck:** the strip above the tabs shows the deck that Deck, the shopping list and your odds on Meta work on. On phones it folds away while you scroll down. Tap Switch to change it.
+- **Rig builder:** build around one unit. It opens from the Deck page.
 
 Tap any win percentage to see how it was worked out.
 
