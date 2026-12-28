@@ -41,7 +41,7 @@ Nearly all clicks go through one `document` click listener that reads `data-*` a
 
 ## Main state
 
-- `S`: the active deck, `{name,fmt,leader,base,main,side,star,carrier,ups,sid,at,from,by,user,sim}`. `main` and `side` map card id to count. `sid` links it to a saved deck, `at` is when its cards last changed.
+- `S`: the active deck, `{name,fmt,leader,base,main,side,star,carrier,ups,sid,at,from,by,user,sim,leader2}`. `main` and `side` map card id to count. `sid` links it to a saved deck, `at` is when its cards last changed.
 - `saved`: saved decks by id. `dirty()` is true when `S` differs from its saved copy.
 - `PRE`: the 19 recommended decks, with `SIM`, `NOTE`, `CHANGED` and `ROUGH` keyed by deck name. `allDecks()` merges `S`, `saved` and `PRE`, minus deleted ones in `HID`.
 - `OWN`: card id to count owned. Missing means "not marked"; 0 means "none". Use `own(id)`, `setOwn(id,n)` and `bump(id,n)`. Reprints share one id, resolved through `by[id].id`.
@@ -77,6 +77,20 @@ Cards in a deck with a `user` are set aside: `free(id,sid)` is the count owned m
 ## Quick guide
 
 `STEPS` returns the guide's steps as `[title, text, button, action, done]`. It opens on the first step not done. When a feature it mentions changes, update the step.
+
+## Formats
+
+`fmt` is `P` (Premier), `E` (Eternal) or `T` (Twin Suns). `twin()` is true for Twin Suns, which changes these:
+
+- Two leaders, `leader` and `leader2`. `two(a,b)` checks they differ and don't mix Heroism and Villainy; `mate()` suggests one. Both leaders' aspects count for costs.
+- One copy of each card (`cap(c)`) and 80 cards or more (`minDeck()`). Switching a deck to Twin Suns takes out extra copies, as one undo step.
+- No win rates, simulated or real, because those are for two-player Premier.
+
+Home shows one format at a time (`data-fm`), with the rules in `twinTop()`. Decks in use are listed for both formats.
+
+## Links
+
+`fromLink()` reads `#add=HMW_024.3,LAW_081.2` (card id and count) and `#deck=` followed by the deck as base64url JSON, which can include `user`. Both ask before adding anything. They're how someone outside the site can hand over a scanned list or a deck.
 
 ## Shared inventory
 
@@ -116,6 +130,7 @@ Setup in the Firebase console: Google enabled under Authentication, `ktanglao.gi
 | `swu-hid` | Recommended decks deleted in this browser |
 | `swu-mode` | Deck view: grid, full or list |
 | `swu-set` | Last set chosen on Add cards |
+| `swu-format` | Format chosen on Home: `P` or `T` |
 | `swu-guide` | `hidden` once the quick guide is dismissed |
 
 ## Testing
