@@ -17,7 +17,7 @@ Card art is loaded live from swu-db.com. Decks and card counts are saved in your
 - **Deleting a deck:** open its row on Home and tap Delete deck. Your own decks are gone for good, for the whole group if you're signed in. Recommended decks are only hidden in that browser (`swu-hid`), and a button at the bottom of Home brings them back.
 - **Add cards:** build your collection by typing a card's set number or tapping through a set. Any count up to 999 works, and an empty box means not marked. When signed out it's saved in your browser; copy it to another device from the same page.
 - **Shared inventory:** sign in with Google on Add cards. Everyone in the group sees and edits the same counts and saved decks. History lists recent changes and can undo them. Only accounts on the group's list get in.
-- **Who's using it:** pick Kyle, Nigel or Zyan on a deck. Its cards are set aside, so other decks and the shopping list count them as taken.
+- **Who's using it:** pick Kyle, Nigel or Zyan on a deck. Its cards are set aside, so other decks and the shopping list count them as taken. Each person can have up to three standard and three Twin Suns decks.
 - **Scan cards:** take one photo of up to about 35 cards, overlapped so the top third of each shows. The site reads the names on your device and lists them to check before adding. The first scan downloads about 30 MB.
 - **Meta:** the ten most played leaders, how each works, how to beat it, and which recommended decks do best against it (`META` in `index.html`). It also charts every recommended deck's simulated win rate.
 - **Active deck:** the strip above the tabs shows the deck that Deck, the shopping list and your odds on Meta work on. On phones it folds away while you scroll down. Tap Switch to change it.
