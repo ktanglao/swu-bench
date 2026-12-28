@@ -1,0 +1,19 @@
+// Access rules for the shared inventory. Paste into Firebase console > Firestore Database > Rules, with the
+// group's real Google addresses in lower case, then Publish. Don't commit real addresses: this repo is public.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function inGroup() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in [
+          'first@example.com',
+          'second@example.com',
+          'third@example.com'
+        ];
+    }
+    match /shared/cards { allow read, write: if inGroup(); }
+    match /decks/{id}   { allow read, write: if inGroup(); }
+    match /log/{id}     { allow read, create: if inGroup(); }
+  }
+}

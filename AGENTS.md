@@ -1,0 +1,103 @@
+# Working on swu-bench
+
+Read this first. It describes how the site works now, not its history. What a visitor sees is in [README.md](README.md); the simulator is in [sim/README.md](sim/README.md).
+
+## Rules
+
+1. **Update the docs in the same commit as the change.** Edit `AGENTS.md`, `README.md` and `sim/README.md` so they describe the new behavior. Replace outdated text; don't add change notes beside it.
+2. **Run `node check-docs.js` before every push.** It fails when these docs and the code disagree on storage keys, views, functions, sets, people or deck counts. It can't judge wording, so reread the parts you touched.
+3. Commit as the repo owner. Messages describe the change only, with no tool names, signatures or co-author lines.
+4. The site is mostly used on phones. Check 390px wide first, then 1280px, with no sideways scrolling.
+5. Never commit the group's email addresses, a service account key or any password. The repo is public.
+6. Tournament numbers need a source and a date. Mark simulated numbers as simulated.
+
+## Layout of the repo
+
+| Path | Contents |
+| --- | --- |
+| `index.html` | The whole site: styles, markup, card data (`window.CARDS`) and script. No build step |
+| `sim/` | The deck simulator, run with Node |
+| `firestore.rules` | Template of the database access rules, with placeholder emails. The live rules are in the Firebase console |
+| `check-docs.js` | Compares these docs with the code |
+
+GitHub Pages publishes `main` at <https://ktanglao.github.io/swu-bench>, usually within two minutes of a push. To work locally, run `python3 -m http.server` and open `localhost`. Don't open the file directly: Google sign-in won't work and Chromium can lose saved data on reload.
+
+## Views
+
+`view(name)` sets `body[data-view]`, and the CSS shows the matching section.
+
+| View | Drawn by | Notes |
+| --- | --- | --- |
+| `browse` | `browse()`, `deckRow()` | Home: the deck list |
+| `meta` | `meta()`, `capCol()` | Data in `META`, `MLIST`, `FOES`, `MIX` |
+| `deck` | `draw()`, `drawSum()`, `drawFull()` | The active deck |
+| `add` | `addv()`, `adGrid()`, `adNo()`, `shPane()` | Collection, sign-in and history |
+| `cards` | `drawPool()` | Card search, opened from Deck. Scrolls to the pool on desktop |
+| `shop` | `shop()` | Shopping list |
+| `rig` | `drawRig()` | Build around one unit, phones only as its own view |
+
+Nearly all clicks go through one `document` click listener that reads `data-*` attributes, then button ids. Dialogs use `open(html)`.
+
+## Main state
+
+- `S`: the active deck, `{name,fmt,leader,base,main,side,star,carrier,ups,sid,at,from,by,user}`. `main` and `side` map card id to count. `sid` links it to a saved deck, `at` is when its cards last changed.
+- `saved`: saved decks by id. `dirty()` is true when `S` differs from its saved copy.
+- `PRE`: the 19 recommended decks, with `SIM`, `NOTE`, `CHANGED` and `ROUGH` keyed by deck name. `allDecks()` merges `S`, `saved` and `PRE`, minus deleted ones in `HID`.
+- `OWN`: card id to count owned. Missing means "not marked"; 0 means "none". Use `own(id)`, `setOwn(id,n)` and `bump(id,n)`. Reprints share one id, resolved through `by[id].id`.
+- `undo`: a stack of `[S, OWN]` pairs. Call `snap()` before a change.
+
+`sim/cards.js` evaluates the text from `const D=(leader` to `const ROLES=`, so keep that order and don't put page code between them.
+
+## Who is using a deck
+
+`PEOPLE` lists the names in the "Who's using it" dropdown: Kyle, Nigel and Zyan. The choice is stored as `user` on the saved deck by `setUser(key,name)`. Choosing someone on a recommended deck saves a copy first.
+
+Cards in a deck with a `user` are set aside: `free(id,sid)` is the count owned minus copies in other decks in use. `tally(d)`, the shopping list and the "enough for this deck" notes use `free`, not `own`. Changing `user` doesn't change `at`.
+
+## Shared inventory
+
+One group shares one pile through Firebase project `swu-tanglao`: Google sign-in plus Firestore, loaded from gstatic. The values in `FB` are public by design; the rules control access.
+
+| Document | Contents |
+| --- | --- |
+| `shared/cards` | `{n: {cardId: count}}`, the whole inventory |
+| `decks/{id}` | `{json}`, a saved deck as text |
+| `log/{id}` | `{at, who, d}`, where `d` is JSON of card id to change |
+
+- `sh.st` is the connection state: `out`, `wait`, `in`, `denied`, `off` or `again`.
+- `signIn()` sets `swu-in` and reloads. `IN` is fixed for the life of the page, and picks the shared storage keys.
+- `join()` connects and listens. It's ready once both cards and decks have come from the server.
+- `sendCards()` sends the difference between `OWN` and `BASE` (the last server state) as increments, so simultaneous adds both count. Typed numbers (`exact`) are sent as they are.
+- `gotCards()` keeps unsent changes on top of incoming ones and adjusts the `undo` stack, so undo reverts only your own changes.
+- `sendDeck(id)` writes or deletes a deck. `todo` holds decks not confirmed yet.
+- `gotDecks()` refreshes the open deck. If someone else changed a deck you're editing, yours becomes a separate copy.
+- `bring()` runs after the first sign-in. It shares this browser's saved decks and asks before adding its cards.
+- `history()` lists the last 30 changes, and `revert()` undoes one for everyone.
+
+Setup in the Firebase console: Google enabled under Authentication, `ktanglao.github.io` in its authorized domains, a Firestore database in production mode, and `firestore.rules` published with the group's addresses. To add a person, add their address to the live rules, and their name to `PEOPLE`.
+
+## Browser storage
+
+| Key | Contents |
+| --- | --- |
+| `swu-bench` | The active deck |
+| `swu-own` | Card counts when signed out |
+| `swu-decks` | Saved decks when signed out |
+| `swu-in` | `1` when signed in |
+| `swu-own-s` | Shared counts and last server state, `{o,b}` |
+| `swu-decks-s` | Copy of the shared decks |
+| `swu-todo` | Shared decks still to be sent |
+| `swu-who` | First name shown in the history |
+| `swu-brought`, `swu-brought-decks` | `1` once this browser's cards or decks were offered to the group |
+| `swu-hid` | Recommended decks deleted in this browser |
+| `swu-mode` | Deck view: grid, full or list |
+| `swu-set` | Last set chosen on Add cards |
+
+## Testing
+
+There's no test suite in the repo. Use a headless browser, and replace the three `firebasejs` modules with stand-ins to simulate several people. Check signing in, two people adding the same card, undo, a deck deleted while open, and an account outside the group. After changing the simulator or `PRE`, run `node sim/run.js --write`.
+
+## Planned
+
+- **Scan cards:** `scan()` is a placeholder. The scanner should call `bump(id,1)` for each card it recognizes, with an id such as `HMW_024`.
+- **Simulating decks on the site:** the engine is plain JavaScript and could run in a web worker. The obstacle is coverage: it models the cards in the current decks, about 28 of 285 Premier events, and would misjudge other decks. See `sim/README.md`.

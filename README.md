@@ -2,7 +2,9 @@
 
 A Star Wars: Unlimited deck builder for Villainy and Voltron decks. It is a single static page (`index.html`) with no build step.
 
-Card art is loaded live from swu-db.com. Decks are saved in your own browser.
+Card art is loaded live from swu-db.com. Decks and card counts are saved in your own browser, or shared with a group after signing in with Google.
+
+**Changing this site?** Start with [AGENTS.md](AGENTS.md), which explains how it works. Update the docs in the same commit, and run `node check-docs.js` before pushing.
 
 ## What's on the page
 
@@ -10,9 +12,11 @@ Card art is loaded live from swu-db.com. Decks are saved in your own browser.
 - **Background:** a starfield drawn on a canvas (`sky` in `index.html`). Stars follow scrolling, touch, the mouse and phone tilt, stretch when you scroll fast, and jump when a deck opens. The planet and moon behind them are painted once by the page, with no image files. The animation slows down at rest, stops in a hidden tab, and stays still when the device asks for reduced motion.
 - **Deck:** its win rates, how to play it and matchups, then three views: the whole deck, full-width cards, and (on phones) an editable list. **Find cards** searches the pool and adds to the deck, and **Mark owned** lets you tap cards to set your count.
 - **Shopping list:** what you still need for any mix of decks, with art and Amazon and TCGplayer searches.
-- **Deleting a deck:** open its row on Home and tap Delete deck. Your own decks are gone for good. Recommended decks are only hidden in that browser (`swu-hid`), and a button at the bottom of Home brings them back.
-- **Add cards:** build your collection by typing a card's set number or tapping through a set. Any count up to 999 works, and an empty box means not marked. It's saved in your browser; copy it to another device from the same page.
-- **Planned: Scan cards.** The button is a placeholder. The scanner will replace `scan()` in `index.html` and call `bump(id, 1)` for each card it recognises, with an id such as `HMW_024`.
+- **Deleting a deck:** open its row on Home and tap Delete deck. Your own decks are gone for good, for the whole group if you're signed in. Recommended decks are only hidden in that browser (`swu-hid`), and a button at the bottom of Home brings them back.
+- **Add cards:** build your collection by typing a card's set number or tapping through a set. Any count up to 999 works, and an empty box means not marked. When signed out it's saved in your browser; copy it to another device from the same page.
+- **Shared inventory:** sign in with Google on Add cards. Everyone in the group sees and edits the same counts and saved decks. History lists recent changes and can undo them. Only accounts on the group's list get in.
+- **Who's using it:** pick Kyle, Nigel or Zyan on a deck. Its cards are set aside, so other decks and the shopping list count them as taken.
+- **Scan cards:** a placeholder for a camera scanner that isn't built yet.
 - **Meta:** the ten most played leaders, how each works, how to beat it, and which recommended decks do best against it (`META` in `index.html`). It also charts every recommended deck's simulated win rate.
 - **Active deck:** the strip above the tabs shows the deck that Deck, the shopping list and your odds on Meta work on. On phones it folds away while you scroll down. Tap Switch to change it.
 - **Rig builder:** build around one unit. It opens from the Deck page.
