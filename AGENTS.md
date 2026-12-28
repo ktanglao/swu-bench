@@ -16,6 +16,7 @@ Read this first. It describes how the site works now, not its history. What a vi
 | Path | Contents |
 | --- | --- |
 | `index.html` | The whole site: styles, markup, card data (`window.CARDS`) and script. No build step |
+| `scan.js`, `scan-worker.js` | Card scanning, loaded the first time someone scans |
 | `sim/` | The deck simulator, run with Node |
 | `firestore.rules` | Template of the database access rules, with placeholder emails. The live rules are in the Firebase console |
 | `check-docs.js` | Compares these docs with the code |
@@ -61,6 +62,17 @@ Cards in a deck with a `user` are set aside: `free(id,sid)` is the count owned m
 - The result is stored on the deck as `sim`: `{k,r,n,un,at}`. `k` is `stamp(deck)`, so an edited deck drops its old result. `r` holds the eight win rates and the average. `un` lists cards the engine doesn't fully know.
 - `scoreOf(deck)` gives the numbers for lists: from `SIM` when the deck matches its recommended list, otherwise from `sim`.
 - `weakSim(R,deck)` is true when over 35% of the cards are unknown. The site then hides the percentage.
+
+## Scanning cards
+
+`scan()` opens the camera or photo picker. `scanRead(file)` shows progress, `scanShow()` lists what was found, and `scanAdd()` adds it as one undo step. Nothing is added before the person confirms.
+
+- `scan-worker.js` finds and reads every line of text with PaddleOCR's PP-OCRv4 models on ONNX Runtime. Both come from jsDelivr at pinned versions, about 30 MB on first use. Photos never leave the device.
+- `scan.js` works out which lines are card names. It matches them against `C`, using the UNIT, EVENT, UPGRADE, LEADER or BASE label at the top of each card for position and scale. Distances are in reference pixels, on a card 565 wide.
+- Upgrades print their name twice, so a name with the card's trait right under it and no type label above is dropped.
+- When several cards share a name, the subtitle decides. If it can't be read, `hits[].ids` has more than one id and the person picks.
+- Measured on 14 made-up photos of 14 real cards, December 28, 2026: every name was read in all of them. Up to 36 cards a photo, subtitles were also read. At 50, about a quarter needed a choice. Not yet measured on real phone photos.
+- For a new card layout, check the `LABEL` table in `scan.js`.
 
 ## Quick guide
 
@@ -112,5 +124,4 @@ There's no test suite in the repo. Use a headless browser, and replace the three
 
 ## Planned
 
-- **Scan cards:** `scan()` is a placeholder. The scanner should call `bump(id,1)` for each card it recognizes, with an id such as `HMW_024`.
 - **Teach the simulator more cards:** it models about 28 of 285 Premier events, so most new decks score as rough. Steps are in `sim/README.md`.

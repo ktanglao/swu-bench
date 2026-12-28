@@ -17,7 +17,7 @@ Card art is loaded live from swu-db.com. Decks and card counts are saved in your
 - **Add cards:** build your collection by typing a card's set number or tapping through a set. Any count up to 999 works, and an empty box means not marked. When signed out it's saved in your browser; copy it to another device from the same page.
 - **Shared inventory:** sign in with Google on Add cards. Everyone in the group sees and edits the same counts and saved decks. History lists recent changes and can undo them. Only accounts on the group's list get in.
 - **Who's using it:** pick Kyle, Nigel or Zyan on a deck. Its cards are set aside, so other decks and the shopping list count them as taken.
-- **Scan cards:** a placeholder for a camera scanner that isn't built yet.
+- **Scan cards:** take one photo of up to about 35 cards, overlapped so the top third of each shows. The site reads the names on your device and lists them to check before adding. The first scan downloads about 30 MB.
 - **Meta:** the ten most played leaders, how each works, how to beat it, and which recommended decks do best against it (`META` in `index.html`). It also charts every recommended deck's simulated win rate.
 - **Active deck:** the strip above the tabs shows the deck that Deck, the shopping list and your odds on Meta work on. On phones it folds away while you scroll down. Tap Switch to change it.
 - **Rig builder:** build around one unit. It opens from the Deck page.
@@ -39,4 +39,5 @@ Follows the LSU Libraries [Palefire](https://github.com/lsulibraries/palefire) t
 ## Credits
 
 - Card data is adapted from [SWU-Organizer](https://github.com/MattyGroch/SWU-Organizer), copyright 2025 Matt Grochocinski, under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Noncommercial use only.
+- Card scanning uses [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) models (Apache 2.0), packaged by [Guten OCR](https://github.com/gutenye/ocr) (MIT), on [ONNX Runtime](https://onnxruntime.ai) (MIT).
 - Unofficial fan tool. Star Wars: Unlimited belongs to Lucasfilm and Fantasy Flight Games. Reveals, count-ups and chart animations play once per visit and are off when the device asks for reduced motion.

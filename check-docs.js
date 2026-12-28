@@ -1,5 +1,5 @@
 // Fails when the docs and the code disagree. Run before every push: node check-docs.js
-const fs=require('fs'),read=f=>fs.readFileSync(__dirname+'/'+f,'utf8'),h=read('index.html'),a=read('AGENTS.md'),bad=[];
+const fs=require('fs'),read=f=>fs.readFileSync(__dirname+'/'+f,'utf8'),h=read('index.html')+read('scan.js'),a=read('AGENTS.md'),bad=[];
 const {PRE}=require('./sim/cards.js'),need=(ok,msg)=>ok||bad.push(msg),uniq=(s,re)=>[...new Set([...s.matchAll(re)].map(m=>m[1]))];
 // storage keys, both ways
 const keys=uniq(h,/['"](swu-[a-z-]+)['"]/g).filter(k=>k!='swu-tanglao'),table=a.slice(a.indexOf('## Browser storage'),a.indexOf('## Testing')),doc=uniq(table,/`(swu-[a-z-]+)`/g);
