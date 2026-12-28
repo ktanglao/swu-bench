@@ -8,9 +8,12 @@ Card art is loaded live from swu-db.com. Decks are saved in your own browser.
 
 - **Home:** choose a deck. Newest changes come first, with each deck's simulated and tournament win rate, matchups and how many of its cards you own. Your saved and unsaved decks are listed with the recommended ones.
 - **Background:** a starfield drawn on a canvas (`sky` in `index.html`). Stars follow scrolling, touch, the mouse and phone tilt, stretch when you scroll fast, and jump when a deck opens. The planet and moon behind them are painted once by the page, with no image files. The animation slows down at rest, stops in a hidden tab, and stays still when the device asks for reduced motion.
-- **Deck:** switch between the whole deck on one screen and full-width cards you scroll through.
+- **Deck:** its win rates, how to play it and matchups, then three views: the whole deck, full-width cards, and (on phones) an editable list. **Mark cards I own** lets you tap cards to set your count.
+- **Shopping list:** what you still need for any mix of decks, with art and Amazon and TCGplayer searches.
 - **Cards you own:** mark None, 1, 2 or 3+ on any card, in the full-width view or a card's details. This is saved in your browser; copy it to another device from Import / export.
-- **Rig, Cards, List:** build around one unit, search the card pool, and edit the list.
+- **Meta:** the ten most played leaders, how each works, how to beat it, and which recommended decks do best against it (`META` in `index.html`).
+- **Active deck:** the strip above the tabs shows the deck that Deck, Cards and the shopping list work on. Tap Switch to change it.
+- **Rig and Cards:** build around one unit, and search the card pool.
 
 ## Simulated win rates
 
