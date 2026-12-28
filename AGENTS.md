@@ -51,7 +51,7 @@ Nearly all clicks go through one `document` click listener that reads `data-*` a
 
 ## Who is using a deck
 
-`PEOPLE` lists the names in the "Who's using it" dropdown: Kyle, Nigel and Zyan. The choice is stored as `user` on the saved deck by `setUser(key,name)`. Choosing someone on a recommended deck saves a copy first. Home lists these decks at the top, and `giver(name)` picks a deck for someone without one.
+`PEOPLE` lists the names in the "Who's using it" dropdown: Kyle, Nigel and Zyan. The choice is stored as `user` on the saved deck by `setUser(key,name)`. Choosing someone on a recommended deck saves a copy first. Home lists these decks at the top, and leaves them out of the list below unless a filter is on, and `giver(name)` picks a deck for someone without one.
 
 Cards in a deck with a `user` are set aside: `free(id,sid)` is the count owned minus copies in other decks in use. `tally(d)`, the shopping list and the "enough for this deck" notes use `free`, not `own`. Changing `user` doesn't change `at`.
 
