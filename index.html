@@ -35,7 +35,7 @@ header .w{padding-block:24px 20px;display:grid;gap:18px}header h1{font-size:clam
 #pv{position:fixed;z-index:20;width:320px;pointer-events:none;box-shadow:0 10px 40px rgb(0 0 0/.6)}#pv.wide{width:440px}
 @media(max-width:640px){#lbart .th{width:100%}#lbart{width:100%}#lbart button{flex:1}.pick{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pick label:first-child{grid-column:1/-1}}
 </style>
-<div id="bar"><div class="w mono"><button data-view="browse">Home</button><i>/</i><span id="crumb"></span></div></div>
+<div id="bar"><div class="w mono"><button data-view="browse">Home</button><i>/</i><span id="crumb"></span><button id="b-tilt" hidden>Tilt stars</button></div></div>
 <header><div class="w">
 <div class="top"><h1 id="title">Villainy Voltron bench</h1><div class="row"><button id="b-undo">Undo</button><button id="b-decks">Home</button><button id="b-io">Import / export</button><button id="b-save" class="main">Save</button></div></div>
 </div></header>
@@ -197,8 +197,11 @@ body[data-mode=full] .fc .pic{margin-inline:-12px;width:calc(100% + 24px);max-wi
 @media(prefers-reduced-transparency:reduce){#bar,#jump,#nav{background:var(--bg)!important;backdrop-filter:none;-webkit-backdrop-filter:none}}
 /* home: full dark image, deck picker */
 .mono,.maker{font-weight:700}
-#bgi{--w:.6;position:fixed;inset:0 0 auto;height:100vh;height:100lvh;overflow:hidden;pointer-events:none;z-index:-1}
-#bgi img{position:absolute;max-width:none;filter:grayscale(1) brightness(.43) contrast(1.12);opacity:.64}#bgi::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:var(--w)}
+#bgi{--sy:0;position:fixed;inset:0 0 auto;height:100vh;height:100lvh;overflow:hidden;pointer-events:none;z-index:-1;background:linear-gradient(#1d1b21,#242126 60%,#272429)}
+#bgi>*{position:absolute;display:block}#sky{inset:0;width:100%;height:100%;transition:opacity .8s}body:not([data-view=browse]) #sky{opacity:.6}
+.neb{inset:-30% -20%;background:radial-gradient(42% 26% at 74% 22%,rgb(143 125 168/.24),transparent),radial-gradient(38% 24% at 18% 46%,rgb(86 110 160/.17),transparent),radial-gradient(46% 20% at 62% 82%,rgb(242 220 155/.065),transparent);translate:0 calc(var(--sy)*-14%)}
+.orb{width:min(150vw,1100px);aspect-ratio:1;left:46%;top:44%;border-radius:50%;background:radial-gradient(circle at 32% 26%,#4b4553 0,#332f38 24%,#242127 46%,#1c1a1f 68%);box-shadow:inset 3px 3px 14px rgb(212 201 220/.24),-6px -6px 60px rgb(143 125 168/.12);translate:0 calc(var(--sy)*-46%);transition:opacity .8s}body:not([data-view=browse]) .orb{opacity:.45}
+body:not([data-view=browse]) #b-tilt{display:none!important}#b-tilt{margin-left:auto!important;color:var(--accent)!important}
 body[data-view=browse] #bar{background:rgb(36 33 38/.5)}body{position:relative}#browse{position:relative;z-index:1;padding-top:0!important}
 #browse h1{font-size:clamp(44px,30px + 4vw,84px);line-height:.95;letter-spacing:-.04em;color:var(--accent);margin:14px 0 20px}
 .eye{display:flex;align-items:center;gap:14px;color:var(--accent)!important;padding-top:clamp(36px,8vh,96px)}.eye i{width:32px;height:1px;background:var(--accent);flex:none}.eye span:last-child{color:var(--soft)}
@@ -216,9 +219,9 @@ body[data-view=browse] #bar{background:rgb(36 33 38/.5)}body{position:relative}#
 .sp{display:flex;align-items:flex-end;gap:3px;height:26px;width:76px;flex:none}.sp i{flex:1;height:calc(var(--v)*1%);min-height:2px;background:var(--idle);transform-origin:bottom}.sp i.hi{background:var(--accent)}#browse .dk summary{justify-content:flex-start}#browse .dk summary::after{margin-left:auto}#browse .dk summary>span:last-of-type{line-height:1.35}
 .more2{padding-bottom:16px;display:grid;gap:14px;font-size:15px}.more2 .mu{padding:0}
 /* reveals: only while html.anim is set by the script */
-@keyframes rise{from{transform:translateY(105%)}}@keyframes in{from{opacity:0;transform:translateY(16px)}}@keyframes grow{from{transform:scaleY(0)}}@keyframes draw{from{transform:scaleX(0)}}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}}@keyframes bg{from{opacity:0;transform:scale(1.12)}}@keyframes pulse{50%{box-shadow:0 0 0 5px rgb(47 138 76/.25)}}
+@keyframes rise{from{transform:translateY(105%)}}@keyframes in{from{opacity:0;transform:translateY(16px)}}@keyframes grow{from{transform:scaleY(0)}}@keyframes draw{from{transform:scaleX(0)}}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}}@keyframes bgf{from{opacity:0}}@keyframes pulse{50%{box-shadow:0 0 0 5px rgb(47 138 76/.25)}}
 #browse h1 span{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}#browse h1 em{font-style:normal;display:inline-block}
-.anim #bgi img{animation:bg 1.8s var(--ease) both}.anim #browse h1 em{animation:rise .8s var(--ease) both;animation-delay:calc(var(--i)*32ms + .15s)}.anim .eye i{animation:draw .7s var(--ease) .1s both;transform-origin:left}.anim .eye span,.anim .now,.anim .bf,.anim .how{animation:in .7s var(--ease) both}.anim .now{animation-delay:.45s}
+.anim .orb,.anim .neb{animation:bgf 1.8s ease both}.anim #browse h1 em{animation:rise .8s var(--ease) both;animation-delay:calc(var(--i)*32ms + .15s)}.anim .eye i{animation:draw .7s var(--ease) .1s both;transform-origin:left}.anim .eye span,.anim .now,.anim .bf,.anim .how{animation:in .7s var(--ease) both}.anim .now{animation-delay:.45s}
 .anim .tiles button{animation:in .6s var(--ease) both;animation-delay:calc(var(--i)*80ms + .55s)}.anim .gr i{animation:grow .8s var(--ease) both;animation-delay:calc(var(--i)*35ms + .9s)}
 .anim .wait>*{opacity:0}.anim .seen>*{animation:in .6s var(--ease) both}.anim .seen .pf{animation:wipe .8s var(--ease) .1s both}.anim .seen .sp i{animation:grow .6s var(--ease) both;animation-delay:calc(var(--i)*45ms + .3s)}
 .tag::before{animation:pulse 2.4s ease-in-out infinite}details[open] .mu .bar i{animation:draw .8s var(--ease) both;animation-delay:calc(var(--i)*50ms);transform-origin:left}details[open] .more2{animation:in .4s var(--ease)}
@@ -226,7 +229,7 @@ body[data-view=browse] #bar{background:rgb(36 33 38/.5)}body{position:relative}#
 #browse :is(.tiles .maker,.gr .maker,.eye span:last-child),.gr .cols::before{color:#d6d3d9}
 @media(max-width:700px){.eye{padding-top:22px}#browse h1{margin:10px 0 14px}.now{gap:6px 12px}.now button{min-height:36px}.now button::after{bottom:4px}.tiles{margin:14px 0 8px}.tiles button{min-height:80px;padding:9px 8px}.gr{margin:16px 0 12px}.gr .cols{height:84px}.gr .cap2{min-height:44px}.bf{margin-bottom:18px}.bf select{display:none}}
 </style>
-<div id="bgi" aria-hidden="true"></div>
+<div id="bgi" aria-hidden="true"><i class="neb"></i><i class="orb"></i><canvas id="sky"></canvas></div>
 <nav id="nav" aria-label="Sections"><button data-view="browse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Home</button><button data-view="deck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11v14H4zM8 7V3h12v14h-5"/></svg>Deck</button><button data-view="rig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v9H5zM7 12v4h10v-4M9 16v4h6v-4"/></svg>Rig</button><button data-view="cards"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Cards</button><button data-view="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h2M3 12h2M3 18h2"/></svg>List</button></nav>
 <dialog id="dlg" tabindex="-1"></dialog><div id="toast" role="status" hidden></div>
 <script>window.CARDS=[
@@ -2946,13 +2949,41 @@ function reveal(){io2?.disconnect();const go=!played&&!calm.matches&&'Intersecti
  document.querySelectorAll('.tiles [data-cu]').forEach((e,i)=>{e.textContent='0'+e.dataset.suf;setTimeout(()=>countUp(e),600+i*80)});
  io2=new IntersectionObserver(es=>{let k=0;for(const e of es)if(e.isIntersecting){io2.unobserve(e.target);const el=e.target;setTimeout(()=>{el.classList.remove('wait');el.classList.add('seen');el.querySelectorAll('.nums [data-cu]').forEach(countUp)},k++*90)}},{rootMargin:'0px 0px -6% 0px'});
  document.querySelectorAll('.dk').forEach(e=>{e.classList.add('wait');io2.observe(e)})}
-/* the newest deck's base art fills the first screen: only the scene inside the card's frame */
-function backdrop(c){const box=$('bgi'),im=box.firstChild||box.appendChild(new Image);im.alt='';im.referrerPolicy='no-referrer';if(!art||!c)return;if(im.dataset.for!=c.id){im.dataset.for=c.id;im.onerror=()=>im.remove();im.src=url(c)}
- const W=box.clientWidth,V=box.clientHeight,H=V*(calm.matches?1:1.22);if(!W)return;const x=.078,y=.172,w=.844,h=.675,k=Math.max(W/w,H/h*1.396);im.style.width=k+'px';im.style.left=W/2-(x+w/2)*k+'px';im.style.top=H/2-(y+h/2)*k/1.396+'px';drift()}
-let bgc;addEventListener('resize',()=>bgc&&backdrop(bgc));
-/* the image drifts up a little over the length of the page, and dims once you scroll into the list */
-let bgf;function drift(){bgf=0;const box=$('bgi'),im=box.firstChild,home=document.body.dataset.view=='browse',m=document.documentElement.scrollHeight-innerHeight,y=Math.max(0,scrollY);box.style.setProperty('--w',home?(.12+.36*Math.min(1,y/420)).toFixed(3):.6);if(im)im.style.translate=calm.matches?'':`0 ${(-.22*box.clientHeight*(m>0?Math.min(1,y/m):0)).toFixed(1)}px`}
-addEventListener('scroll',()=>{bgf||=requestAnimationFrame(drift)},{passive:true});
+/* starfield behind every page: depth layers follow scrolling, touch and tilt; fast moves stretch the stars */
+const sky=(()=>{const cv=$('sky'),g=cv.getContext('2d'),box=$('bgi'),TAU=Math.PI*2;let W=0,H=0,stars=[],sparks=[],raf=0,last=0,vy=0,y0=scrollY,travel=0,warp=0,tx=0,ty=0,gx=0,gy=0,px=-1,py=-1,near=0,shot=null,next=7,busy=0;
+ const COL=['248,247,249','248,247,249','212,201,220','242,220,155','170,188,226'],wrap=(v,n)=>((v%n)+n)%n;
+ function size(){const w=box.clientWidth,h=box.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w||w==W&&h==H)return;W=w;H=h;cv.width=w*d;cv.height=h*d;g.setTransform(d,0,0,d,0,0);const n=Math.min(420,Math.round(w*h/1700));while(stars.length<n){const k=Math.random(),z=.12+.88*k*k*k;stars.push({x:Math.random(),y:Math.random(),z,r:.6+z*1.2,a:.45+.5*Math.random(),p:Math.random()*TAU,s:.5+Math.random()*1.6,c:COL[Math.random()*COL.length|0]})}stars.length=n}
+ function place(s,t){return[wrap(s.x*W+t*3*s.z+tx*s.z*46,W+40)-20,wrap(s.y*H-travel*s.z*.42+ty*s.z*46,H+40)-20]}
+ function frame(ms){raf=0;const t=ms/1000,dt=Math.min(.05,last?t-last:.016);last=t;
+  const y=scrollY,dy=y-y0;y0=y;travel+=dy;vy+=(dy/Math.max(dt,.008)-vy)*Math.min(1,dt*9);if(Math.abs(vy)<4)vy=0;warp*=Math.exp(-dt*2.1);if(warp<.01)warp=0;tx+=(gx-tx)*Math.min(1,dt*4);ty+=(gy-ty)*Math.min(1,dt*4);near+=((px>=0?1:0)-near)*Math.min(1,dt*5);
+  const m=document.documentElement.scrollHeight-innerHeight;box.style.setProperty('--sy',m>0?Math.min(1,Math.max(0,y/m)).toFixed(4):0);
+  g.clearRect(0,0,W,H);g.lineCap='round';const cx=W/2,cy=H*.4;
+  for(const s of stars){let[x,Y]=place(s,t),ux=0,uy=0;
+   if(warp){const k=warp*warp*(1.2+s.z*3.4);ux=(x-cx)*k;uy=(Y-cy)*k;s.x+=ux*dt/W;s.y+=uy*dt/H;if(x<-10||x>W+10||Y<-10||Y>H+10){const a=Math.random()*TAU,d=20+Math.random()*W*.3;s.x+=(cx+Math.cos(a)*d-x)/W;s.y+=(cy+Math.sin(a)*d-Y)/H;continue}}
+   let al=s.a*(.72+.28*Math.sin(t*s.s+s.p)),rr=s.r;
+   if(near>.02){const ax=x-px,ay=Y-py,q=ax*ax+ay*ay;if(q<16900){const f=(1-Math.sqrt(q)/130)*near;x+=ax*f*.35;Y+=ay*f*.35;al=Math.min(1,al+f*.5);rr+=f*.7}}
+   const lx=ux*.07,ly=uy*.07-vy*s.z*.028,L=Math.hypot(lx,ly);
+   if(L>2){const c=L>150?150/L:1;g.strokeStyle=`rgba(${s.c},${al*.8})`;g.lineWidth=rr*1.25;g.beginPath();g.moveTo(x,Y);g.lineTo(x-lx*c,Y-ly*c);g.stroke()}
+   else{g.fillStyle=`rgba(${s.c},${al})`;g.beginPath();g.arc(x,Y,rr,0,TAU);g.fill()}}
+  /* a shooting star now and then */
+  if(!shot&&t>next){shot={x:Math.random()*W*.7,y:Math.random()*H*.35,vx:380+Math.random()*260,vy:150+Math.random()*120,l:0};next=t+9+Math.random()*12}
+  if(shot){shot.l+=dt;shot.x+=shot.vx*dt;shot.y+=shot.vy*dt;const a=Math.max(0,Math.sin(Math.min(1,shot.l/.9)*Math.PI)),e=g.createLinearGradient(shot.x,shot.y,shot.x-shot.vx*.2,shot.y-shot.vy*.2);e.addColorStop(0,`rgba(248,247,249,${a*.9})`);e.addColorStop(1,'rgba(242,220,155,0)');g.strokeStyle=e;g.lineWidth=1.6;g.beginPath();g.moveTo(shot.x,shot.y);g.lineTo(shot.x-shot.vx*.2,shot.y-shot.vy*.2);g.stroke();if(shot.l>.9)shot=null}
+  /* sparks from a tap */
+  sparks=sparks.filter(p=>(p.l-=dt)>0);for(const p of sparks){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.965;p.vy*=.965;g.fillStyle=`rgba(${p.c},${Math.min(1,p.l*1.6)})`;g.beginPath();g.arc(p.x,p.y,p.r,0,TAU);g.fill()}
+  busy=vy||warp||shot||sparks.length||Math.abs((px>=0?1:0)-near)>.02||Math.abs(gx-tx)+Math.abs(gy-ty)>.004;loop()}
+ /* full speed while something moves, about 20 frames a second for the twinkle at rest */
+ let idle=0;function loop(now){if(document.hidden||calm.matches||raf)return;clearTimeout(idle);if(busy||now)raf=requestAnimationFrame(frame);else idle=setTimeout(()=>{raf=raf||requestAnimationFrame(frame)},50)}
+ const wake=()=>loop(1);
+ function still(){size();raf=0;if(!W)return;g.clearRect(0,0,W,H);for(const s of stars){const[x,y]=place(s,0);g.fillStyle=`rgba(${s.c},${s.a})`;g.beginPath();g.arc(x,y,s.r,0,TAU);g.fill()}}
+ const go=()=>{cancelAnimationFrame(raf);raf=0;clearTimeout(idle);last=0;if(calm.matches)still();else{size();wake()}};
+ addEventListener('scroll',wake,{passive:true});addEventListener('resize',go);document.addEventListener('visibilitychange',()=>{if(!document.hidden){y0=scrollY;go()}});calm.addEventListener?.('change',go);
+ addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(e.pointerType=='mouse'){gx=-(px/W-.5)*1.1;gy=-(py/H-.5)*1.1}wake()},{passive:true});
+ addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;if(!calm.matches)for(let i=0;i<12;i++){const a=Math.random()*TAU,v=50+Math.random()*190;sparks.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.35+Math.random()*.55,r:.6+Math.random()*1.3,c:COL[Math.random()*COL.length|0]})}wake()},{passive:true});
+ for(const n of['pointerup','pointercancel','pointerleave'])addEventListener(n,e=>{if(e.pointerType!='mouse'||n=='pointerleave')px=-1;wake()},{passive:true});document.addEventListener('mouseleave',()=>{px=-1;gx=gy=0;wake()});
+ /* tilt: measured from however the phone is being held, easing back to centre */
+ let b0=null,c0=null;function tilt(e){if(e.beta==null)return;if(b0==null){b0=e.beta;c0=e.gamma}b0+=(e.beta-b0)*.008;c0+=(e.gamma-c0)*.008;const f=v=>Math.max(-1.6,Math.min(1.6,v/16));gx=f(e.gamma-c0);gy=f(e.beta-b0);wake()}
+ const D=window.DeviceOrientationEvent,bt=$('b-tilt'),touch=matchMedia('(pointer:coarse)').matches;if(D&&touch&&!calm.matches){if(D.requestPermission){bt.hidden=false;bt.onclick=()=>D.requestPermission().then(a=>{if(a=='granted'){addEventListener('deviceorientation',tilt);bt.hidden=true;toast('Tilt your phone to move the stars')}else toast('Motion access is off for this site in Safari')},()=>toast('This browser didn’t allow motion access'))}else addEventListener('deviceorientation',tilt)}
+ go();return{jump(n=1){if(!calm.matches){warp=Math.max(warp,n);wake()}}}})();
 function capCol(){const D=allDecks().filter(x=>x.m).sort((a,b)=>b.m[8]-a.m[8]),x=D.find(x=>x.i==B.col)||D[0];document.querySelectorAll('[data-col]').forEach(b=>{const o=+b.dataset.col==x.i;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});$('colcap').innerHTML=`<span>${esc(x.d.name)}, ${low(x.m[8],x.d)?'under 5':x.m[8]}% sim wins${ROUGH.includes(x.d.name)?' (rough)':''}</span><button ${x.go}>Open</button>`}
 function deckRow(x,k){const{d,m}=x,t=tally(d),ro=[...needs(d)].filter(([i])=>rot(by[i])).reduce((a,e)=>a+e[1],0),rg=ROUGH.includes(d.name),L=by[d.leader],o=m?FOES.map((f,j)=>[f,m[j]]).sort((a,b)=>b[1]-a[1]):[];
  return`<article class="dk"><p class="no"><i>${String(k+1).padStart(2,'0')}</i>${when(x.at)}<b>${x.kind}</b></p>
@@ -2970,9 +3001,9 @@ function browse(){$('crumb').textContent='Choose a deck';const A=allDecks(),top=
 <div id="blist">${L.map(deckRow).join('')||`<p>${B.f=='mine'?'You haven’t saved a deck yet. Open one, change it and press Save.':'No deck fits that. Tap “All” to see every deck.'}</p>`}</div>
 <div class="row" style="margin-top:40px"><button data-pre="new">Start an empty deck</button></div>
 <details class="how"><summary>How to read the win rates</summary><div><p><b>Sim win %</b> comes from 2,000 practice games against each of eight popular decks, averaged by how often those decks show up in tournaments. Use it to compare decks, not to predict your own results.</p><p>The simulator thinks one move ahead and leaves out a few card effects. It overrates Boba (70% here, 53.8% in tournaments) and Sidious (54% here, 46.4% in tournaments), and underrates red Hemlock (47–48% here, 53.0% in tournaments).</p><p><b>Rough</b> decks, striped in the chart, rely on upgrades or a fortress base, which it plays badly. Expect those to do better in your hands than the number suggests.</p><p><b>Event win %</b> is the win rate of that leader and base in real events, from <a href="https://swumetastats.com/meta/tierlist">SWU Meta Stats</a>, December 28, 2026. Tournament lists come from <a href="https://tcgcontender.com/swu/meta">TCG Contender</a>, and the Cookeville list from <a href="https://www.swumetastats.com/decklists/4cd0d353-4c41-4e21-97b2-b52500d3f8f9">SWU Meta Stats</a>.</p></div></details>`;
- capCol();bgc=by[top.d.base];backdrop(bgc);$('bsort').value=B.sort;$('bsort').onchange=e=>{B.sort=e.target.value;browse()};reveal()}
+ capCol();$('bsort').value=B.sort;$('bsort').onchange=e=>{B.sort=e.target.value;browse()};reveal()}
 function drawGlance(){$('title').textContent=S.name||'Untitled deck';if(document.body.dataset.view!='browse')$('crumb').textContent=S.name||'Untitled deck';const o={Unit:0,Upgrade:1,Event:2},l=z=>Object.entries(S[z]).map(([i,n])=>[by[i],n]).sort((a,b)=>o[a[0].t]-o[b[0].t]||cost(a[0])-cost(b[0])||a[0].n.localeCompare(b[0].n));
- $('lb').innerHTML=[by[S.leader],by[S.base]].filter(Boolean).map(c=>tile(c)).join('')+`<div class="sumy">${[['Cards',sum(S.main)],...['Unit','Upgrade','Event'].map(t=>[t+'s',l('main').filter(e=>e[0].t==t).reduce((a,e)=>a+e[1],0)])].map(([a,b])=>`<p><span>${a}</span><b>${b}</b></p>`).join('')}</div>`;$('wall').innerHTML=[...l('main').map(([c,n])=>tile(c,n)),...l('side').map(([c,n])=>tile(c,n,1))].join('')||'<p class="empty" style="grid-column:1/-1">Your cards will show here as you add them from the pool.</p>';drawFull();drawOwn();fitWall();if(document.body.dataset.view!='browse'){bgc=by[S.base];backdrop(bgc)}}
+ $('lb').innerHTML=[by[S.leader],by[S.base]].filter(Boolean).map(c=>tile(c)).join('')+`<div class="sumy">${[['Cards',sum(S.main)],...['Unit','Upgrade','Event'].map(t=>[t+'s',l('main').filter(e=>e[0].t==t).reduce((a,e)=>a+e[1],0)])].map(([a,b])=>`<p><span>${a}</span><b>${b}</b></p>`).join('')}</div>`;$('wall').innerHTML=[...l('main').map(([c,n])=>tile(c,n)),...l('side').map(([c,n])=>tile(c,n,1))].join('')||'<p class="empty" style="grid-column:1/-1">Your cards will show here as you add them from the pool.</p>';drawFull();drawOwn();fitWall()}
 /* biggest tile size that keeps the whole deck on the first screen */
 function fitWall(){const w=$('wall'),n=w.querySelectorAll('.gt').length;if(!n){w.style.setProperty('--n',1);w.style.setProperty('--tw','1fr');return}
  const W=w.clientWidth;if(!W)return;const nav=innerWidth<=700?$('nav').offsetHeight:0,g=parseFloat(getComputedStyle(w).columnGap)||6,H=Math.max(240,innerHeight-(w.getBoundingClientRect().top+scrollY)-16-nav),min=innerWidth<700?62:84;let c=1,t=W;
@@ -3011,7 +3042,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   case'f-fit':case'f-vil':case'f-rot':case'f-own':F[b.id.slice(2)]=!F[b.id.slice(2)];lim=48;chips();drawPool();break;case'z-main':case'z-side':zone=b.id.slice(2);drawPool();drawDeck();break;
   case'h-new':{const p=Object.entries(S.main).flatMap(([i,n])=>Array(n).fill(i));for(let i=p.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}hand={p,shown:p.slice(0,6)};drawDeck();break}case'h-next':hand.shown=hand.p.slice(0,hand.shown.length+2);drawDeck()}});
 dlg.addEventListener('click',e=>{if(e.target==dlg)dlg.close()});
-const at={};function view(v){const was=document.body.dataset.view;at[was]=scrollY;document.body.dataset.view=v;document.querySelectorAll('#nav button').forEach(b=>{const o=b.dataset.view==v;b.className=o?'on':'';b.setAttribute('aria-current',o)});if(v=='cards')tab('pool');if(v=='list')tab('deck');if(v=='browse')browse();else{$('crumb').textContent=S?.name||'';bgc=by[S?.base];backdrop(bgc)}if(v=='deck')fitWall();if(innerWidth<=700||v=='browse'||was=='browse')scrollTo(0,at[v]||0);drift()}
+const at={};function view(v){const was=document.body.dataset.view;at[was]=scrollY;document.body.dataset.view=v;document.querySelectorAll('#nav button').forEach(b=>{const o=b.dataset.view==v;b.className=o?'on':'';b.setAttribute('aria-current',o)});if(v=='cards')tab('pool');if(v=='list')tab('deck');if(v=='browse')browse();else $('crumb').textContent=S?.name||'';if(v=='deck')fitWall();if(innerWidth<=700||v=='browse'||was=='browse')scrollTo(0,at[v]||0);if(!was)sky.jump(1.25);else if(was!=v&&(was=='browse'||v=='browse'))sky.jump(.85)}
 function tab(t){for(const s of['pool','deck'])$(s).classList.toggle('show',s==t);document.querySelectorAll('[data-tab]').forEach(b=>b.className=b.dataset.tab==t?'on':'')}
 for(const k of['leader','base','fmt'])$(k).onchange=e=>act(()=>S[k]=e.target.value);
 $('carrier').onchange=e=>act(()=>S.carrier=e.target.value);$('dname').onchange=e=>act(()=>S.name=e.target.value);

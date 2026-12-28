@@ -6,7 +6,8 @@ Card art is loaded live from swu-db.com. Decks are saved in your own browser.
 
 ## What's on the page
 
-- **Home:** choose a deck. Newest changes come first, with each deck's simulated and tournament win rate, matchups and how many of its cards you own. Your saved and unsaved decks are listed with the recommended ones. The background is the location art from the newest deck's base, or from the open deck's base on the other pages. It stays in place and drifts slowly as you scroll.
+- **Home:** choose a deck. Newest changes come first, with each deck's simulated and tournament win rate, matchups and how many of its cards you own. Your saved and unsaved decks are listed with the recommended ones.
+- **Background:** a starfield drawn on a canvas (`sky` in `index.html`). Stars follow scrolling, touch, the mouse and phone tilt, stretch when you scroll fast, and jump when a deck opens. It slows down at rest, stops in a hidden tab, and stays still when the device asks for reduced motion.
 - **Deck:** switch between the whole deck on one screen and full-width cards you scroll through.
 - **Cards you own:** mark None, 1, 2 or 3+ on any card, in the full-width view or a card's details. This is saved in your browser; copy it to another device from Import / export.
 - **Rig, Cards, List:** build around one unit, search the card pool, and edit the list.
