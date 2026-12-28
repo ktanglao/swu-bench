@@ -8,7 +8,7 @@ Card art is loaded live from swu-db.com. Decks and card counts are saved in your
 
 ## What's on the page
 
-- **Home:** choose a deck. Newest changes come first, each showing one win rate. Tap a deck for its tournament result, matchups, card list and how many of its cards you own. Your saved and unsaved decks are listed with the recommended ones.
+- **Home:** the decks people are using come first, with a Choose button for anyone without one. A quick guide walks through signing in, adding cards, picking decks and shopping; hide it, or bring it back from the bottom of the page. Below is every deck, newest changes first, each showing one win rate. Tap a deck for its tournament result, matchups, card list and how many of its cards you own.
 - **Background:** a starfield drawn on a canvas (`sky` in `index.html`). Stars follow scrolling, touch, the mouse and phone tilt, stretch when you scroll fast, and jump when a deck opens. The planet and moon behind them are painted once by the page, with no image files. The animation slows down at rest, stops in a hidden tab, and stays still when the device asks for reduced motion.
 - **Deck:** its win rates, how to play it and matchups, then three views: the whole deck, full-width cards, and (on phones) an editable list. **Find cards** searches the pool and adds to the deck, and **Mark owned** lets you tap cards to set your count.
 - **Shopping list:** what you still need for any mix of decks, with art and Amazon and TCGplayer searches.

@@ -28,7 +28,7 @@ GitHub Pages publishes `main` at <https://ktanglao.github.io/swu-bench>, usually
 
 | View | Drawn by | Notes |
 | --- | --- | --- |
-| `browse` | `browse()`, `deckRow()` | Home: the deck list |
+| `browse` | `browse()`, `usedNow()`, `guide()`, `deckRow()` | Home: decks in use, quick guide, then every deck |
 | `meta` | `meta()`, `capCol()` | Data in `META`, `MLIST`, `FOES`, `MIX` |
 | `deck` | `draw()`, `drawSum()`, `drawFull()` | The active deck |
 | `add` | `addv()`, `adGrid()`, `adNo()`, `shPane()` | Collection, sign-in and history |
@@ -50,9 +50,13 @@ Nearly all clicks go through one `document` click listener that reads `data-*` a
 
 ## Who is using a deck
 
-`PEOPLE` lists the names in the "Who's using it" dropdown: Kyle, Nigel and Zyan. The choice is stored as `user` on the saved deck by `setUser(key,name)`. Choosing someone on a recommended deck saves a copy first.
+`PEOPLE` lists the names in the "Who's using it" dropdown: Kyle, Nigel and Zyan. The choice is stored as `user` on the saved deck by `setUser(key,name)`. Choosing someone on a recommended deck saves a copy first. Home lists these decks at the top, and `giver(name)` picks a deck for someone without one.
 
 Cards in a deck with a `user` are set aside: `free(id,sid)` is the count owned minus copies in other decks in use. `tally(d)`, the shopping list and the "enough for this deck" notes use `free`, not `own`. Changing `user` doesn't change `at`.
+
+## Quick guide
+
+`STEPS` returns the guide's steps as `[title, text, button, action, done]`. It opens on the first step not done. When a feature it mentions changes, update the step.
 
 ## Shared inventory
 
@@ -92,6 +96,7 @@ Setup in the Firebase console: Google enabled under Authentication, `ktanglao.gi
 | `swu-hid` | Recommended decks deleted in this browser |
 | `swu-mode` | Deck view: grid, full or list |
 | `swu-set` | Last set chosen on Add cards |
+| `swu-guide` | `hidden` once the quick guide is dismissed |
 
 ## Testing
 
