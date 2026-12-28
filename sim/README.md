@@ -56,7 +56,7 @@ Last run: December 28, 2026. 18 decks, 2,000 games per matchup, about 3 minutes 
 
 ## Adding or changing a deck
 
-1. Edit `PRE` in `../index.html`, and add a one-line description to `NOTE`.
+1. Edit `PRE` in `../index.html`, add a one-line description to `NOTE`, and set the time in `CHANGED`.
 2. Check each new card has its effect in `engine.js`: `PLAY` (when played), `ATK` (on attack), `DIE` (when defeated), `EVT` (events), `UPG` (upgrades for enemies), `ATT` and `attach` (upgrades for your units), `FT` and `fortify` (base upgrades). Keywords are read from the card text. A unit with no entry plays as its stats and keywords; an event with no entry will stop the run with an error.
 3. New leaders need their action in `acts` and `apply`, and any attack effect in `ATK`.
 4. Run `node sim/trace.js` on it to check the plays look sensible, then `node sim/run.js --write`.
