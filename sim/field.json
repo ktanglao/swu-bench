@@ -1,0 +1,10 @@
+[
+ {"key":"Mace","name":"Mace Windu","share":6.7},
+ {"key":"Lando","name":"Lando","share":6.9},
+ {"key":"HemRed","name":"Hemlock, red","share":6.2,"real":53.0,"site":"Hemlock red, Cookeville winner"},
+ {"key":"Boba","name":"Boba Fett","share":3.7,"real":53.8,"site":"Boba’s bombers"},
+ {"key":"Wicket","name":"Wicket","share":2.7},
+ {"key":"Bossk","name":"Bossk","share":2.6,"real":52.2,"site":"Bossk’s hunt"},
+ {"key":"HemDV","name":"Hemlock, Data Vault","share":2.3,"real":54.5,"site":"Hemlock, Data Vault"},
+ {"key":"SidTour","name":"Sidious, tournament","share":1.7,"real":46.4,"site":"Sidious, no mercy"}
+]

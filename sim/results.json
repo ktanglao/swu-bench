@@ -1,0 +1,213 @@
+{
+ "gamesPerMatchup": 2000,
+ "opponents": [
+  "Mace Windu",
+  "Lando",
+  "Hemlock, red",
+  "Boba Fett",
+  "Wicket",
+  "Bossk",
+  "Hemlock, Data Vault",
+  "Sidious, tournament"
+ ],
+ "decks": {
+  "Boba’s bombers": [
+   76,
+   79,
+   78,
+   50,
+   64,
+   67,
+   51,
+   70,
+   70
+  ],
+  "Hemlock, Data Vault": [
+   67,
+   66,
+   48,
+   49,
+   75,
+   78,
+   50,
+   73,
+   62
+  ],
+  "Sidious, no mercy": [
+   62,
+   67,
+   45,
+   32,
+   66,
+   66,
+   29,
+   50,
+   54
+  ],
+  "Hemlock, blue and green": [
+   58,
+   58,
+   37,
+   26,
+   63,
+   66,
+   36,
+   58,
+   50
+  ],
+  "Hemlock removal": [
+   41,
+   58,
+   52,
+   22,
+   53,
+   59,
+   47,
+   55,
+   48
+  ],
+  "Hemlock red, B rotation": [
+   51,
+   49,
+   45,
+   25,
+   60,
+   56,
+   47,
+   57,
+   48
+  ],
+  "Hemlock red, Cookeville winner": [
+   43,
+   55,
+   50,
+   22,
+   51,
+   60,
+   52,
+   53,
+   47
+  ],
+  "Sidious after rotation": [
+   50,
+   60,
+   39,
+   22,
+   55,
+   55,
+   25,
+   45,
+   46
+  ],
+  "Bossk’s hunt": [
+   47,
+   66,
+   42,
+   32,
+   40,
+   50,
+   23,
+   39,
+   46
+  ],
+  "Sidious without Pyre, BT-1 or 0-0-0": [
+   50,
+   57,
+   41,
+   26,
+   55,
+   55,
+   22,
+   42,
+   45
+  ],
+  "Sidious, healing hurts": [
+   49,
+   47,
+   39,
+   21,
+   46,
+   48,
+   24,
+   36,
+   41
+  ],
+  "Baylan’s lone wolf": [
+   41,
+   43,
+   19,
+   20,
+   42,
+   42,
+   10,
+   37,
+   33
+  ],
+  "Kylo pulls it back": [
+   42,
+   30,
+   34,
+   9,
+   17,
+   20,
+   16,
+   28,
+   28
+  ],
+  "Tarkin, green base": [
+   36,
+   36,
+   17,
+   9,
+   33,
+   37,
+   8,
+   33,
+   27
+  ],
+  "Lama Su’s test subject": [
+   17,
+   9,
+   18,
+   12,
+   12,
+   9,
+   5,
+   11,
+   13
+  ],
+  "Sidious’s arena beasts": [
+   4,
+   12,
+   7,
+   5,
+   4,
+   10,
+   3,
+   2,
+   7
+  ],
+  "Tarkin’s fortress, tuned": [
+   3,
+   3,
+   3,
+   1,
+   3,
+   3,
+   1,
+   4,
+   3
+  ],
+  "Tarkin’s fortress": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1
+  ]
+ }
+}
