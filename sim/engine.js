@@ -14,7 +14,7 @@ const BEAST=TOK('beast','Beast',3,3),MANDO=TOK('mando','Mandalorian',2,2,{shield
 function deck(src){const L=def(by[src.leader]),b=by[src.base],B={n:b.n,s:b.s||'',h:b.h||30,a:b.a||[]};const main=[];
  const cost={};const fortFree=src.leader=='HMW_004';for(const[i,q]of Object.entries(src.main)){const d=def(by[i]);const ic=[...L.a,...B.a];let m=0;for(const a of d.a){const k=ic.indexOf(a);k<0?m++:ic.splice(k,1)}cost[d.id]=d.c+(fortFree&&/Fortify/i.test(d.x)?0:2*m);for(let j=0;j<q;j++)main.push(d)}
  const asp={};for(const d of main)for(const a of new Set(d.a))asp[a]=(asp[a]||0)+1;
- return{name:src.name,L,B,main,cost,best:Math.max(...Object.values(asp))/main.length}}
+ return{name:src.name,L,B,main,cost,mx:Math.max(...main.map(d=>cost[d.id])),best:Math.max(...Object.values(asp))/main.length}}
 // ---- state
 const NOU=[];const mk=(d)=>({d,dmg:0,ex:1,sh:0,xp:0,wk:0,adv:0,bw:0,bh:0,tw:0,th:0,ups:0,cond:0,fresh:1,lead:0,sent:0,lock:0,debt:0,own:-1,atkB:0,pilot:0,upg:NOU,rd:0,rs:0,gr:0,sb:0,bf:0,once:0,gv:0,ax:0,np:0});
 const cloneP=p=>({D:p.D,hp:p.hp,hand:p.hand.slice(),deck:p.deck.slice(),disc:p.disc.slice(),res:p.res,rd:p.rd,cr:p.cr,us:p.us.map(u=>({...u})),dep:p.dep,ep:p.ep,pl:p.pl,lex:p.lex,fort:p.fort,F:{...p.F},gun:p.gun,done:p.done,disc1:p.disc1,vindi:p.vindi});
@@ -84,7 +84,7 @@ const avalue=(g,s,u,t,o={})=>{const w=pw(g,s,u)+raid(g,s,u)+(o.tw||0),e=E(s);if(
 const PLAY={LOF_070:(g,s)=>{const p=g.P[s];let n=0;if(p.disc.some(c=>c.a.includes('Villainy')))n++;if(p.disc.some(c=>c.a.includes('Heroism')))n++;while(n--){const t=best(g,s,3);if(t)t.th-=3,t.tw-=3,settle(g)}},
  LAW_039:(g,s,u)=>{u.xp++;hit(g,s,pw(g,s,u),{f:v=>!v.d.ar})},HMW_062:(g,s)=>weak(g,s,1),ASH_053:(g,s)=>{let l=6;for(;;){const t=pick(g,E(s),u=>!u.lead&&rem(u)<=l,u=>uval(g,E(s),u)-rem(u)*.9);if(!t)break;l-=rem(t);t.dmg=999;tok(g,s,MANDO)}},
  JTL_041:(g,s)=>kill(g,s),SEC_037:(g,s)=>{const t=shows(g,s,['Vigilance','Vigilance','Villainy'])&&pick(g,E(s),u=>1,u=>uval(g,E(s),u));if(t){t.ex=1;t.lock=1}},HMW_036:(g,s,u)=>{const p=g.P[s];while(p.rd>=3){p.rd-=3;hit(g,s,pw(g,s,u),{})}},LAW_101:law101,
- HMW_110:(g,s)=>{const e=E(s),t=pick(g,e,u=>!u.lead&&u.d.c<=3&&rem(u)>2,u=>uval(g,e,u));if(t){const q=g.P[e];q.us.splice(q.us.indexOf(t),1);t.own=t.own>=0?t.own:e;t.wk+=2;g.P[s].us.push(t)}},
+ HMW_110:(g,s)=>{const e=E(s),t=pick(g,e,u=>!u.lead&&u.d.c<=3&&rem(u)>2&&!(u.d.u&&g.P[s].us.some(v=>v.d.full==u.d.full)),u=>uval(g,e,u));if(t){const q=g.P[e];q.us.splice(q.us.indexOf(t),1);t.own=t.own>=0?t.own:e;t.wk+=2;g.P[s].us.push(t)}},
  ASH_133:trask,ASH_148:(g,s)=>{const c=discard(g,E(s));if(c){let n=c.c;while(n>0){const t=pick(g,E(s),u=>!u.sh&&rem(u)<=n,u=>uval(g,E(s),u)/rem(u));if(!t){hit(g,s,n,{});break}const r=rem(t);n-=r;dmg(g,E(s),t,r,s,1)}}},
  LAW_191:skeen,JTL_143:(g,s)=>indirect(g,s,4),
  HMW_042:(g,s,u)=>{const t=pick(g,s,v=>v!==u&&v.ex&&!v.lock,v=>pw(g,s,v));if(t){t.ex=0;heal(g,s,t.d.c)}},IC27_109:(g,s,u)=>{for(const q of[0,1])for(const v of[...g.P[q].us])if(v!==u){dmg(g,q,v,4,q==s?-1:s,q!=s);if(q==s&&rem(v)<=0)draw(g,s,1)}},
@@ -143,7 +143,7 @@ Object.assign(ATK,{LOF_068:(g,s)=>dig(g,s,5,c=>isUp(c)&&c.tr.includes('ITEM')),H
 const lone=(g,s)=>{const U=g.P[s].us.filter(u=>!u.lead);return U.filter(u=>U.filter(v=>ar(v)==ar(u)).length==1).sort((a,b)=>uval(g,s,b)-uval(g,s,a))[0]};
 Object.assign(EVT,{SEC_072:(g,s)=>!!dig(g,s,8,isUp),IC27_054:(g,s)=>{const m=myBest(g,s);if(!m)return 0;m.sh++;return 1},ASH_089:(g,s)=>{const m=myBest(g,s);if(!m)return 0;m.dmg=Math.max(0,m.dmg-3);m.sh++;return 1},HMW_101:(g,s)=>{const m=myBest(g,s);if(!m)return 0;m.sh++;draw(g,s,1);return 1},HMW_071:(g,s)=>{let n=0;for(let i=0;i<3;i++)if(weak(g,s,1))n=1;return n},
  ASH_090:(g,s)=>{let b=null,x=0;for(const u of g.P[s].us)u.upg.forEach((d,i)=>{const v=d.w+d.h;if(!b||v<b[2])b=[u,i,v]});if(!b)return 0;const[u,i]=b,d=u.upg[i];u.upg=u.upg.filter((_,k)=>k!=i);u.bw-=d.w;u.bh-=d.h;u.ups--;g.P[s].disc.push(d);const c=dig(g,s,8,c=>ATT.has(c.id)&&okAt(c,u)&&g.P[s].D.cost[c.id]-4<=g.P[s].rd);if(c){const p=g.P[s];p.hand.pop();p.rd-=Math.max(0,p.D.cost[c.id]-4);attach(g,s,c,u)}return 1}});
-const UPG={SEC_038:(g,s)=>{const t=pick(g,E(s),u=>!u.cond&&!u.lead,u=>uval(g,E(s),u));if(!t)return 0;t.cond=1;return 1},LOF_091:(g,s)=>{const m=pick(g,s,u=>1,u=>pw(g,s,u));if(!m)return 0;m.bw+=2;m.bh+=2;m.ups++;hit(g,s,pw(g,s,m),{});return 1},LAW_077:(g,s)=>{const t=pick(g,E(s),u=>nl(u)&&!u.lock,u=>uval(g,E(s),u));if(!t)return 0;t.lock=2;t.ex=1;return 1},HMW_126:(g,s)=>{g.P[s].fort++;return 1}};
+const UPG={SEC_038:(g,s)=>{const t=pick(g,E(s),u=>!u.cond&&!u.lead,u=>uval(g,E(s),u));if(!t)return 0;t.cond=1;return 1},LOF_091:(g,s)=>{const m=pick(g,s,u=>1,u=>pw(g,s,u));if(!m)return 0;m.bw+=2;m.bh+=2;m.ups++;hit(g,s,pw(g,s,m),{});return 1},LAW_077:(g,s)=>{const t=pick(g,E(s),u=>nl(u)&&!u.lock,u=>uval(g,E(s),u));if(!t)return 0;t.lock=2;t.ex=1;return 1},HMW_126:(g,s)=>{g.P[s].fort++;g.keep=1;return 1}};
 function targets(g,s,u,noBase){const e=E(s),a=ar(u),q=g.P[e].us.filter(t=>rem(t)>0&&ar(t)==a);const sab=kw(g,s,u,'saboteur');const sen=q.filter(t=>kw(g,e,t,'sentinel'));if(sen.length&&!sab)return sen;
  const l=q.filter(t=>!(t.fresh&&t.d.k.hidden));if(!noBase&&u.d.id!='ASH_034')l.push(null);return l}
 function attack(g,s,u,t,o={}){const e=E(s),P=g.P[s];u.ex=1;g.att=u;if(!t)u.atkB=1;const r=(u.cond?0:u.d.rest+u.rs+(u.d.id=='HMW_066'?nf(g,s):0)+(u.d.id=='IC27_037'&&up(u)?2:0))+(o.rest||0);if(u.bf&&!u.cond)discard(g,s);if(r)heal(g,s,r);if(!u.cond)ATK[u.d.id]?.(g,s,u);if(t?.d.id=='SEC_098'&&shows(g,e,['Command','Heroism']))heal(g,e,1);
@@ -181,9 +181,16 @@ function acts(g){const s=g.cur,p=g.P[s],e=E(s),L=[];const m=p.rd+p.cr,tx=tax(g,s
 function side(g,s){const p=g.P[s];let v=p.hp*1.25;if(p.hp<15)v-=(15-p.hp)*W.low;let atk=0;for(const u of p.us){v+=uval(g,s,u);atk+=u.lock||u.np?0:pw(g,s,u)}v+=p.hand.length*W.hand+p.res*1.6+p.rd*.08+p.cr*1.3+p.fort*4+(p.F.HMW_070||0)*4+(p.F.HMW_112||0)*2.5+(p.F.HMW_271||0)*3+(p.F.HMW_206||0)*2.6+(p.F.HMW_172||0)*4+(p.F.HMW_081||0)*4.5;if(!p.dep)v+=p.lex?0:.35;return[v,atk]}
 const W={hand:3,low:.9,race:.9};
 function score(g,s){if(g.win>=0)return g.win==s?1e4:-1e4;const[a,aa]=side(g,s),[b,ba]=side(g,E(s));let v=a-b;const oh=g.P[E(s)].hp,mh=g.P[s].hp;v+=W.race*5*Math.min(1.5,aa/Math.max(1,oh))-W.race*7*Math.min(1.5,ba/Math.max(1,mh));return v}
-function choose(g){const s=g.cur,L=acts(g);if(L.length==1)return L[0];const b0=score(g,s);let b=null,bv=-1e9;for(const a of L){if(a.k=='pass'){if(b0>bv){bv=b0;b=a}continue}if(a.k=='init'){if(b0+.25>bv){bv=b0+.25;b=a}continue}
-  const c=clone(g);const sd=seed;apply(c,a);seed=sd;if(c.bad)continue;let v=score(c,s);if(a.k=='atk'||a.k=='lead')v+=.5;if(v>bv){bv=v;b=a}}return b}
-function resource(g,s,n){const p=g.P[s];while(n--&&p.hand.length){const cap=9;if(p.res>=cap||(p.res>=6&&p.hand.length<=1))return;const cnt={};p.hand.forEach(c=>cnt[c.id]=(cnt[c.id]||0)+1);let b=0,bv=1e9;p.hand.forEach((c,i)=>{const k=p.D.cost[c.id],r=p.res+1;let v=k<=r+1?5+k*.25:5-(k-r-1)*1.1;if(cnt[c.id]>1&&c.u)v-=2;if(c.t!='Unit'&&r<=2)v-=.8;if(k<=2&&r<=2)v+=2;if(k<=2&&r>=6)v-=1.5;if(v<bv){bv=v;b=i}});rput(p,p.hand.splice(b,1)[0])}}
+/* The score after the opponent's strongest attack, judged from the board alone: their hand is never used */
+function reply(g,s,m){const e=E(s),q=g.P[e];if(g.win>=0||q.done)return m;g.cur=e;const L=[];
+ q.us.forEach((u,i)=>{if(!u.ex)for(const t of targets(g,e,u))L.push([avalue(g,e,u,t),i,t?g.P[s].us.indexOf(t):-1])});if(L.length>REPLIES)L.sort((x,y)=>y[0]-x[0]);
+ for(let i=0;i<L.length&&i<REPLIES;i++){const c=clone(g),sd=seed;apply(c,{k:'atk',u:L[i][1],t:L[i][2]});seed=sd;m=Math.min(m,score(c,s))}return m}
+const TOP=4,REPLIES=3; // how many of its own actions, and of the opponent's attacks, get the second look
+function choose(g){const s=g.cur,L=acts(g);if(L.length==1)return L[0];const b0=score(g,s),R=[];for(const a of L){if(a.k=='pass'||a.k=='init'){R.push({a,v:b0,x:a.k=='init'?.25:0});continue}
+  const c=clone(g);const sd=seed;apply(c,a);seed=sd;if(!c.bad)R.push({a,c,v:score(c,s),x:a.k=='atk'||a.k=='lead'?.5:0})}
+ R.sort((x,y)=>y.v+y.x-x.v-x.x);if(R.length<2||R[0].v>5e3)return R[0].a;
+ let b=null,bv=-1e9;for(const r of R.slice(0,TOP)){const v=reply(r.c||clone(g),s,r.v)+r.x;if(v>bv){bv=v;b=r.a}}return b}
+function resource(g,s,n){const p=g.P[s];while(n--&&p.hand.length){const cap=Math.max(7,p.D.mx);if(p.res>=cap||(p.res>=6&&p.hand.length<=1))return;const cnt={};p.hand.forEach(c=>cnt[c.id]=(cnt[c.id]||0)+1);let b=0,bv=1e9;p.hand.forEach((c,i)=>{const k=p.D.cost[c.id],r=p.res+1;let v=k<=r+1?5+k*.25:5-(k-r-1)*1.1;if(cnt[c.id]>1&&c.u)v-=2;if(c.t!='Unit'&&r<=2)v-=.8;if(k<=2&&r<=2)v+=2;if(k<=2&&r>=6)v-=1.5;if(v<bv){bv=v;b=i}});rput(p,p.hand.splice(b,1)[0])}}
 function game(A,B,first,sd,log){seed=sd;const P=[A,B].map(D=>{const dk=[...D.main];const sh=a=>{for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}};sh(dk);const p={D,hp:D.B.h,hand:dk.splice(-6),deck:dk,disc:[],res:0,rd:0,cr:0,us:[],dep:0,ep:0,pl:NOU,lex:0,fort:0,F:{},gun:0,done:0,vindi:0};
   if(!p.hand.some(c=>c.t=='Unit'&&D.cost[c.id]<=3)||p.hand.filter(c=>D.cost[c.id]<=3).length<2){p.deck.push(...p.hand);sh(p.deck);p.hand=p.deck.splice(-6)}return p});
  let g={P,cur:first,init:first,taken:0,rn:1,win:-1,dep:0};resource(g,0,2);resource(g,1,2);
