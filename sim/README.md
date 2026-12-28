@@ -2,7 +2,7 @@
 
 Plays full games between two decks to compare lists. It needs only Node (no packages) and reads the cards and decks straight from `../index.html`, so a deck added to the site can be simulated right away.
 
-Last run: December 28, 2026. 18 decks, 2,000 games per matchup, about 3 minutes on two cores.
+Last run: December 28, 2026. 19 decks, 2,000 games per matchup, about 3 minutes on two cores.
 
 ## Commands
 
@@ -49,7 +49,8 @@ Last run: December 28, 2026. 18 decks, 2,000 games per matchup, about 3 minutes 
 
 ## Simplified or left out
 
-- Left out: Plot, using the Force, The First Legion's trait effect, Galen Erso's naming, Yoda's (Icons) damage prevention, Vice Admiral Rampart, and Batcher's defense bonus.
+- Left out: Plot, using the Force, The First Legion's trait effect, Galen Erso's naming, Yoda's (Icons) damage prevention, Vice Admiral Rampart, Batcher's defense bonus, and Captain Pellaeon's Raid.
+- Units with Support lend only their Overwhelm and Raid to the unit that attacks. Nightbrother's returned unit and Gallius Rax's bonus are modeled.
 - "Disclose" effects always succeed. Condemn assumes any deck with a Vigilance leader can disclose.
 - Lando's credit action uses the average chance of hitting the right aspect.
 - Most effects pick the target worth the most; the player logic doesn't weigh other targets.

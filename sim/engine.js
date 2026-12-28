@@ -16,20 +16,21 @@ function deck(src){const L=def(by[src.leader]),b=by[src.base],B={n:b.n,s:b.s||''
  const asp={};for(const d of main)for(const a of new Set(d.a))asp[a]=(asp[a]||0)+1;
  return{name:src.name,L,B,main,cost,best:Math.max(...Object.values(asp))/main.length}}
 // ---- state
-const NOU=[];const mk=(d)=>({d,dmg:0,ex:1,sh:0,xp:0,wk:0,adv:0,bw:0,bh:0,tw:0,th:0,ups:0,cond:0,fresh:1,lead:0,sent:0,lock:0,debt:0,own:-1,atkB:0,pilot:0,upg:NOU,rd:0,rs:0,gr:0,sb:0,bf:0,once:0,gv:0});
+const NOU=[];const mk=(d)=>({d,dmg:0,ex:1,sh:0,xp:0,wk:0,adv:0,bw:0,bh:0,tw:0,th:0,ups:0,cond:0,fresh:1,lead:0,sent:0,lock:0,debt:0,own:-1,atkB:0,pilot:0,upg:NOU,rd:0,rs:0,gr:0,sb:0,bf:0,once:0,gv:0,ax:0});
 const cloneP=p=>({D:p.D,hp:p.hp,hand:p.hand.slice(),deck:p.deck.slice(),disc:p.disc.slice(),res:p.res,rd:p.rd,cr:p.cr,us:p.us.map(u=>({...u})),dep:p.dep,used:p.used,lex:p.lex,fort:p.fort,F:{...p.F},gun:p.gun,done:p.done,disc1:p.disc1,vindi:p.vindi});
 const clone=g=>({P:[cloneP(g.P[0]),cloneP(g.P[1])],cur:g.cur,init:g.init,taken:g.taken,rn:g.rn,win:g.win,dep:0});
 const nup=u=>u.sh+u.xp+u.wk+u.adv+u.upg.length+u.cond+u.pilot;const nf=(g,s)=>{let n=g.P[s].fort;for(const k in g.P[s].F)n+=g.P[s].F[k];return n};const up=u=>u.sh+u.xp+u.wk+u.adv+u.ups+u.cond+u.pilot>0;
 const kbase=(g,s,n)=>g.P[s].D.B.s.includes(n);
-const pw=(g,s,u)=>{let w=u.d.w+u.xp-u.wk+u.adv+u.bw+u.tw;if(u.d.k.grit||u.gr||(u.d.id=='SEC_029'&&up(u)))w+=u.dmg;if(u.d.id=='LOF_062')w+=nup(u);if(u.d.id=='HMW_066')w+=nf(g,s);if(u.d.ar&&g.P[s].F.HMW_271)w+=g.P[s].F.HMW_271;return w<0?0:w};
-const mhp=u=>(u.d.id=='LOF_062'?nup(u):0)+u.d.h+u.xp-u.wk+u.bh+u.th;const rem=u=>mhp(u)-u.dmg;
+const pw=(g,s,u)=>{let w=u.d.w+u.ax+u.xp-u.wk+u.adv+u.bw+u.tw;if(u.d.k.grit||u.gr||(u.d.id=='SEC_029'&&up(u)))w+=u.dmg;if(u.d.id=='LOF_062')w+=nup(u);if(u.d.id=='HMW_066')w+=nf(g,s);if(u.d.ar&&g.P[s].F.HMW_271)w+=g.P[s].F.HMW_271;return w<0?0:w};
+const mhp=u=>(u.d.id=='LOF_062'?nup(u):0)+u.d.h+u.ax+u.xp-u.wk+u.bh+u.th;const rem=u=>mhp(u)-u.dmg;
 const kw=(g,s,u,k)=>{if(u.cond&&g.att===u)return 0;const id=u.d.id;
  if(k=='sentinel'){if(u.sent)return 1;if(id=='ASH_030')return!up(u);if(id=='ASH_243')return!u.ex;if(id=='ASH_049')return!g.P[s].us.some(v=>v!==u&&!v.lead&&!v.d.ar)}
  if(k=='saboteur'&&(u.sb||id=='ASH_030'&&up(u)))return 1;if(k=='overwhelm'&&g.P[s].F.HMW_112)return 1;
  if((k=='ambush'||k=='overwhelm')&&id=='HMW_118'&&g.P[s].res>=6)return 1;
  if(k=='ambush'&&id!='IC27_067'&&g.P[s].us.some(v=>v.d.id=='IC27_067'))return 1;
  return u.d.k[k]||0};
-const raid=(g,s,u)=>u.d.raid+u.rd+g.P[s].fort;
+/* Vader, Might of the Empire: Raid 1 for units that cost 3 or more, deployed or not */
+const raid=(g,s,u)=>u.d.raid+u.rd+(!u.lead&&u.d.c>=3&&g.P[s].D.L.id=='HMW_007'?1:0)+g.P[s].fort;
 function uval(g,s,u){const w=pw(g,s,u),h=rem(u);if(h<=0)return 0;let v=1+w*1.15+Math.min(h,9)*.8+u.sh*1.7+u.d.raid*.7+u.d.rest*.7;
  if(kw(g,s,u,'sentinel'))v+=.8;if(u.d.k.overwhelm)v+=.4;if(u.d.k.saboteur)v+=.4;if(u.cond)v*=.45;if(u.lock)v*=.25;if(u.debt)v*=.25;
  const id=u.d.id;v+=(EV[id]||0)+u.rd*.7+u.rs*.7+u.sb*.4;if(id=='HMW_066')v+=nf(g,s)*.7;if(!u.ex)v+=.4+w*.12;return v}
@@ -51,7 +52,10 @@ function hit(g,s,n,o){const f=o.f,t=best(g,s,n,f);if(t){dmg(g,E(s),t,n,s,1);retu
 function ping(g,s,n,ex){const t=pick(g,E(s),u=>u!==ex&&!u.sh&&rem(u)<=n,u=>uval(g,E(s),u));if(t)dmg(g,E(s),t,n,s,1);else if(ex!='base')base(g,E(s),n,s,1);else hit(g,s,n,{})}
 function weak(g,s,n,f){const t=pick(g,E(s),f,u=>rem(u)<=n?uval(g,E(s),u)+2:2+uval(g,E(s),u)*.05);if(t)t.wk+=n;return t}
 function kill(g,s,f){const t=pick(g,E(s),f,u=>uval(g,E(s),u));if(t)t.dmg=999;return t}
-function settle(g){for(let it=0;it<12;it++){let any=0;for(const s of[g.cur,E(g.cur)]){const p=g.P[s];for(let i=0;i<p.us.length;i++){const u=p.us[i];if(rem(u)>0)continue;any=1;p.us.splice(i--,1);
+/* Gallius Rax: +2/+2 for other units with two or more different keywords */
+const kws=(g,s,u)=>Object.keys(u.d.k).length+(raid(g,s,u)>0?1:0)+(u.d.rest+u.rs>0?1:0);
+function auras(g){for(const s of[0,1]){const U=g.P[s].us,r=U.find(v=>v.d.id=='ASH_100'&&rem(v)>0);for(const u of U)u.ax=r&&u!==r&&kws(g,s,u)>1?2:0}}
+function settle(g){for(let it=0;it<12;it++){let any=0;auras(g);for(const s of[g.cur,E(g.cur)]){const p=g.P[s];for(let i=0;i<p.us.length;i++){const u=p.us[i];if(rem(u)>0)continue;any=1;p.us.splice(i--,1);
   if(u.lead){p.dep=2;p.lex=1;if(u.pilot)p.disc.push(u.d);}else if(!u.d.tok)g.P[u.own>=0?u.own:s].disc.push(u.d);
   for(const x of u.upg){p.disc.push(x);if(x.id=='SEC_039')kill(g,s,v=>nl(v)&&rem(v)<=3)}
   p.lost=1;const e=E(s),q=g.P[e];
@@ -72,7 +76,7 @@ const myBest=(g,s,f)=>pick(g,s,f,u=>uval(g,s,u));
 const exh=(g,s,f)=>{const t=pick(g,E(s),u=>!u.ex&&(!f||f(u)),u=>pw(g,E(s),u));if(t)t.ex=1;return t};
 const xatk=(g,s,o={},f)=>{ // extra attack from an effect
  let b=null,bv=0;for(const u of g.P[s].us){if(u.ex&&!o.evenEx||f&&!f(u)||rem(u)<=0)continue;for(const t of targets(g,s,u,o.noBase)){const v=avalue(g,s,u,t,o);if(v>bv){bv=v;b=[u,t]}}}if(b)attack(g,s,b[0],b[1],o)};
-const avalue=(g,s,u,t,o={})=>{const w=pw(g,s,u)+raid(g,s,u)+(o.tw||0),e=E(s);if(!t)return w*1.3+(w>=g.P[e].hp?500:0);const k=!t.sh&&w>=rem(t),r=!u.sh&&pw(g,e,t)>=rem(u);return(k?uval(g,e,t)+.5:Math.min(w,rem(t))*.7)-(r?uval(g,s,u):u.sh?1:pw(g,e,t)*.6)};
+const avalue=(g,s,u,t,o={})=>{const w=pw(g,s,u)+raid(g,s,u)+(o.tw||0),e=E(s);if(!t)return w*1.3+(w>=g.P[e].hp?500:0);const k=!t.sh&&w>=rem(t),r=!u.sh&&pw(g,e,t)>=rem(u);if(r&&u.d.id=='IC27_142')return-uval(g,s,u);return(k?uval(g,e,t)+.5:Math.min(w,rem(t))*.7)-(r?uval(g,s,u):u.sh?1:pw(g,e,t)*.6)};
 const PLAY={LOF_070:(g,s)=>{const p=g.P[s];let n=0;if(p.disc.some(c=>c.a.includes('Villainy')))n++;if(p.disc.some(c=>c.a.includes('Heroism')))n++;while(n--){const t=best(g,s,3);if(t)t.th-=3,t.tw-=3,settle(g)}},
  LAW_039:(g,s,u)=>{u.xp++;hit(g,s,pw(g,s,u),{f:v=>!v.d.ar})},HMW_062:(g,s)=>weak(g,s,1),ASH_053:(g,s)=>{let l=6;for(;;){const t=pick(g,E(s),u=>!u.lead&&rem(u)<=l,u=>uval(g,E(s),u)-rem(u)*.9);if(!t)break;l-=rem(t);t.dmg=999;tok(g,s,MANDO)}},
  JTL_041:(g,s)=>kill(g,s),SEC_037:(g,s)=>{const t=pick(g,E(s),u=>1,u=>uval(g,E(s),u));if(t){t.ex=1;t.lock=1}},HMW_036:(g,s,u)=>{const p=g.P[s];if(p.rd>=3){p.rd-=3;hit(g,s,pw(g,s,u),{})}},LAW_101:law101,
@@ -100,7 +104,7 @@ function skeen(g,s){const q=g.P[E(s)];if(q.cr){q.cr--;hit(g,s,1,{})}}
 function fire(g,s){indirect(g,s,g.P[s].D.L.id=='JTL_009'?2:1)}
 function just(g,s,u){const t=hit(g,s,1,{});if(t&&rem(t)<=0)u.adv++}
 function lib(g,s){const t=exh(g,s);if(t){t.sh=t.xp=t.adv=0}}
-const ATK={LAW_037:(g,s,u)=>u.xp++,HMW_064:(g,s)=>hit(g,s,1,{f:up}),LAW_101:law101,ASH_133:trask,LAW_191:skeen,LAW_173:(g,s)=>{const c=mill(g,s);if(c?.a.includes('Aggression'))hit(g,s,1,{f:u=>!u.d.ar})},LAW_174:(g,s)=>{const p=g.P[s],i=p.disc.findIndex(c=>c.a.includes('Aggression'));if(i>=0){p.deck.unshift(p.disc.splice(i,1)[0]);base(g,E(s),1,s,1)}},
+const ATK={ASH_099:(g,s,u)=>{u.sent=1},LAW_037:(g,s,u)=>u.xp++,HMW_064:(g,s)=>hit(g,s,1,{f:up}),LAW_101:law101,ASH_133:trask,LAW_191:skeen,LAW_173:(g,s)=>{const c=mill(g,s);if(c?.a.includes('Aggression'))hit(g,s,1,{f:u=>!u.d.ar})},LAW_174:(g,s)=>{const p=g.P[s],i=p.disc.findIndex(c=>c.a.includes('Aggression'));if(i>=0){p.deck.unshift(p.disc.splice(i,1)[0]);base(g,E(s),1,s,1)}},
  JTL_240:fire,ASH_146:just,JTL_237:(g,s)=>indirect(g,s,3),SEC_133:(g,s)=>{const q=g.P[E(s)];if(q.hand.length>3)discard(g,E(s));else hit(g,s,2,{})},IC27_102:(g,s,u)=>{const m=pick(g,s,v=>!v.d.ar&&(rem(v)>1||v.sh),v=>rem(v))||u;dmg(g,s,m,1,-1);hit(g,s,1,{f:v=>!v.d.ar})},
  ASH_179:(g,s)=>base(g,E(s),Math.floor((g.P[s].D.B.h-g.P[s].hp)/5),s,1),JTL_151:(g,s)=>hit(g,s,2,{f:u=>u.dmg>0}),JTL_250:(g,s)=>{const U=g.P[s].us;if(U.some(u=>u.d.a.includes('Vigilance')))heal(g,s,2);if(U.some(u=>u.d.a.includes('Command')))myBest(g,s).xp++;if(U.some(u=>u.d.a.includes('Aggression')))ping(g,s,1)},
  IC27_081:(g,s,u)=>u.xp++,LAW_224:lib,IC27_151:(g,s)=>{const p=g.P[s];if(p.rd<p.res)p.rd++;else hit(g,s,1,{f:u=>!u.d.ar})},SEC_204:(g,s)=>{const t=pick(g,E(s),u=>u.ex&&!u.lock,u=>-pw(g,E(s),u));if(t)t.ex=0},
@@ -117,7 +121,7 @@ const EVT={LAW_133:(g,s)=>{if(!kill(g,s,nl))return 0;heal(g,s,3);return 1},JTL_0
  IC27_044:(g,s)=>{const t=best(g,s,4,u=>u.fresh);if(!t)return 0;t.th-=4;t.tw-=4;return 1},IC27_166:(g,s)=>{const t=bounce(g,s,99);const m=myBest(g,s);if(m)m.sh++;return!!t},HMW_218:(g,s)=>{const e=E(s),t=pick(g,e,nl,u=>uval(g,e,u));if(!t)return 0;const q=g.P[e];q.us.splice(q.us.indexOf(t),1);if(!t.d.tok)q.deck.unshift(t.d);return 1}};
 const okAt=(d,u)=>!(/non-Vehicle/.test(d.x)&&u.d.tr.includes('VEHICLE'))&&!(/unique non-Vehicle/.test(d.x)&&!u.d.u);
 const ucost=(g,s,d,u)=>Math.max(0,g.P[s].D.cost[d.id]-(d.id=='LAW_129'&&u.d.u?1:0)-(u.d.id=='LOF_058'&&!(u.once&2)?1:0));
-const ATT=new Set(['IC27_111','LOF_040','LAW_129','ASH_087','ASH_086','LOF_238','ASH_182','IC27_052','IC27_133','HMW_252','ASH_135','IC27_093','ASH_055','SEC_039','HMW_190','HMW_191','HMW_096','HMW_097']);
+const ATT=new Set(['IC27_111','LOF_040','LAW_129','ASH_087','ASH_086','LOF_238','ASH_182','IC27_052','IC27_133','HMW_252','ASH_135','IC27_093','ASH_055','SEC_039','HMW_190','HMW_191','HMW_096','HMW_097','ASH_199']);
 const FT=new Set(['HMW_070','HMW_112','HMW_271','HMW_206','HMW_172','HMW_081']);
 function attach(g,s,d,u){u.upg=[...u.upg,d];u.bw+=d.w;u.bh+=d.h;u.ups++;const id=d.id,p=g.P[s];
  if(id=='IC27_111')u.bf=1;if(id=='IC27_133')u.sb=1;if(id=='HMW_190')u.rd+=2;if(id=='HMW_096')u.rs+=2;if(id=='HMW_191'&&u.d.tr.includes('CREATURE')||id=='LOF_238'&&u.d.tr.includes('SITH'))u.gr=1;
@@ -139,13 +143,13 @@ function targets(g,s,u,noBase){const e=E(s),a=ar(u),q=g.P[e].us.filter(t=>rem(t)
 function attack(g,s,u,t,o={}){const e=E(s),P=g.P[s];u.ex=1;g.att=u;if(!t)u.atkB=1;const r=(u.cond?0:u.d.rest+u.rs+(u.d.id=='HMW_066'?nf(g,s):0))+(o.rest||0);if(u.bf&&!u.cond)discard(g,s);if(r)heal(g,s,r);if(!u.cond)ATK[u.d.id]?.(g,s,u);
  if(o.sup=='ASH_168')t&&dmg(g,e,t,1,s,1);if(u.d.id=='ASH_168'&&t)dmg(g,e,t,up(u)?2:1,s,1);
  if(t&&t.d.c>u.d.c&&P.D.L.id=='HMW_014'&&!P.dep&&!P.lex){P.lex=1;draw(g,s,1)}
- if(rem(u)>0){let w=pw(g,s,u)+(u.cond?0:raid(g,s,u))+(o.tw||0);if(u.cond)w=Math.max(0,w-(g.P[e].D.L.a.includes('Vigilance')?6:0));
-  if(!t)base(g,e,w,s,0);else if(rem(t)>0){if(kw(g,s,u,'saboteur'))t.sh=0;let dw=pw(g,e,t);if(u.d.id=='IC27_157'&&t.ex)dw=Math.max(0,dw-4);const hr=rem(t),sh=t.sh;dmg(g,e,t,w,s,0);if(dw)dmg(g,s,u,dw,e,0);if(!sh&&w>hr&&(kw(g,s,u,'overwhelm')||o.over)&&g.win<0)base(g,e,w-hr,s,0);t.adv=0}}
- u.adv=0;g.att=null;settle(g);if(u.lead&&u.d.id=='SEC_003'&&rem(u)>0&&!g.lama){const c=bestUp(g,s,P.disc);if(c){g.lama=1;P.disc.splice(P.disc.indexOf(c[0]),1);P.rd-=c[2];attach(g,s,c[0],c[1]);g.lama=0}}}
+ if(rem(u)>0){let w=pw(g,s,u)+(u.cond?0:raid(g,s,u))+(o.tw||0)+(u.d.id=='ASH_241'&&t&&t.dmg>0?2:0);if(u.cond)w=Math.max(0,w-(g.P[e].D.L.a.includes('Vigilance')?6:0));
+  if(!t)base(g,e,w,s,0);else if(rem(t)>0){if(kw(g,s,u,'saboteur'))t.sh=0;let dw=pw(g,e,t);if(u.d.id=='IC27_157'&&t.ex)dw=Math.max(0,dw-4);const hr=rem(t),sh=t.sh;/* Greedo deals combat damage second */const g1=u.d.id=='IC27_142',g2=t.d.id=='IC27_142';if(g1&&!g2){if(dw)dmg(g,s,u,dw,e,0);if(rem(u)>0)dmg(g,e,t,w,s,0);else w=0}else if(g2&&!g1){dmg(g,e,t,w,s,0);if(dw&&rem(t)>0)dmg(g,s,u,dw,e,0)}else{dmg(g,e,t,w,s,0);if(dw)dmg(g,s,u,dw,e,0)}if(!sh&&w>hr&&(kw(g,s,u,'overwhelm')||o.over)&&g.win<0)base(g,e,w-hr,s,0);t.adv=0}}
+ u.adv=0;g.att=null;if(u.d.id=='ASH_036'&&t&&rem(t)<=0){const m=myBest(g,s,v=>v!==u&&!v.ex)||u;m.adv+=3}settle(g);if(u.lead&&u.d.id=='SEC_003'&&rem(u)>0&&!g.lama){const c=bestUp(g,s,P.disc);if(c){g.lama=1;P.disc.splice(P.disc.indexOf(c[0]),1);P.rd-=c[2];attach(g,s,c[0],c[1]);g.lama=0}}}
 function bestUp(g,s,from){let b=null,bv=0;for(const d of from){if(!ATT.has(d.id))continue;for(const u of g.P[s].us){if(u.d.tr.includes('VEHICLE')||!okAt(d,u))continue;const c=Math.max(0,ucost(g,s,d,u)-1);if(c>g.P[s].rd)continue;const v=d.w+d.h+uval(g,s,u)*.05-c*.3;if(v>bv){bv=v;b=[d,u,c]}}}return b}
 function playUnit(g,s,d){const u=enter(g,s,d);PLAY[d.id]?.(g,s,u);settle(g);if(!g.P[s].us.includes(u))return;
  if(d.c<=3&&g.P[s].us.some(v=>v!==u&&v.d.id=='HMW_115'))heal(g,s,1);if(d.id!='HMW_124'&&d.tr.includes('FORCE')&&g.P[s].us.some(v=>v!==u&&v.d.id=='HMW_124'))xatk(g,s,{tw:2});if(d.tr.includes('FORCE'))for(const v of g.P[s].us)if(v!==u&&v.d.id=='LOF_096')v.sent=1;
- if(d.k.support)xatk(g,s,{sup:d.id},v=>v!==u);
+ if(d.k.support)xatk(g,s,{sup:d.id,over:d.k.overwhelm,tw:d.raid},v=>v!==u);
  if(g.P[s].us.includes(u)&&kw(g,s,u,'ambush')){u.ex=0;let b=null,bv=.3;for(const t of targets(g,s,u,1)){if(!t)continue;const v=avalue(g,s,u,t);if(v>bv){bv=v;b=t}}if(b)attack(g,s,u,b);else u.ex=1}}
 function pay(p,c){const k=Math.min(p.rd,c);p.rd-=k;p.cr-=c-k}
 const tax=(g,s)=>g.P[E(s)].us.some(u=>u.d.id=='IC27_043'&&u.ex)?3:0;
