@@ -20,6 +20,7 @@ Last run: December 28, 2026. 19 decks, 2,000 games per matchup, about 3 minutes 
 | File | Contents |
 | --- | --- |
 | `engine.js` | Rules, card effects and the player logic |
+| `worker.js` | Runs the same engine in the browser for the site's Simulate button |
 | `cards.js` | Loads card data and the recommended decks (`PRE`) from `../index.html` |
 | `opponents.js` | Tournament lists for Wicket, Mace Windu and Lando |
 | `field.json` | The eight opponents, their share of the tournament field and, where known, their real win rate |
@@ -58,7 +59,7 @@ Last run: December 28, 2026. 19 decks, 2,000 games per matchup, about 3 minutes 
 ## Adding or changing a deck
 
 1. Edit `PRE` in `../index.html`, add a one-line description to `NOTE`, and set the time in `CHANGED`.
-2. Check each new card has its effect in `engine.js`: `PLAY` (when played), `ATK` (on attack), `DIE` (when defeated), `EVT` (events), `UPG` (upgrades for enemies), `ATT` and `attach` (upgrades for your units), `FT` and `fortify` (base upgrades). Keywords are read from the card text. A unit with no entry plays as its stats and keywords; an event with no entry will stop the run with an error.
+2. Check each new card has its effect in `engine.js`: `PLAY` (when played), `ATK` (on attack), `DIE` (when defeated), `EVT` (events), `UPG` (upgrades for enemies), `ATT` and `attach` (upgrades for your units), `FT` and `fortify` (base upgrades). Keywords are read from the card text. A unit with no entry plays as its stats and keywords; an event with no entry will stop the run with an error. In the browser it's never played instead. The site treats a card as known when its id appears anywhere in `engine.js`.
 3. New leaders need their action in `acts` and `apply`, and any attack effect in `ATK`.
 4. Run `node sim/trace.js` on it to check the plays look sensible, then `node sim/run.js --write`.
 5. If a tournament deck in the field changed, update `PRE` or `opponents.js`, and the shares in `field.json`.

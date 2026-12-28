@@ -40,7 +40,7 @@ Nearly all clicks go through one `document` click listener that reads `data-*` a
 
 ## Main state
 
-- `S`: the active deck, `{name,fmt,leader,base,main,side,star,carrier,ups,sid,at,from,by,user}`. `main` and `side` map card id to count. `sid` links it to a saved deck, `at` is when its cards last changed.
+- `S`: the active deck, `{name,fmt,leader,base,main,side,star,carrier,ups,sid,at,from,by,user,sim}`. `main` and `side` map card id to count. `sid` links it to a saved deck, `at` is when its cards last changed.
 - `saved`: saved decks by id. `dirty()` is true when `S` differs from its saved copy.
 - `PRE`: the 19 recommended decks, with `SIM`, `NOTE`, `CHANGED` and `ROUGH` keyed by deck name. `allDecks()` merges `S`, `saved` and `PRE`, minus deleted ones in `HID`.
 - `OWN`: card id to count owned. Missing means "not marked"; 0 means "none". Use `own(id)`, `setOwn(id,n)` and `bump(id,n)`. Reprints share one id, resolved through `by[id].id`.
@@ -53,6 +53,14 @@ Nearly all clicks go through one `document` click listener that reads `data-*` a
 `PEOPLE` lists the names in the "Who's using it" dropdown: Kyle, Nigel and Zyan. The choice is stored as `user` on the saved deck by `setUser(key,name)`. Choosing someone on a recommended deck saves a copy first. Home lists these decks at the top, and `giver(name)` picks a deck for someone without one.
 
 Cards in a deck with a `user` are set aside: `free(id,sid)` is the count owned minus copies in other decks in use. `tally(d)`, the shopping list and the "enough for this deck" notes use `free`, not `own`. Changing `user` doesn't change `at`.
+
+## Simulating on the site
+
+`simulate()` runs `sim/worker.js` in a web worker: 300 games against each opponent in `FOES`. The worker loads `sim/engine.js` unchanged through a small stand-in for `require`, so keep `engine.js` and `opponents.js` free of other Node features.
+
+- The result is stored on the deck as `sim`: `{k,r,n,un,at}`. `k` is `stamp(deck)`, so an edited deck drops its old result. `r` holds the eight win rates and the average. `un` lists cards the engine doesn't fully know.
+- `scoreOf(deck)` gives the numbers for lists: from `SIM` when the deck matches its recommended list, otherwise from `sim`.
+- `weakSim(R,deck)` is true when over 35% of the cards are unknown. The site then hides the percentage.
 
 ## Quick guide
 
@@ -105,4 +113,4 @@ There's no test suite in the repo. Use a headless browser, and replace the three
 ## Planned
 
 - **Scan cards:** `scan()` is a placeholder. The scanner should call `bump(id,1)` for each card it recognizes, with an id such as `HMW_024`.
-- **Simulating decks on the site:** the engine is plain JavaScript and could run in a web worker. The obstacle is coverage: it models the cards in the current decks, about 28 of 285 Premier events, and would misjudge other decks. See `sim/README.md`.
+- **Teach the simulator more cards:** it models about 28 of 285 Premier events, so most new decks score as rough. Steps are in `sim/README.md`.
