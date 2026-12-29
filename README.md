@@ -20,6 +20,9 @@ Card art is loaded live from swu-db.com. Decks and card counts are saved in your
 - **Who's using it:** pick Kyle, Nigel or Zyan on a deck. Its cards are set aside, so other decks and the shopping list count them as taken. Each person can have up to three standard and three Twin Suns decks.
 - **Scan cards:** take one photo of up to about 35 cards, overlapped so the top third of each shows. The site reads the names, and the aspect icons when several cards share a name, on your device and lists them to check before adding. The first scan downloads about 30 MB.
 - **Meta:** the ten most played leaders, how each works, how to beat it, and which recommended decks do best against it (`META` in `index.html`). It also charts every recommended deck's estimated win rate.
+- **Meta, full screen:** a card at the top of Meta, or any leader's portrait there, opens a story you swipe through: one screen per leader, with your active deck's odds.
+- **Deck, full screen:** a deck's leader fills the screen the first time you open it, then settles above the list while the cards are dealt. Tap to skip.
+- **Card viewer:** tap any card to see it full screen. Drag to tilt it, swipe for the next one, and tap a leader to flip it.
 - **Active deck:** the strip above the tabs shows the deck that Deck, the shopping list and your odds on Meta work on. On phones it folds away while you scroll down. Tap Switch to change it.
 - **Rig builder:** build around one unit. It opens from the Deck page.
 

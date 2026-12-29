@@ -77,6 +77,17 @@ Results saved on decks carry `SIMV`. Raise it after a simulator change that move
 - `scoreOf(deck)` gives the numbers for lists: from `SIM` when the deck matches its recommended list, otherwise from `sim`.
 - `weakSim(R,deck)` is true when over 35% of the cards are unknown. The site then hides the percentage.
 
+## Full-screen moments
+
+All of these are skipped or still when the device asks for reduced motion (`calm.matches`), and none may add its own history entry: they use the views and the one dialog, so Back works.
+
+- **Leader art over Deck:** `drawHero()` fills `#hero`. `cropImg(card)` and `cropFill()` show only the picture inside a card's frame, using the leader's upright back (`-b.png`) and falling back to its front. New card layouts need the numbers in `cropAt()` checked. `drift()` moves it slower than the page.
+- **Opening a deck:** `view('deck')` calls `enterDeck()`. The first time a deck opens in a browser, `intro()` fills the screen, then `introEnd()` settles the art into `#hero` and `deal()` flies the cards out. A tap, scroll or key ends it early, and leaving Deck removes it. After that, only the short version plays. `from` holds where the tapped portrait was, so the art grows out of it.
+- **Card viewer:** `see(id)` opens `cardBody(id)` full screen. A click listener on the way down stores the row of cards it came from in `V.l`, for swiping, and the tapped picture's place in `V.at`, for `lift()`. `cvGo()` swaps the card in place, so Back closes the viewer in one step. Dragging tilts; a tap flips a leader.
+- **Meta story:** `story(i)` is a sideways-scrolling dialog with one screen per leader, built from `MT`, which `meta()` fills. Art loads only for the screen in view and its neighbors.
+
+Function names share one scope, and a second `function x` silently replaces the first. Check with `grep -o "^function [A-Za-z0-9_]*" index.html | sort | uniq -d`, which should print nothing.
+
 ## Scanning cards
 
 `scan()` opens the camera or photo picker. `scanRead(file)` shows progress, `scanShow()` lists what was found, and `scanAdd()` adds it as one undo step. Nothing is added before the person confirms.
@@ -160,6 +171,7 @@ Setup in the Firebase console: Google enabled under Authentication, `ktanglao.gi
 | `swu-set` | Last set chosen on Add cards |
 | `swu-format` | Format chosen on Home: `P` or `T` |
 | `swu-guide` | `hidden` once the quick guide is dismissed |
+| `swu-intro` | Decks whose full-screen opening has played |
 
 ## Testing
 
