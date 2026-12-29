@@ -41,6 +41,39 @@
 "as": "kyle-sidious-1228"
 },
 {
+"id": "zyan-bossk",
+"title": "Zyan’s Bossk deck",
+"deck": {
+"name": "Zyan’s Bossk",
+"leader": "HMW_015",
+"base": "HMW_029",
+"main": {
+"LOF_130": 3,
+"ASH_146": 3,
+"HMW_177": 3,
+"LAW_075": 2,
+"LAW_217": 3,
+"JTL_170": 3,
+"IC27_143": 2,
+"HMW_193": 2,
+"ASH_194": 2,
+"JTL_140": 3,
+"SEC_171": 2,
+"LAW_077": 3,
+"HMW_202": 2,
+"IC27_098": 3,
+"HMW_186": 2,
+"LAW_174": 3,
+"HMW_203": 2,
+"HMW_207": 2,
+"LAW_081": 2,
+"IC27_150": 2,
+"LAW_173": 1
+},
+"user": "Zyan"
+}
+},
+{
 "id": "zyan-warrior",
 "title": "Zyan’s Warrior deck",
 "deck": {
