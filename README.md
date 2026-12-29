@@ -23,7 +23,7 @@ Card art is loaded live from swu-db.com. Decks and card counts are saved in your
 - **Meta, full screen:** a card at the top of Meta, or any leader's portrait there, opens a story you swipe through: one screen per leader, with your active deck's odds.
 - **Deck, full screen:** a deck's leader fills the screen the first time you open it, then settles above the list while the cards are dealt. Tap to skip.
 - **Decks on Home, full screen:** tap a deck to see its art, win rates, matchups and cards on their own screen. Back returns to the list.
-- **Page changes:** each tab has a number, and switching tabs plays a half-second transition. Off when the device asks for reduced motion.
+- **Page changes:** each page has its own color and its own short animation: gold shards for Home, folding stripes for Meta, a diagonal in the leader's color for Deck, a mosaic for Add cards, giant letters for the shopping list. Off when the device asks for reduced motion.
 - **Card viewer:** tap any card to see it full screen. Drag to tilt it, swipe for the next one, and tap a leader to flip it.
 - **Active deck:** the strip above the tabs shows the deck that Deck, the shopping list and your odds on Meta work on. On phones it folds away while you scroll down. Tap Switch to change it.
 - **Rig builder:** build around one unit. It opens from the Deck page.
