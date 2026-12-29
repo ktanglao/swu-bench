@@ -2,7 +2,7 @@
 
 Plays full games between two decks to compare lists. It needs only Node (no packages) and reads the cards and decks straight from `../index.html`, so a deck added to the site can be simulated right away.
 
-Last run: December 28, 2026. 19 decks, 2,000 games per matchup, about 3 minutes on two cores.
+Last run: December 28, 2026. 19 decks, 2,000 games per matchup, about 4 minutes on two cores.
 
 ## Commands
 
@@ -37,22 +37,41 @@ Last run: December 28, 2026. 19 decks, 2,000 games per matchup, about 3 minutes 
 
 | Deck | Simulated | Tournament |
 | --- | --- | --- |
-| Boba Fett | 70% | 53.8% |
-| Hemlock, Data Vault | 62% | 54.5% |
-| Sidious, tournament | 54% | 46.4% |
-| Hemlock, red | 47–48% | 53.0% |
+| Boba Fett | 69% | 53.8% |
+| Hemlock, Data Vault | 60% | 54.5% |
+| Hemlock, red | 53% | 53.0% |
+| Sidious, tournament | 52% | 46.4% |
 | Bossk | 46% | 52.2% |
+
+The two columns measure different things. The simulated one is single games against eight decks. The tournament one is whole matches, with sideboards, against everything people brought, and a draw counts as not winning. Real results in the same matchups are a fairer check (SWU Meta Stats, November 1 to December 28, 2026, draws left out):
+
+| Matchup | Simulated | Tournament | Matches |
+| --- | --- | --- | --- |
+| Hemlock red beats Lando | 67% | 66% | 76 |
+| Boba Fett beats Lando | 77% | 71% | 52 |
+| Bossk beats Lando | 65% | 72% | 36 |
+| Boba Fett beats Mace Windu | 72% | 78% | 32 |
+| Boba Fett beats Hemlock red | 80% | 67% | 27 |
+| Boba Fett beats Bossk | 67% | 54% | 24 |
+| Hemlock Data Vault beats Lando | 72% | 46% | 24 |
+| Boba Fett beats Wicket | 67% | 36% | 14 |
+| Boba Fett beats Sidious | 69% | 83% | 6 |
+
+With this few matches, each tournament figure can be off by 10 points or more. Against the opponents listed, Boba Fett won 65% of real matches and 71% of simulated games.
 
 - Use it to compare versions of one deck. Don't read a result as a real win rate.
 - Ignore gaps under about 3 points in one matchup, or 2 points overall.
 - It plays slow build-up plans badly: upgrades on one unit, and Tarkin's fortress base. Those decks are in `ROUGH` in `index.html` and marked as rough on the site.
 - Sideboards aren't used, since every game is a game one.
+- A stronger player doesn't fix the gap. Players that also weighed the opponent's reply, or played each choice out several times, won far more games against this one but moved the averages no closer to tournament results.
 
 ## Simplified or left out
 
-- Left out: Plot, using the Force, The First Legion's trait effect, Galen Erso's naming, Yoda's (Icons) damage prevention, Vice Admiral Rampart, Batcher's defense bonus, and Captain Pellaeon's Raid.
+- Left out: using the Force, The First Legion's trait effect, Galen Erso's naming, Emerie Karr's discount, Vice Admiral Rampart, Batcher's defense bonus, and Captain Pellaeon's Raid.
 - Units with Support lend only their Overwhelm and Raid to the unit that attacks. Nightbrother's returned unit and Gallius Rax's bonus are modeled.
-- "Disclose" effects always succeed. Condemn assumes any deck with a Vigilance leader can disclose.
+- "Disclose" effects check the hand for the needed icons, and are always used when possible.
+- One Plot card at most is played when a leader deploys.
+- Boba Fett is assumed to give +4/+4 as an upgrade. The card data doesn't list it. At +3/+3 the average drops from 69% to 64%, so check it against the printed card.
 - Lando's credit action uses the average chance of hitting the right aspect.
 - Most effects pick the target worth the most; the player logic doesn't weigh other targets.
 
