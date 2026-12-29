@@ -1,7 +1,7 @@
 [
 {
-"id": "kyle-sidious-8",
-"title": "Kyle’s Sidious deck, updated",
+"id": "kyle-sidious-9",
+"title": "Kyle’s Sidious deck, with a sideboard",
 "deck": {
 "name": "Kyle's Sidious",
 "leader": "HMW_011",
@@ -30,6 +30,12 @@
 "HMW_146": 2,
 "HMW_186": 3,
 "LOF_091": 1
+},
+"side": {
+"IC27_181": 3,
+"HMW_143": 3,
+"HMW_157": 3,
+"LAW_178": 1
 }
 },
 "as": "kyle-sidious-1228"
