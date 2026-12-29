@@ -37,7 +37,9 @@ Lists as of December 29, 2026, from `inbox.json`. The saved deck on the site win
 | Bossk | 3 Prototype TIE, 3 Filthy Dianoga | 3 Rogue-class, 3 Warship |
 | Hemlock, Data Vault | 1 Overgrowth | 1 Persecutor |
 
-**Cards that would help most:** 2 Ninth Sister, 2 Boba Fett's Rancor, 3 Commander Pyre (Zyan's Bossk deck uses the group's), 1 Krrsantan. **Rotation:** loses only Craving Power.
+Estimated match win rate, before and after: Boba 40 to 45%, Hemlock with Aggression 43 to 46%, Bossk 53 to 56%, Hemlock on Data Vault 39 to 40%.
+
+**Cards that would help most:** 2 Ninth Sister and 3 Commander Pyre (Zyan's Bossk deck uses the group's), about 1 point each and 2.4 together. Darth Maul, Boba Fett's Rancor and BT-1 add about half a point. More Krrsantan, Snoke, Gideon, 0-0-0 or Breach add nothing. **Rotation:** loses only Craving Power.
 
 ## Zyan: Bossk, Cruel Hunter, on Dendroid Wilds
 
@@ -77,7 +79,7 @@ Lists as of December 29, 2026, from `inbox.json`. The saved deck on the site win
 
 **The Warrior's action goes away when she deploys.** At 5 resources, deploying gives a 3/6 with Ambush. Staying back keeps the Ambush engine. Prefer to stay back with Raiding Party or Tribubble in hand.
 
-**Careful:** Raid only works on attack, so its blockers hit back weakly. Teeka can give a sturdier unit Sentinel. **Rotation:** loses nothing. The simulator doesn't know this deck well enough to score it.
+**Careful:** Raid only works on attack, so its blockers hit back weakly. Teeka can give a sturdier unit Sentinel. **Rotation:** loses nothing. The simulator plays it, and estimates 30% against the tournament field.
 
 ## Nigel: Rey, In Balance, on Origin Tree
 
@@ -102,6 +104,8 @@ Lists as of December 29, 2026, from `inbox.json`. The saved deck on the site win
 
 ## Against each other
 
-Simulated only: Kyle beats Zyan's Bossk 62%, Kyle beats Nigel 82%, Bossk beats Nigel 61%.
+Estimated match win rates, from simulation only: Kyle over Bossk 57%, Kyle over The Warrior 68%, Kyle over Nigel 67%, Bossk over The Warrior 60%, Bossk over Nigel 54%, Nigel over The Warrior 64%.
+
+Against the tournament field: Kyle 50%, Bossk 44%, Nigel 33%, The Warrior 30%.
 
 **Shared cards:** Kyle uses 2 0-0-0 and Bossk uses 3. Kyle and Bossk share Mining Guild Trespasser, Kyle and Nigel share Overgrowth and Outer Rim Garrison, and Zyan's two decks share Sullustan Sapper. Those are all commons.

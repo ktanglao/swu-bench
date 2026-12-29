@@ -62,7 +62,7 @@ Cards in a deck with a `user` are set aside: `free(id,sid)` is the count owned m
 
 Results saved on decks carry `SIMV`. Raise it after a simulator change that moves win rates, so old results are dropped and people run them again.
 
-`simulate()` runs `sim/worker.js` in a web worker: 300 games against each opponent in `FOES`. The worker loads `sim/engine.js` unchanged through a small stand-in for `require`, so keep `engine.js` and `opponents.js` free of other Node features.
+`simulate()` runs `sim/worker.js` in a web worker: 300 games against each opponent in `FOES`. The worker loads `sim/engine.js` unchanged through a small stand-in for `require`, so keep `engine.js` and `opponents.js` free of other Node features. Results are estimated match win rates, converted with `sim/scale.json`; the site never shows raw shares of games.
 
 - The result is stored on the deck as `sim`: `{k,r,n,un,at}`. `k` is `stamp(deck)`, so an edited deck drops its old result. `r` holds the eight win rates and the average. `un` lists cards the engine doesn't fully know.
 - `scoreOf(deck)` gives the numbers for lists: from `SIM` when the deck matches its recommended list, otherwise from `sim`.
@@ -158,4 +158,4 @@ There's no test suite in the repo. Use a headless browser, and replace the three
 
 ## Planned
 
-- **Teach the simulator more cards:** it models about 28 of 285 Premier events, so most new decks score as rough. Steps are in `sim/README.md`.
+- **Teach the simulator more cards:** it models about 31 of 285 Premier events, so most new decks score as rough. Steps are in `sim/README.md`.

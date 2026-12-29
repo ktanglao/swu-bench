@@ -11,7 +11,7 @@ Card art is loaded live from swu-db.com. Decks and card counts are saved in your
 - **Home:** the decks people are using come first, with a Choose button for anyone without one. A quick guide walks through signing in, adding cards, picking decks and shopping; hide it, or bring it back from the bottom of the page. Below is every deck, newest changes first, each showing one win rate. Tap a deck for its tournament result, matchups, card list and how many of its cards you own.
 - **Background:** a starfield drawn on a canvas (`sky` in `index.html`). Stars follow scrolling, touch, the mouse and phone tilt, stretch when you scroll fast, and jump when a deck opens. The planet and moon behind them are painted once by the page, with no image files. The animation slows down at rest, stops in a hidden tab, and stays still when the device asks for reduced motion.
 - **Deck:** its win rates, how to play it and matchups, then three views: the whole deck, full-width cards, and (on phones) an editable list. **Find cards** searches the pool and adds to the deck, and **Mark owned** lets you tap cards to set your count.
-- **Simulate this deck:** on a deck you made or edited, plays 2,400 quick games in your browser and shows a win rate for each matchup. It also runs by itself when you save a deck or add one that was waiting. It lists the cards the simulator only partly understands, and hides the score when there are too many.
+- **Simulate this deck:** on a deck you made or edited, plays 2,400 quick games in your browser and shows an estimated match win rate for each matchup. It also runs by itself when you save a deck or add one that was waiting. It lists the cards the simulator only partly understands, and hides the score when there are too many.
 - **Twin Suns:** switch Home to Twin Suns for a short rules summary and your Twin Suns decks, or set any deck's format to Twin Suns. It checks for two leaders on the same side, 80 cards and one copy of each.
 - **Shopping list:** what you still need for any mix of decks, with art and Amazon and TCGplayer searches.
 - **Deleting a deck:** open its row on Home and tap Delete deck. Your own decks are gone for good, for the whole group if you're signed in. Recommended decks are only hidden in that browser (`swu-hid`), and a button at the bottom of Home brings them back.
@@ -19,15 +19,15 @@ Card art is loaded live from swu-db.com. Decks and card counts are saved in your
 - **Shared inventory:** sign in with Google on Add cards. Everyone in the group sees and edits the same counts and saved decks. History lists recent changes and can undo them. Only accounts on the group's list get in. Decks and card lists prepared outside the site wait at the top of Home until someone adds or skips them.
 - **Who's using it:** pick Kyle, Nigel or Zyan on a deck. Its cards are set aside, so other decks and the shopping list count them as taken. Each person can have up to three standard and three Twin Suns decks.
 - **Scan cards:** take one photo of up to about 35 cards, overlapped so the top third of each shows. The site reads the names, and the aspect icons when several cards share a name, on your device and lists them to check before adding. The first scan downloads about 30 MB.
-- **Meta:** the ten most played leaders, how each works, how to beat it, and which recommended decks do best against it (`META` in `index.html`). It also charts every recommended deck's simulated win rate.
+- **Meta:** the ten most played leaders, how each works, how to beat it, and which recommended decks do best against it (`META` in `index.html`). It also charts every recommended deck's estimated win rate.
 - **Active deck:** the strip above the tabs shows the deck that Deck, the shopping list and your odds on Meta work on. On phones it folds away while you scroll down. Tap Switch to change it.
 - **Rig builder:** build around one unit. It opens from the Deck page.
 
 Tap any win percentage to see how it was worked out.
 
-## Simulated win rates
+## Estimated win rates
 
-`SIM` in `index.html` holds each deck's result over 2,000 simulated games against each of eight tournament decks (`FOES`, in order), then the average weighted by how common each opponent is (`MIX`, the same shares as `sim/field.json`). The simulator looks one move ahead and leaves out some card effects, so use the numbers to compare decks. Decks in `ROUGH` rely on upgrades or a fortress base, which it plays badly. The simulator, its results and how to run it are in [`sim/`](sim/README.md); `node sim/run.js --write` refreshes the numbers.
+`SIM` in `index.html` holds each deck's estimated match win rate against eight tournament decks (`FOES`, in order), then the average weighted by how common each opponent is (`MIX`, the same shares as `sim/field.json`). It comes from 2,000 simulated games per matchup, shrunk to fit real tournament records. The simulator looks one move ahead and leaves out some card effects, so use the numbers to compare decks. Decks in `ROUGH` rely on upgrades or a fortress base, which it plays badly. The simulator, its results and how to run it are in [`sim/`](sim/README.md); `node sim/run.js --write` refreshes the numbers.
 
 ## Changing a recommended deck
 

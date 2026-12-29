@@ -1,0 +1,13 @@
+{
+ "slope": 0.325,
+ "deck": {
+  "Lando": 0.104,
+  "Mace": -0.038,
+  "HemRed": 0.147,
+  "Boba": 0.074,
+  "Bossk": 0.072,
+  "Wicket": -0.057,
+  "HemDV": -0.1,
+  "SidTour": -0.202
+ }
+}

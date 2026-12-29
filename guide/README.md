@@ -13,7 +13,7 @@ Background for deck advice: how the game is played, what wins, and what the grou
 ## Before giving advice
 
 1. Read the actual card text in `index.html`. Names repeat across sets with different text and stats, so go by id.
-2. Prefer real results over simulated ones. `sim/real.json` has head-to-head records for 15 decks, and `node sim/real.js` shows where the simulator is wrong.
+2. Prefer real results over simulated ones. `sim/real.json` has head-to-head records for 15 decks. When quoting the simulator, give the estimated match win rate, not the share of games: 10 points in games is worth only 3 or 4 in matches.
 3. Check which cards the person owns, and what is already set aside for the other two decks.
 4. Say when something leaves on February 12, 2027.
 5. Mark anything unverified as unverified.
