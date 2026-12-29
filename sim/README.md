@@ -24,6 +24,7 @@ Last run: December 28, 2026. 19 decks, 2,000 games per matchup, about 4 minutes 
 | `cards.js` | Loads card data and the recommended decks (`PRE`) from `../index.html` |
 | `opponents.js` | Tournament lists for Wicket, Mace Windu and Lando |
 | `field.json` | The eight opponents, their share of the tournament field and, where known, their real win rate |
+| `real.json`, `real.js` | Real head-to-head records for 15 decks, and a comparison with the simulator |
 | `results.json` | Output of the last `--write` run |
 
 ## How it plays
@@ -43,21 +44,15 @@ Last run: December 28, 2026. 19 decks, 2,000 games per matchup, about 4 minutes 
 | Sidious, tournament | 52% | 46.4% |
 | Bossk | 46% | 52.2% |
 
-The two columns measure different things. The simulated one is single games against eight decks. The tournament one is whole matches, with sideboards, against everything people brought, and a draw counts as not winning. Real results in the same matchups are a fairer check (SWU Meta Stats, November 1 to December 28, 2026, draws left out):
+The two columns measure different things. The simulated one is single games against eight decks. The tournament one is whole matches, with sideboards, against everything people brought, and a draw counts as not winning.
 
-| Matchup | Simulated | Tournament | Matches |
-| --- | --- | --- | --- |
-| Hemlock red beats Lando | 67% | 66% | 76 |
-| Boba Fett beats Lando | 77% | 71% | 52 |
-| Bossk beats Lando | 65% | 72% | 36 |
-| Boba Fett beats Mace Windu | 72% | 78% | 32 |
-| Boba Fett beats Hemlock red | 80% | 67% | 27 |
-| Boba Fett beats Bossk | 67% | 54% | 24 |
-| Hemlock Data Vault beats Lando | 72% | 46% | 24 |
-| Boba Fett beats Wicket | 67% | 36% | 14 |
-| Boba Fett beats Sidious | 69% | 83% | 6 |
+A fairer check is the same matchup in both. `real.json` holds 105 real pairings from [SWU Competitive Hub](https://www.swu-competitivehub.com/matchup-matrix/), read December 29, 2026, and `node sim/real.js` compares them:
 
-With this few matches, each tournament figure can be off by 10 points or more. Against the opponents listed, Boba Fett won 65% of real matches and 71% of simulated games.
+- The average gap is 12 points, weighted by matches. Part of that is small samples: 25 matches can be off by 20 points.
+- It picks the same favorite in 11 of the 16 pairings with 20 or more matches.
+- **It underrates Lando by about 20 points** against Mace, Wicket, Hemlock on Data Vault and Sidious. His Credits and long-game plan aren't played well.
+- It overrates Hemlock with Aggression against Bossk by about 20 points, and underrates him against Wicket and Boba by about 15.
+- When a real record of 20 or more matches exists, use it instead of the simulated number.
 
 - Use it to compare versions of one deck. Don't read a result as a real win rate.
 - Ignore gaps under about 3 points in one matchup, or 2 points overall.

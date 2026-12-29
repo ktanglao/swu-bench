@@ -18,4 +18,6 @@ need(read('sim/README.md').includes(`${PRE.length} decks,`),`sim/README.md shoul
 for(const n of h.match(/const PEOPLE=\[(.*?)\]/)[1].match(/\w+/g))need(a.includes(n),`AGENTS.md doesn't mention ${n}`);
 for(const c of uniq(read('firestore.rules'),/match \/(\w+)\//g).filter(c=>c!='databases'))need(a.includes('`'+c+'/'),`AGENTS.md doesn't describe the ${c} collection`);
 need(!/[\w.]+@(?!example\.com)[\w-]+\.\w+/.test(read('firestore.rules')),'firestore.rules has a real email address; use placeholders');
+try{require('child_process').execFileSync('node',[__dirname+'/guide/make-cards.js','--check'],{stdio:'pipe'})}catch{bad.push('guide/cards.md is out of date; run node guide/make-cards.js')}
+for(const f of ['play','meta','history','decks','cards'])need(read('guide/README.md').includes(`(${f}.md)`)&&fs.existsSync(`${__dirname}/guide/${f}.md`),`guide/${f}.md is missing or not linked from guide/README.md`);
 if(bad.length){console.error('Docs are out of date:\n- '+bad.join('\n- '));process.exit(1)}console.log('Docs match the code.');

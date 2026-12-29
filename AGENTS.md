@@ -10,6 +10,7 @@ Read this first. It describes how the site works now, not its history. What a vi
 4. The site is mostly used on phones. Check 390px wide first, then 1280px, with no sideways scrolling.
 5. Never commit the group's email addresses, a service account key or any password. The repo is public.
 6. Tournament numbers need a source and a date. Mark simulated numbers as simulated.
+7. **Read [guide/README.md](guide/README.md) before giving deck or strategy advice.** When a deck in `inbox.json` changes, update its section in `guide/decks.md`. After changing card data, run `node guide/make-cards.js`; the docs check fails if that index is out of date.
 
 ## Layout of the repo
 
@@ -18,6 +19,7 @@ Read this first. It describes how the site works now, not its history. What a vi
 | `index.html` | The whole site: styles, markup, card data (`window.CARDS`) and script. No build step |
 | `scan.js`, `scan-worker.js` | Card scanning, loaded the first time someone scans |
 | `sim/` | The deck simulator, run with Node |
+| `guide/` | Game notes: how to play, the meta, history, the group's decks, and a generated card index. Start at `guide/README.md` |
 | `firestore.rules` | Template of the database access rules, with placeholder emails. The live rules are in the Firebase console |
 | `check-docs.js` | Compares these docs with the code |
 

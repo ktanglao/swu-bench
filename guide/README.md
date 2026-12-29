@@ -1,0 +1,30 @@
+# Game notes
+
+Background for deck advice: how the game is played, what wins, and what the group's decks do. Last researched December 29, 2026.
+
+| File | Use it for |
+| --- | --- |
+| [play.md](play.md) | Timing rules, sequencing, resources, initiative, sideboarding |
+| [meta.md](meta.md) | The current Premier field, real matchup results, suspended cards, rotation |
+| [history.md](history.md) | Past formats and major events, and what they teach |
+| [decks.md](decks.md) | Plans, combos and weak points for Kyle's, Zyan's and Nigel's decks |
+| [cards.md](cards.md) | The whole Premier pool sorted by what cards do. Generated |
+
+## Before giving advice
+
+1. Read the actual card text in `index.html`. Names repeat across sets with different text and stats, so go by id.
+2. Prefer real results over simulated ones. `sim/real.json` has head-to-head records for 15 decks, and `node sim/real.js` shows where the simulator is wrong.
+3. Check which cards the person owns, and what is already set aside for the other two decks.
+4. Say when something leaves on February 12, 2027.
+5. Mark anything unverified as unverified.
+
+## Keeping it current
+
+- The meta moves weekly. Refresh `meta.md` and `sim/real.json` when they're more than two weeks old, or after a set release, rotation or suspension.
+- After new cards are added to the site, run `node guide/make-cards.js`.
+- When someone changes a deck, update its section in `decks.md`.
+
+### Sources that load, and ones that don't
+
+- Work with a plain page fetch: SWU Competitive Hub (`/matchup-matrix/`, `/meta/`, `/suspended-list/`, event pages), TCG Contender (`/swu/meta`), Holocron Card Hub (`/meta`), Starflash, swumeta.net.
+- Come back empty because they need JavaScript: official articles on starwarsunlimited.com, TCGplayer articles, the rules pages on swudb.com and starwarsunlimited.gg. Search results still show short extracts.

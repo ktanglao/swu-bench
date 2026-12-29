@@ -1,0 +1,107 @@
+# The group's decks
+
+Lists as of December 29, 2026, from `inbox.json`. The saved deck on the site wins if they differ. Combos come from the card texts. Lines marked **(check)** depend on a ruling nobody has looked up.
+
+## Kyle: Darth Sidious, There Is No Mercy, on Origin Tree
+
+**Plan:** a midrange deck that removes a unit most rounds while its own units keep attacking. Every hit of 4 or more damage adds 1 damage somewhere else.
+
+**Getting the most from Sidious**
+
+- Before he deploys, his ability works once a round, because it exhausts him. Trigger it with the hit that leaves a unit on 1 HP somewhere else.
+- Once deployed at 6 resources it has no limit, so every hit of 4 or more pings. Snoke hitting four units can mean four pings.
+- Haymaker, Breach, Overgrowth and Craving Power count when the unit's power is 4 or more. The simulator treats a unit's damage as damage you dealt. **(check)**
+- Weak triggers: Veers, Convert, Storm Raider and Haxion hit for less than 4 unless Raid or Haymaker raises them. Haxion attacks for 4.
+
+**Combos**
+
+- **Breach with an Overwhelm unit** (Veers, Garrison, Ninth Sister, Snoke): the extra damage goes to the base.
+- **Darth Vader gives everyone Ambush.** Units played after him attack at once. Choose the order: "When Played" damage first to clear a blocker, or Ambush first.
+- **Overgrowth** removes a unit and adds a resource. At 5 resources (round 4 if you never skip one) it puts a 7-drop a round closer.
+- **0-0-0** needs an Aggression card in the discard pile. Open Fire or a defeated red unit is enough.
+- **Moff Gideon** can only return a non-unique Imperial unit, which here means Prototype TIE Advanced.
+- **Snoke:** play him when you have fewer units, and attack with the ones you'll lose first. He draws a card for each of yours that dies.
+
+**Clashes in the deck:** General Grievous stops all base healing, so Secessionist Convert's Restore does nothing after him.
+
+**Curve:** two cheap units, then 0-0-0, Gideon or the TIE, then removal and 5/5s, then a 7-drop. Resource extra 7- and 8-drops early.
+
+**Real results** (tournament Sidious lists, small samples): even or better against Mace with a Vigilance base, Wicket and Bossk. Bad against Hemlock on Data Vault (21% of 7), Mace with an Aggression base (22% of 9), Talzin (22% of 9) and Boba (25% of 4).
+
+**Side deck:** 3 Rogue-class Starfighter, 3 Banking Clan Warship, 3 Corpo Thugs, 1 Persecutor.
+
+| Against | Out | In |
+| --- | --- | --- |
+| Boba Fett | 3 Filthy Dianoga, 2 Open Fire, 2 0-0-0 | 3 Rogue-class, 3 Warship, 1 Persecutor |
+| Hemlock, Aggression | 3 Overgrowth, 1 Open Fire | 3 Corpo Thugs, 1 Persecutor |
+| Bossk | 3 Prototype TIE, 3 Filthy Dianoga | 3 Rogue-class, 3 Warship |
+| Hemlock, Data Vault | 1 Overgrowth | 1 Persecutor |
+
+**Cards that would help most:** 2 Ninth Sister, 2 Boba Fett's Rancor, 3 Commander Pyre (Zyan's Bossk deck uses the group's), 1 Krrsantan. **Rotation:** loses only Craving Power.
+
+## Zyan: Bossk, Cruel Hunter, on Dendroid Wilds
+
+**Plan:** chip many units with 1 damage, use the damage, and take their hand apart while they're exhausted.
+
+**Combos**
+
+- **Bossk needs a damaged enemy.** Ping first, then use him: he swaps 1 damage for a Weakness token, which is a permanent -1/-1. On a unit with 1 HP left it finishes the unit off.
+- **Deployed, he hits any unit with a token on it for 2.** Your own Weakness tokens and their Shields, Experience and Advantage all count.
+- **IG-2000 or War Juggernaut, then Punishing One:** each damaged enemy unit gives Punishing One Raid 1. War Juggernaut also grows for every damaged unit.
+- **HK-47** turns each enemy unit defeated into 1 base damage. Play him before a round of pings.
+- **Dendroid Wilds is an Endor base,** so Adamant Ewoks always ping and Nightfall always includes an attack.
+- **Hold For Questioning** needs an enemy unit that shares an aspect with a card in their hand. Aim it at a unit in their main color.
+- **BT-1 and events fill the discard pile** for 0-0-0.
+- **Shadow of Stygeon Prime** locks a unit and deals 2 to their base every round, so play it early and on something they can't easily lose. **Frozen in Carbonite** only locks. Don't use either on a Sentinel you need to attack past, because it keeps blocking.
+
+**Careful:** no healing at all, and most units have 4 or less HP. It loses to Mace's sturdy units.
+
+**Real results:** 54% over 370 matches for tournament Bossk lists. Strong against Lando (72% of 32) and Hemlock with Aggression (62% of 26). Weak against Mace with Aggression (38% of 26) and Hemlock on Data Vault (25% of 12).
+
+**Closest upgrades:** General Grievous, Shin Hati (leaves), Third Sister, Arvel Skeen. **Rotation:** loses 11 cards: 3 HK-47, 3 IG-2000, 3 War Juggernaut, 2 Punishing One. **Eternal:** War Juggernaut and IG-2000 are suspended there.
+
+## Zyan: The Warrior, Deft Duelist, on Jundland Wastes
+
+**Plan:** cheap units with low power and high Raid, which hit hard only when attacking. The Warrior gives Ambush to a unit with 3 or less power for 1 resource.
+
+**Combos**
+
+- **Raiding Party is the best target in the deck.** Its power is 0 and its Raid is 6. The Warrior can play it with Ambush at 6 resources, so it hits a unit for 6 at once.
+- **Commandeered Tour Shuttle readies a unit with 3 or less power.** Raiding Party and Tribubble Bongo Sub both qualify, so they attack twice.
+- **Volley Fire deals damage equal to a unit's Raid** for 1 resource: 6 with Raiding Party, 3 with Tribubble, 2 more with Enraged on it. The unit doesn't need to be ready.
+- **Fett's Firespray lets units with Ambush attack bases.** With it out, The Warrior's Raiding Party hits the base for 6. Firespray itself has no Ambush.
+- **Jundland Wastes is a Tatooine base,** so Raiding Party always exhausts a unit and Sandcrawler can return an upgrade.
+- **Honorable Nite Owl's Support** lends Raid 1 to another attacker.
+- **Corona Squadron X-Wing** gives a resource back when it attacks, so attack with it before spending.
+- **Infiltrator's Skill on Tribubble or Raiding Party** gets the big Raid past Sentinels and Shields.
+
+**The Warrior's action goes away when she deploys.** At 5 resources, deploying gives a 3/6 with Ambush. Staying back keeps the Ambush engine. Prefer to stay back with Raiding Party or Tribubble in hand.
+
+**Careful:** Raid only works on attack, so its blockers hit back weakly. Teeka can give a sturdier unit Sentinel. **Rotation:** loses nothing. The simulator doesn't know this deck well enough to score it.
+
+## Nigel: Rey, In Balance, on Origin Tree
+
+52 cards by choice.
+
+**Plan:** block with Sentinels, heal, and win late with large units.
+
+**Combos**
+
+- **Rey gives Experience to a damaged unit,** so attack with units that survive, or block with Sentinels, then use her. One token turns on Cinta Kaz (Sentinel), Peppi Bow (+1/+1) and Finn (Restore 2).
+- **The Darksaber makes its unit a leader unit,** so removal that says "non-leader" can't touch it. Put it on a healthy unique unit such as Finn, Kelnacca or Luke. Not on Vehicles.
+- **Mastery** costs 3 on a unique unit, and also counts as an upgrade for the three units above.
+- **Doctor Pershing's Support** lets another unit attack and draw a card if it has 3 or more HP left. Play him when a sturdy unit is ready.
+- **Kelnacca:** 7 resources gives one hit of 4, 10 gives two.
+- **T-6 Shuttle** gives +2/+2 and an attack each round. The shuttle exhausts, but still blocks as a Sentinel.
+- **Luminara Unduli** gives an attack with +2 for every unit played, herself included. Save cheap units for the round after her.
+- **Trask Walker** returns a unit of 7 or less from the discard pile, every attack.
+- **Raddus** makes their cards cost 3 more while it's exhausted, so attack with it early in the round.
+- **Overgrowth** works here too, since Origin Tree is a Kashyyyk base.
+
+**Careful:** it starts slowly. Resource the 7-, 8- and 9-drops early. Against Kyle's deck, General Grievous turns off every heal. **Rotation:** loses nothing. **Better leaders for these cards in simulation:** Luke Skywalker (I Can Save Him) or Vel Sartha.
+
+## Against each other
+
+Simulated only: Kyle beats Zyan's Bossk 62%, Kyle beats Nigel 82%, Bossk beats Nigel 61%.
+
+**Shared cards:** Kyle uses 2 0-0-0 and Bossk uses 3. Kyle and Bossk share Mining Guild Trespasser, Kyle and Nigel share Overgrowth and Outer Rim Garrison, and Zyan's two decks share Sullustan Sapper. Those are all commons.
