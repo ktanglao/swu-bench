@@ -104,6 +104,7 @@ Nothing outside the site can write to the shared inventory. To hand over a deck 
 - Cards: `{id, title, cards: {cardId: count}}`. Commons can be listed; they're ignored.
 - Give every entry a new `id`, because used ones are remembered in the `done` field of `shared/cards`. `boxDone(id)` sets it. Entries that everyone is finished with can be deleted.
 - To send a newer version of a deck, use a new `id` and set `as` to the first entry's `id`. It then replaces that deck instead of adding a second one.
+- `boxLoad()` reads the file when the page opens and each time it comes back into view. If the group's data can't be reached, the box says so instead of hiding.
 - `boxOpen(id)` reuses the link dialogs, through `askDeck(deck,id)` and `scanShow()`.
 
 ## Shared inventory
