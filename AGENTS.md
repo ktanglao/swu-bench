@@ -39,6 +39,15 @@ GitHub Pages publishes `main` at <https://ktanglao.github.io/swu-bench>, usually
 | `shop` | `shop()` | Shopping list |
 | `rig` | `drawRig()` | Build around one unit, phones only as its own view |
 
+### Back button
+
+Each view and each open dialog is one browser history entry, `{v: view, l: dialogs open, d: depth}`, and the view is in the address (`#meta`), so a reload stays put.
+
+- `view()`, `open()` and closing a dialog only change the page. `navSync()` then brings the history in line, so never call `pushState` or `history.back()` anywhere else.
+- Back closes the top dialog first, then returns to the previous view at its old scroll position.
+- A card opened from another dialog calls `dlgOver()`, which keeps the dialog underneath. `dlgBack()` returns to it. Use `dlgBack()` for a close button and `dlg.close()` when an action is finished.
+- `history` is also the name of the function that shows recent card changes. Use `hist` for the browser's history.
+
 Nearly all clicks go through one `document` click listener that reads `data-*` attributes, then button ids. Dialogs use `open(html)`.
 
 ## Main state
