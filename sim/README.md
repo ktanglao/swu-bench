@@ -71,7 +71,7 @@ With this few matches, each tournament figure can be off by 10 points or more. A
 - Units with Support lend only their Overwhelm and Raid to the unit that attacks. Nightbrother's returned unit and Gallius Rax's bonus are modeled.
 - "Disclose" effects check the hand for the needed icons, and are always used when possible.
 - One Plot card at most is played when a leader deploys.
-- Boba Fett is assumed to give +4/+4 as an upgrade. The card data doesn't list it. At +3/+3 the average drops from 69% to 64%, so check it against the printed card.
+- Boba Fett gives +4/+4 as an upgrade. The card data doesn't list it, but SWUDB and the publisher's article confirm it.
 - Lando's credit action uses the average chance of hitting the right aspect.
 - Most effects pick the target worth the most; the player logic doesn't weigh other targets.
 

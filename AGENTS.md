@@ -58,6 +58,8 @@ Cards in a deck with a `user` are set aside: `free(id,sid)` is the count owned m
 
 ## Simulating on the site
 
+Results saved on decks carry `SIMV`. Raise it after a simulator change that moves win rates, so old results are dropped and people run them again.
+
 `simulate()` runs `sim/worker.js` in a web worker: 300 games against each opponent in `FOES`. The worker loads `sim/engine.js` unchanged through a small stand-in for `require`, so keep `engine.js` and `opponents.js` free of other Node features.
 
 - The result is stored on the deck as `sim`: `{k,r,n,un,at}`. `k` is `stamp(deck)`, so an edited deck drops its old result. `r` holds the eight win rates and the average. `un` lists cards the engine doesn't fully know.
