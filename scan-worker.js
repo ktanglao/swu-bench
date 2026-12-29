@@ -16,13 +16,14 @@ function boxes(P,w,h){const seen=new Uint8Array(w*h),q=new Int32Array(w*h),out=[
     for(let k=0;k<b;k++){const x=q[k]%w-mx,y=(q[k]/w|0)-my,u=x*c+y*s,v=y*c-x*s;if(u<u0)u0=u;if(u>u1)u1=u;if(v<v0)v0=v;if(v>v1)v1=v}
     const L=u1-u0+1,T=v1-v0+1;if(L<T*1.1)continue;const d=L*T*1.6/(2*(L+T)),mu=(u0+u1)/2,mv=(v0+v1)/2;out.push({x:mx+mu*c-mv*s+.5,y:my+mu*s+mv*c+.5,w:L+2*d,h:T+2*d,t})}return out}
 let photo=null;
-onmessage=async({data:{full,W,H,small,w,h,again}})=>{try{const{det,rec,keys}=await start();
+onmessage=async({data:{full,W,H,small,w,h,again,tile}})=>{try{const{det,rec,keys}=await start();
   // second call: read these exact strips of the same photo
-  if(again){const L=await strips(again,photo,rec,keys);photo=null;return postMessage({lines:L})}
-  photo={full,W,H};say(.36,'Finding the cards');
+  if(again){const L=await strips(again,photo,rec,keys);return postMessage({lines:L})}
+  // a closer look at one part of the same photo, when names are small
+  if(!tile)photo={full,W,H};const{x:ox,y:oy,W:tw,H:th}=tile||{x:0,y:0,W,H};if(!tile)say(.36,'Finding the cards');else say(.45,'Looking closer');
   const N=w*h,x=new Float32Array(N*3),M=[.485,.456,.406],S=[.229,.224,.225];for(let i=0;i<N;i++)for(let c=0;c<3;c++)x[c*N+i]=(small[i*4+2-c]/255-M[c])/S[c];
-  const D=await det.run({[det.inputNames[0]]:new ort.Tensor('float32',x,[1,3,h,w])}),B=boxes(D[det.outputNames[0]].data,w,h),kx=W/w,ky=H/h;
-  postMessage({lines:await strips(B.map(b=>({x:b.x*kx,y:b.y*ky,w:b.w*kx,h:b.h*ky,t:b.t})),photo,rec,keys)})}catch(e){postMessage({e:String(e&&e.message||e)})}};
+  const D=await det.run({[det.inputNames[0]]:new ort.Tensor('float32',x,[1,3,h,w])}),B=boxes(D[det.outputNames[0]].data,w,h),kx=tw/w,ky=th/h;
+  postMessage({lines:await strips(B.map(b=>({x:b.x*kx+ox,y:b.y*ky+oy,w:b.w*kx,h:b.h*ky,t:b.t})),photo,rec,keys)})}catch(e){postMessage({e:String(e&&e.message||e)})}};
 async function strips(B,{full,W,H},rec,keys){const lines=[];let n=0;
   for(const b of B){const bw=b.w,bh=b.h,z=48/bh,tw=Math.min(960,Math.max(16,Math.round(bw*z))),f=new Float32Array(3*48*tw),c=Math.cos(b.t),s=Math.sin(b.t),cx=b.x,cy=b.y,m=Math.max(1,Math.min(3,Math.round(1/z)));
     // average m by m samples when shrinking, so small text stays clean

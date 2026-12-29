@@ -73,8 +73,9 @@ Results saved on decks carry `SIMV`. Raise it after a simulator change that move
 - `scan-worker.js` finds and reads every line of text with PaddleOCR's PP-OCRv4 models on ONNX Runtime. Both come from jsDelivr at pinned versions, about 30 MB on first use. Photos never leave the device.
 - `scan.js` works out which lines are card names. It matches them against `C`, using the UNIT, EVENT, UPGRADE, LEADER or BASE label at the top of each card for position and scale. Distances are in reference pixels, on a card 565 wide.
 - Upgrades print their name twice, so a name with the card's trait right under it and no type label above is dropped.
-- When several cards share a name, the subtitle decides. If it can't be read, `hits[].ids` has more than one id and the person picks.
-- Measured on 14 made-up photos of 14 real cards, December 28, 2026: every name was read in all of them. Up to 36 cards a photo, subtitles were also read. At 50, about a quarter needed a choice. Not yet measured on real phone photos.
+- When several cards share a name, three things decide, in order: the subtitle, the rules text, then the colors of the aspect icons under the cost (`icons` and `tint` in `scan.js`). If none is clear, `hits[].ids` has more than one id and the person picks. Icons are skipped when another card covers them.
+- When names are small in the shrunken photo, it reads four overlapping close-ups and merges the lines.
+- Measured December 28, 2026. On 14 made-up photos: 318 of 318 cards, right version every time, up to 50 a photo. On two real phone photos of the same 50-card pile, overlapped: 45 and 48 found, none wrong. Real misses were blurred or half-covered names.
 - For a new card layout, check the `LABEL` table in `scan.js`.
 
 ## Quick guide
