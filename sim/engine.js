@@ -196,7 +196,7 @@ function game(A,B,first,sd,log){seed=sd;const P=[A,B].map(D=>{const dk=[...D.mai
   for(const s of[0,1])if(!g.P[E(s)].us.some(u=>u.d.id=='SEC_037'))for(const u of g.P[s].us)if(u.lock==1){u.lock=0;u.ex=0}}
  return{win:g.win>=0?g.win:g.P[0].hp>=g.P[1].hp?0:1,rn:g.rn,timeout:g.win<0}}
 const find=n=>PRE.find(d=>d.name==n);
-const DECKS={SidNew:find('Sidious without Pyre, BT-1 or 0-0-0'),SidTour:find('Sidious, no mercy'),HemB:find('Hemlock red, B rotation'),HemRed:find('Hemlock red, Cookeville winner'),HemDV:find('Hemlock, Data Vault'),Boba:find('Boba’s bombers'),Bossk:find('Bossk’s hunt'),Wicket:{...HERO.wicket,name:'Wicket'},Mace:{...HERO.mace,name:'Mace'},Lando:{...HERO.lando,name:'Lando'}};
+const DECKS={SidNew:find('Sidious without Pyre or BT-1'),SidTour:find('Sidious, no mercy'),HemB:find('Hemlock red, B rotation'),HemRed:find('Hemlock red, Cookeville winner'),HemDV:find('Hemlock, Data Vault'),Boba:find('Boba’s bombers'),Bossk:find('Bossk’s hunt'),Wicket:{...HERO.wicket,name:'Wicket'},Mace:{...HERO.mace,name:'Mace'},Lando:{...HERO.lando,name:'Lando'}};
 for(const k in DECKS)DECKS[k]=deck(DECKS[k]);
 module.exports={ATT,FT,deck,find,DECKS,game,W,DEF,EVT,UPG,PLAY,ATK,rem,pw};
 if(require.main===module){// node sim/engine.js lists cards whose effects aren't modeled
