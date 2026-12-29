@@ -34,7 +34,7 @@ const raid=(g,s,u)=>u.d.raid+u.rd+(!u.lead&&u.d.c>=3&&g.P[s].D.L.id=='HMW_007'?1
 function uval(g,s,u){const w=pw(g,s,u),h=rem(u);if(h<=0)return 0;let v=1+w*1.15+Math.min(h,9)*.8+u.sh*1.7+u.d.raid*.7+u.d.rest*.7;
  if(kw(g,s,u,'sentinel'))v+=.8;if(u.d.k.overwhelm)v+=.4;if(u.d.k.saboteur)v+=.4;if(u.cond)v*=.45;if(u.lock)v=v*.25-(u.lock==2?4:0);/* Shadow of Stygeon Prime also hurts its controller's base every round */if(u.debt)v*=.25;
  const id=u.d.id;v+=(EV[id]||0)+u.rd*.7+u.rs*.7+u.sb*.4;if(id=='HMW_066')v+=nf(g,s)*.7;if(!u.ex)v+=.4+w*.12;return v}
-const EV={LAW_173:.8,LAW_174:1,LOF_130:.8,HMW_045:1,HMW_062:.8,JTL_237:3.5,JTL_240:1.5,ASH_146:1,HMW_115:.6,LAW_037:1.6,IC27_026:2,JTL_151:1,JTL_250:1.5,SEC_148:1,IC27_151:.7,JTL_162:1.5,ASH_153:1,HMW_044:.6,IC27_124:3,LAW_101:2,LAW_224:1.5,HMW_111:0,SEC_133:.8,IC27_102:.5,ASH_179:1,IC27_035:1,HMW_056:1,LOF_200:1.5,SEC_051:1.5};
+const EV={LAW_178:2,LAW_173:.8,LAW_174:1,LOF_130:.8,HMW_045:1,HMW_062:.8,JTL_237:3.5,JTL_240:1.5,ASH_146:1,HMW_115:.6,LAW_037:1.6,IC27_026:2,JTL_151:1,JTL_250:1.5,SEC_148:1,IC27_151:.7,JTL_162:1.5,ASH_153:1,HMW_044:.6,IC27_124:3,LAW_101:2,LAW_224:1.5,HMW_111:0,SEC_133:.8,IC27_102:.5,ASH_179:1,IC27_035:1,HMW_056:1,LOF_200:1.5,SEC_051:1.5};
 // ---- effects
 /* Disclose: the hand must show the listed aspect icons */
 const shows=(g,s,need)=>{const n={};for(const a of need)n[a]=(n[a]||0)+1;for(const c of g.P[s].hand)for(const a of c.a)if(n[a])n[a]--;return Object.values(n).every(x=>!x)};
@@ -70,7 +70,9 @@ function discard(g,s,rand){const p=g.P[s];if(!p.hand.length)return null;let i=0;
 const hv=(p,c)=>-Math.abs(p.D.cost[c.id]-p.res-1);
 function enter(g,s,d,o={}){const u=mk(d);if(o.rdy||d.id=='HMW_203')u.ex=0;if(d.k.shielded)u.sh++;g.P[s].us.push(u);return u}
 function tok(g,s,d){return enter(g,s,d)}
-const DIE={LAW_097:(g,s)=>heal(g,s,2),IC27_015:(g,s)=>heal(g,s,2),LOF_057:(g,s)=>{const p=g.P[s];const k=p.deck.slice(-5).findIndex(c=>c.tr.includes('FORCE')&&c.t=='Unit');if(k>=0){const i=Math.max(0,p.deck.length-5)+k;p.hand.push(p.deck.splice(i,1)[0])}},
+/* Persecutor: 3 damage to each unit in the arena where it helps most */
+const law178=(g,s)=>{let b=-1,bv=0;for(const a of[0,1]){let v=0;for(const q of[0,1])for(const u of g.P[q].us)if(u.d.ar==a&&rem(u)>0&&!u.sh){const x=3>=rem(u)?uval(g,q,u)+1:2.4;v+=q==s?-x:x}if(v>bv){bv=v;b=a}}if(b>=0)for(const q of[0,1])for(const u of[...g.P[q].us])if(u.d.ar==b)dmg(g,q,u,3,q==s?-1:s,q!=s)};
+const DIE={IC27_099:(g,s)=>{const t=pick(g,s,u=>u.ex&&u.d.tr.includes('IMPERIAL'),u=>pw(g,s,u));if(t)t.ex=0},LAW_097:(g,s)=>heal(g,s,2),IC27_015:(g,s)=>heal(g,s,2),LOF_057:(g,s)=>{const p=g.P[s];const k=p.deck.slice(-5).findIndex(c=>c.tr.includes('FORCE')&&c.t=='Unit');if(k>=0){const i=Math.max(0,p.deck.length-5)+k;p.hand.push(p.deck.splice(i,1)[0])}},
  ASH_097:(g,s)=>{const p=g.P[s];let b=-1;p.disc.forEach((c,i)=>{if(!c.u&&c.t=='Unit'&&c.tr.includes('IMPERIAL')&&(b<0||c.c>p.disc[b].c))b=i});if(b>=0)p.hand.push(p.disc.splice(b,1)[0])},
  JTL_162:(g,s)=>indirect(g,s,3),SEC_148:(g,s)=>{if(shows(g,s,['Aggression','Heroism']))tok(g,s,SPY).ex=0},ASH_153:(g,s)=>hit(g,s,2,{}),SEC_094:(g,s)=>{if(shows(g,s,['Command','Command','Heroism']))draw(g,s,1)},HMW_044:(g,s)=>{const p=g.P[s];if(p.res<g.P[E(s)].res&&p.hand.length>1){discard(g,s);rput(p,p.disc.pop());rtop(p)}},
  IC27_124:(g,s)=>{for(const u of g.P[E(s)].us)dmg(g,E(s),u,5,s,1);base(g,E(s),5,s,1)},LOF_200:(g,s)=>{const t=pick(g,E(s),u=>!u.lead&&!u.d.ar,u=>uval(g,E(s),u));if(t){const q=g.P[E(s)];q.us.splice(q.us.indexOf(t),1);if(!t.d.tok)q.deck.unshift(t.d)}},
@@ -81,7 +83,7 @@ const exh=(g,s,f)=>{const t=pick(g,E(s),u=>!u.ex&&(!f||f(u)),u=>pw(g,E(s),u));if
 const xatk=(g,s,o={},f)=>{ // extra attack from an effect
  let b=null,bv=0;for(const u of g.P[s].us){if(u.ex&&!o.evenEx||f&&!f(u)||rem(u)<=0)continue;for(const t of targets(g,s,u,o.noBase)){const v=avalue(g,s,u,t,o);if(v>bv){bv=v;b=[u,t]}}}if(b)attack(g,s,b[0],b[1],o)};
 const avalue=(g,s,u,t,o={})=>{const w=pw(g,s,u)+raid(g,s,u)+(o.tw||0),e=E(s);if(!t)return w*1.3+(w>=g.P[e].hp?500:0);const k=!t.sh&&w>=rem(t),r=!u.sh&&pw(g,e,t)>=rem(u);if(r&&u.d.id=='IC27_142')return-uval(g,s,u);return(k?uval(g,e,t)+.5:Math.min(w,rem(t))*.7)-(r?uval(g,s,u):u.sh?1:pw(g,e,t)*.6)};
-const PLAY={LOF_070:(g,s)=>{const p=g.P[s];let n=0;if(p.disc.some(c=>c.a.includes('Villainy')))n++;if(p.disc.some(c=>c.a.includes('Heroism')))n++;while(n--){const t=best(g,s,3);if(t)t.th-=3,t.tw-=3,settle(g)}},
+const PLAY={LAW_178:law178,IC27_108:(g,s,u)=>{if(g.P[s].us.length<g.P[E(s)].us.length)u.ex=0},LOF_070:(g,s)=>{const p=g.P[s];let n=0;if(p.disc.some(c=>c.a.includes('Villainy')))n++;if(p.disc.some(c=>c.a.includes('Heroism')))n++;while(n--){const t=best(g,s,3);if(t)t.th-=3,t.tw-=3,settle(g)}},
  LAW_039:(g,s,u)=>{u.xp++;hit(g,s,pw(g,s,u),{f:v=>!v.d.ar})},HMW_062:(g,s)=>weak(g,s,1),ASH_053:(g,s)=>{let l=6;for(;;){const t=pick(g,E(s),u=>!u.lead&&rem(u)<=l,u=>uval(g,E(s),u)-rem(u)*.9);if(!t)break;l-=rem(t);t.dmg=999;tok(g,s,MANDO)}},
  JTL_041:(g,s)=>kill(g,s),SEC_037:(g,s)=>{const t=shows(g,s,['Vigilance','Vigilance','Villainy'])&&pick(g,E(s),u=>1,u=>uval(g,E(s),u));if(t){t.ex=1;t.lock=1}},HMW_036:(g,s,u)=>{const p=g.P[s];while(p.rd>=3){p.rd-=3;hit(g,s,pw(g,s,u),{})}},LAW_101:law101,
  HMW_110:(g,s)=>{const e=E(s),t=pick(g,e,u=>!u.lead&&u.d.c<=3&&rem(u)>2&&!(u.d.u&&g.P[s].us.some(v=>v.d.full==u.d.full)),u=>uval(g,e,u));if(t){const q=g.P[e];q.us.splice(q.us.indexOf(t),1);t.own=t.own>=0?t.own:e;t.wk+=2;g.P[s].us.push(t)}},
@@ -110,7 +112,7 @@ function skeen(g,s){const q=g.P[E(s)];if(q.cr){q.cr--;hit(g,s,1,{})}}
 function fire(g,s){indirect(g,s,g.P[s].D.L.id=='JTL_009'?2:1)}
 function just(g,s,u){const t=hit(g,s,1,{});if(t&&rem(t)<=0)u.adv++}
 function lib(g,s){const t=exh(g,s);if(t){t.sh=t.xp=t.adv=0}}
-const ATK={IC27_035:(g,s)=>{const t=pick(g,E(s),u=>!u.ex&&!u.np,u=>pw(g,E(s),u));if(t)t.np=1},ASH_099:(g,s,u)=>{u.sent=1},LAW_037:(g,s,u)=>u.xp++,HMW_064:(g,s)=>hit(g,s,1,{f:up}),LAW_101:law101,ASH_133:trask,LAW_191:skeen,LAW_173:(g,s)=>{const c=mill(g,s);if(c?.a.includes('Aggression'))hit(g,s,1,{f:u=>!u.d.ar})},LAW_174:(g,s)=>{const p=g.P[s],i=p.disc.findIndex(c=>c.a.includes('Aggression'));if(i>=0){p.deck.unshift(p.disc.splice(i,1)[0]);base(g,E(s),1,s,1)}},
+const ATK={LAW_178:law178,IC27_035:(g,s)=>{const t=pick(g,E(s),u=>!u.ex&&!u.np,u=>pw(g,E(s),u));if(t)t.np=1},ASH_099:(g,s,u)=>{u.sent=1},LAW_037:(g,s,u)=>u.xp++,HMW_064:(g,s)=>hit(g,s,1,{f:up}),LAW_101:law101,ASH_133:trask,LAW_191:skeen,LAW_173:(g,s)=>{const c=mill(g,s);if(c?.a.includes('Aggression'))hit(g,s,1,{f:u=>!u.d.ar})},LAW_174:(g,s)=>{const p=g.P[s],i=p.disc.findIndex(c=>c.a.includes('Aggression'));if(i>=0){p.deck.unshift(p.disc.splice(i,1)[0]);base(g,E(s),1,s,1)}},
  JTL_240:fire,ASH_146:just,JTL_237:(g,s)=>indirect(g,s,3),SEC_133:(g,s)=>{if(!shows(g,s,['Aggression','Aggression','Villainy']))return;const q=g.P[E(s)];if(q.hand.length>3)discard(g,E(s));else hit(g,s,2,{})},IC27_102:(g,s,u)=>{const m=pick(g,s,v=>!v.d.ar&&(rem(v)>1||v.sh),v=>rem(v))||u;dmg(g,s,m,1,-1);hit(g,s,1,{f:v=>!v.d.ar})},
  ASH_179:(g,s)=>base(g,E(s),Math.floor((g.P[s].D.B.h-g.P[s].hp)/5),s,1),JTL_151:(g,s)=>hit(g,s,2,{f:u=>u.dmg>0}),JTL_250:(g,s)=>{const U=g.P[s].us;if(U.some(u=>u.d.a.includes('Vigilance')))heal(g,s,2);if(U.some(u=>u.d.a.includes('Command')))myBest(g,s).xp++;if(U.some(u=>u.d.a.includes('Aggression')))ping(g,s,1)},
  IC27_081:(g,s,u)=>u.xp++,LAW_224:lib,IC27_151:(g,s)=>{const p=g.P[s];if(p.rd<p.res)p.rd++;else hit(g,s,1,{f:u=>!u.d.ar})},SEC_204:(g,s)=>{const t=pick(g,E(s),u=>u.ex&&!u.lock,u=>-pw(g,E(s),u));if(t)t.ex=0},

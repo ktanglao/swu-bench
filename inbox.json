@@ -1,5 +1,38 @@
 [
 {
+"id": "kyle-sidious-1228",
+"title": "Kyle’s Sidious deck",
+"deck": {
+"name": "Kyle's Sidious",
+"leader": "HMW_011",
+"base": "HMW_024",
+"user": "Kyle",
+"main": {
+"IC27_058": 3,
+"HMW_106": 3,
+"LAW_190": 3,
+"IC27_099": 2,
+"LAW_174": 2,
+"ASH_097": 3,
+"LAW_175": 3,
+"HMW_046": 3,
+"HMW_108": 3,
+"IC27_065": 3,
+"ASH_148": 1,
+"HMW_159": 3,
+"IC27_109": 2,
+"IC27_067": 1,
+"HMW_043": 1,
+"ASH_179": 1,
+"LAW_178": 1,
+"IC27_136": 3,
+"LAW_168": 3,
+"HMW_151": 3,
+"HMW_114": 3
+}
+}
+},
+{
 "id": "zyan-warrior",
 "title": "Zyan’s Warrior deck",
 "deck": {
