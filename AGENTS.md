@@ -45,6 +45,7 @@ Nearly all clicks go through one `document` click listener that reads `data-*` a
 - `saved`: saved decks by id. `dirty()` is true when `S` differs from its saved copy.
 - `PRE`: the 19 recommended decks, with `SIM`, `NOTE`, `CHANGED` and `ROUGH` keyed by deck name. `allDecks()` merges `S`, `saved` and `PRE`, minus deleted ones in `HID`.
 - `OWN`: card id to count owned. Missing means "not marked"; 0 means "none". Use `own(id)`, `setOwn(id,n)` and `bump(id,n)`. Reprints share one id, resolved through `by[id].id`.
+- Commons aren't counted, by the group's choice. `common(id)` is true for every common except leaders. `plenty(id)` is true for a common unless someone set it to 0, and then `free()` returns 99 and `tally()` counts it as owned. Scans and lists leave commons out.
 - `undo`: a stack of `[S, OWN]` pairs. Call `snap()` before a change.
 
 `sim/cards.js` evaluates the text from `const D=(leader` to `const ROLES=`, so keep that order and don't put page code between them.
@@ -92,13 +93,22 @@ Home shows one format at a time (`data-fm`), with the rules in `twinTop()`. The 
 
 `fromLink()` reads `#add=HMW_024.3,LAW_081.2` (card id and count) and `#deck=` followed by the deck as base64url JSON, which can include `user`. Both ask before adding anything. They're how someone outside the site can hand over a scanned list or a deck.
 
+## Waiting to be added
+
+Nothing outside the site can write to the shared inventory. To hand over a deck or a card list, add an entry to `inbox.json` and push. `boxes()` shows it at the top of Home for everyone in the group until one person adds or skips it.
+
+- Deck: `{id, title, deck: {name, fmt?, leader, leader2?, base, main, side?, user?}}`
+- Cards: `{id, title, cards: {cardId: count}}`. Commons can be listed; they're ignored.
+- Give every entry a new `id`, because used ones are remembered in the `done` field of `shared/cards`. `boxDone(id)` sets it. Entries that everyone is finished with can be deleted.
+- `boxOpen(id)` reuses the link dialogs, through `askDeck(deck,id)` and `scanShow()`.
+
 ## Shared inventory
 
 One group shares one pile through Firebase project `swu-tanglao`: Google sign-in plus Firestore, loaded from gstatic. The values in `FB` are public by design; the rules control access.
 
 | Document | Contents |
 | --- | --- |
-| `shared/cards` | `{n: {cardId: count}}`, the whole inventory |
+| `shared/cards` | `{n: {cardId: count}, done: {inboxId: 1}}`, the whole inventory and the used `inbox.json` entries |
 | `decks/{id}` | `{json}`, a saved deck as text |
 | `log/{id}` | `{at, who, d}`, where `d` is JSON of card id to change |
 
