@@ -87,6 +87,8 @@ All of these are skipped or still when the device asks for reduced motion (`calm
 - **Card viewer:** `see(id)` opens `cardBody(id)` full screen. A click listener on the way down stores the row of cards it came from in `V.l`, for swiping, and the tapped picture's place in `V.at`, for `lift()`. `cvGo()` swaps the card in place, so Back closes the viewer in one step. Dragging tilts; a tap flips a leader.
 - **Meta story:** `story(i)` is a dialog with one screen per leader, built from `MT`, which `meta()` fills. `stoAt(k)` moves to a screen. The swipe is handled here with pointer events, not native scrolling, because iOS Safari drops a scroll when the slide under the finger changes. Art loads only for the screen in view and its neighbors.
 
+- **Page changes:** `view()` calls `fx(v,was)`, a half-second transition in `#fx`: slats uncover the new page while its number, name and counts pass by. The page is already switched underneath and `#fx` never takes a tap, so nothing waits for it. Headings settle in through `decode()`. `plate(v)` draws the number, counts, ruler and barcode at the top of each page; `PG` and `pgInfo()` hold the words, which must be true facts, never filler. Anything decorative needs `aria-hidden`, no layout width of its own, and transforms or opacity only. The look borrows from industrial game menus such as Arknights: Endfield, in this site's colors. Don't copy that game's logos or art.
+
 Function names share one scope, and a second `function x` silently replaces the first. Check with `grep -o "^function [A-Za-z0-9_]*" index.html | sort | uniq -d`, which should print nothing.
 
 ## Scanning cards
