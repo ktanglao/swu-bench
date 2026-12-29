@@ -1,6 +1,6 @@
 [
 {
-"id": "kyle-sidious-2",
+"id": "kyle-sidious-3",
 "title": "Kyle’s Sidious deck, updated",
 "deck": {
 "name": "Kyle's Sidious",
@@ -13,13 +13,13 @@
 "LAW_190": 3,
 "IC27_099": 2,
 "LAW_174": 2,
-"ASH_097": 3,
+"ASH_097": 2,
 "LAW_175": 3,
 "HMW_046": 3,
 "IC27_065": 3,
 "ASH_148": 1,
 "HMW_159": 3,
-"IC27_109": 2,
+"IC27_109": 1,
 "IC27_067": 1,
 "ASH_179": 1,
 "LAW_178": 1,
@@ -28,7 +28,9 @@
 "HMW_151": 3,
 "HMW_114": 3,
 "HMW_155": 2,
-"LAW_251": 2
+"LAW_251": 2,
+"LAW_172": 1,
+"HMW_146": 1
 }
 },
 "as": "kyle-sidious-1228"
