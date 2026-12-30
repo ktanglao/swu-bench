@@ -100,7 +100,7 @@ Lando is still about 20 points too low in raw games, with no broken card found. 
 
 ## Checked against Karabast
 
-`referee/` replays simulated games inside Karabast, the open-source rules engine, and compares the board after every action. On December 30, 2026, after the four rules errors it found were fixed, the two agreed on 781 of 849 actions in 21 games. What it found and what it can't check yet are in [referee/README.md](referee/README.md). All 40 cards in the three most played Lando lists were also checked one by one against their text and behave as printed.
+`referee/` replays simulated games inside Karabast, the open-source rules engine, and compares the board after every action. On December 30, 2026, after the four rules errors it found were fixed, the two agreed on 781 of 849 actions in 21 games, and on 807 of 841 with three smaller fixes that are waiting in `referee/pending.patch`. What it found and what it can't check yet are in [referee/README.md](referee/README.md). All 40 cards in the three most played Lando lists were also checked one by one against their text and behave as printed.
 
 ## How far to trust it
 

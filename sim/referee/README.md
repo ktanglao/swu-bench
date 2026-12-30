@@ -2,13 +2,13 @@
 
 [Karabast](https://github.com/SWU-Karabast/forceteki) is the open-source rules engine people play Star Wars: Unlimited on. It implements every card and has a test for each. The referee replays simulated games inside it and reports every action where the two engines disagree.
 
-Last run: December 30, 2026, on 21 games (7 pairings, 3 games each): 781 of 849 actions agree, 30 differ and 38 could not be run.
+Last run: December 30, 2026, on 21 games (7 pairings, 3 games each): 807 of 841 actions agree, 16 differ and 18 could not be run.
 
 ## How it works
 
 1. `engine.js` plays a game. For every action the referee keeps the board before it and the board after it.
 2. For each round, it builds the board at the start of the round in Karabast's test harness, then repeats the round's actions there one at a time. Replaying the round matters: cards such as Vader's leader ("if you attacked with a Vehicle this phase") or Hello There depend on what already happened.
-3. Karabast asks for choices the simulator makes by itself (targets, optional triggers, the order of triggers, Plot cards). The referee tries the possible answers, up to 140 attempts, and the action passes when any of them gives the simulator's board.
+3. Karabast asks for choices the simulator makes by itself (targets, optional triggers, the order of triggers, Plot cards). The referee tries the possible answers, up to 140 attempts, and the action passes when any of them gives the simulator's board. Where the simulator's action already fixes a choice (the attack target, deploying as a pilot, the unit an upgrade goes on), it takes that one. When damage has to be split, it splits it the way the simulator's result shows it went.
 4. Boards are compared on base damage, hand, discard pile, deck size, resources, credits, and every unit's power, remaining HP, exhaustion and upgrades.
 5. After an action that doesn't match, the rest of that round starts again from the simulator's next board, marked `partial` in the output, because history before that point is lost.
 
@@ -35,14 +35,17 @@ Fixed in the simulator on December 30, 2026:
 - **Condemn, Craving Power, Shadow of Stygeon Prime, Frozen in Carbonite:** the effect was applied but the card went to the discard pile. They now stay attached (`hang()`), count as upgrades, can be removed, and go to their owner's discard pile.
 - **Mastery:** paying for it could leave credits below zero with one resource too many ready.
 
-Still different, and small:
+Found later the same day and waiting in `pending.patch` (`git apply sim/referee/pending.patch`), because they move win rates a little and every published number has to be rerun with them:
 
-- **Snub Fighter Squadron** must deal its 1 damage to a space unit even when only its own side has one. The simulator skips it then.
-- Splitting damage and choosing several cards are answered by rule in the simulator, and the referee can't yet tell a wrong answer from a different legal one.
+- **Returning a unit to hand or deck** (I've Got A Bad Feeling, The Axe Forgets, New Tactics, Qui-Gon Jinn) left its upgrades nowhere. They now go to the discard pile, and the unit goes to its owner.
+- **Shadow of Stygeon Prime** exhausted the unit it was played on. It only stops the unit readying.
+- **Snub Fighter Squadron** skipped its 1 damage when the enemy had no space unit. It must deal it, so it now picks the friendly space unit it hurts least.
+- The patch also adds `keepTop`, a weight that is off by default: when on, a card too dear to play soon is not the first to become a resource unless a second copy is in hand. At 3 it wins 53.6% of 1,452 games against the current player. With the most played real Lando list, never resourcing a sweeper raised its win rate against Vader from 33% to 48% in 150 games; real players win about 66% of those games.
 
 ## What it can't check yet
 
-- Prompts that split damage between targets (indirect damage, Ninth Sister) and choices of several cards at once (Pre Vizsla). These show up as mismatches.
+- Choices of several cards at once (Pre Vizsla, IG-2000) and choices the opponent makes (Syril Karn). These show up as mismatches.
+- An upgrade played on an enemy unit is set up in Karabast as that unit's controller's card, so it lands in the wrong discard pile there.
 - States the simulator keeps as flags rather than cards (the upgrades above), which Karabast can't be set up with.
 - Random results: a card discarded at random, or a shuffle.
 - Whether the simulator chooses well. A match only means its result was a legal one.
