@@ -23,6 +23,7 @@ Card art is loaded live from swu-db.com. Decks and card counts are saved in your
 - **Meta:** the ten most played leaders, how each works, how to beat it, and which recommended decks do best against it (`META` in `index.html`). It also charts every recommended deck's estimated win rate.
 - **Meta, full screen:** a card at the top of Meta, or any leader's portrait there, opens a story you swipe through: one screen per leader, with your active deck's odds.
 - **Deck, full screen:** a deck's leader fills the screen the first time you open it, then settles above the list while the cards are dealt. Tap to skip.
+- **B decks:** a small "B" beside a deck's colors means every card in it stays legal after rotation, so nothing in it is marked Rotating. The "B: no rotating cards" filter on Home lists only those.
 - **Decks on Home, full screen:** tap a deck to see its art, win rates, matchups and cards on their own screen. Back returns to the list.
 - **Page scenes:** each page opens with a short animated scene that stays as its background: your active deck's leader in a ringed sun under windblown trees for Home, your leader's art flooding with color for Deck, a 3D wall with the moving top ten and droid graffiti for Meta, a mosaic for Add cards and giant letters for the shopping list. Still pictures when the device asks for reduced motion.
 - **Card viewer:** tap any card to see it full screen. Drag to tilt it, swipe for the next one, and tap a leader to flip it.
