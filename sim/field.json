@@ -6,5 +6,8 @@
  {"key":"Wicket","name":"Wicket","share":2.7,"real":43.7},
  {"key":"Bossk","name":"Bossk","share":2.6,"real":52.2,"site":"Bossk’s hunt"},
  {"key":"HemDV","name":"Hemlock, Data Vault","share":2.3,"real":54.5,"site":"Hemlock, Data Vault"},
- {"key":"SidTour","name":"Sidious, tournament","share":1.7,"real":46.4,"site":"Sidious, no mercy"}
+ {"key":"SidTour","name":"Sidious, tournament","share":1.7,"real":46.4,"site":"Sidious, no mercy"},
+ {"key":"Maul","name":"Maul","share":2.0,"real":49},
+ {"key":"Talzin","name":"Talzin","share":1.8,"real":52},
+ {"key":"Vader","name":"Vader","share":3.3,"real":48}
 ]

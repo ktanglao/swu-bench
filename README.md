@@ -32,7 +32,7 @@ Tap any win percentage to see how it was worked out.
 
 ## Estimated win rates
 
-`SIM` in `index.html` holds each deck's estimated match win rate against eight tournament decks (`FOES`, in order), then the average weighted by how common each opponent is (`MIX`, the same shares as `sim/field.json`). It comes from 2,000 simulated games per matchup, shrunk to fit real tournament records. The simulator looks one move ahead and leaves out some card effects, so use the numbers to compare decks. Decks in `ROUGH` rely on upgrades or a fortress base, which it plays badly. The simulator, its results and how to run it are in [`sim/`](sim/README.md); `node sim/run.js --write` refreshes the numbers.
+`SIM` in `index.html` holds each deck's estimated match win rate against eleven tournament decks (`FOES`, in order), then the average weighted by how common each opponent is (`MIX`, the same shares as `sim/field.json`). It comes from 2,000 simulated games per matchup, shrunk to fit real tournament records. The simulator reads the text of every Premier-legal card, fully for about two thirds of them. It looks one move ahead, so use the numbers to compare decks. Decks in `ROUGH` rely on upgrades or a fortress base, which it plays badly. The simulator, its results and how to run it are in [`sim/`](sim/README.md); `node sim/run.js --write` refreshes the numbers.
 
 ## Changing a recommended deck
 
