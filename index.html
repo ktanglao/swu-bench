@@ -659,7 +659,7 @@ html #title:not(#z#z#z#z#z#z#z#z){font-size:clamp(38px,11vw,96px)!important;line
 html main .chips button:not(#z#z#z#z#z#z#z#z){color:var(--soft)!important}html main .chips button:is(.on,[aria-pressed=true]):not(#z#z#z#z#z#z#z#z){color:var(--ink)!important;box-shadow:inset 0 -2px var(--accent)!important}
 /* the menu bar: one row of words, with your active deck's leader at the left. It fades into the page instead of ending in a line */
 html #dock:not(#z#z#z#z#z#z#z#z){display:flex!important;align-items:center!important;gap:0!important;height:auto!important;min-height:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:26px 20px calc(8px + env(safe-area-inset-bottom,0px))!important;pointer-events:none}
-html #dock:not(#z#z#z#z#z#z#z#z)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,rgb(15 13 17/.9) 34%,#0f0d11 58%)}html #dock>*:not(#z#z#z#z#z#z#z#z){pointer-events:auto!important}
+html #dock:not(#z#z#z#z#z#z#z#z)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent,rgb(15 13 17/.94) 24px,#0f0d11 34px)}html #dock>*:not(#z#z#z#z#z#z#z#z){pointer-events:auto!important}
 html #b-act:not(#z#z#z#z#z#z#z#z){all:unset;box-sizing:border-box;flex:none;display:flex!important;align-items:center;gap:14px;min-width:48px;min-height:56px;cursor:pointer;color:var(--ink)}html #b-act:not(#z#z#z#z#z#z#z#z):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 html #b-act .pt:not(#z#z#z#z#z#z#z#z){display:block;width:44px!important;height:54px!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden}
 html #b-act>span:last-child:not(#z#z#z#z#z#z#z#z){display:none}
@@ -4243,7 +4243,7 @@ if(matchMedia('(hover:hover)').matches)document.addEventListener('mouseover',e=>
 addEventListener('scroll',()=>pv.hidden=true,true);
 /* the active deck strip folds away while you scroll down and returns when you scroll up */
 document.addEventListener('click',()=>pv.hidden=true);
-function artNote(){$('artnote').textContent=art?'Card art loads live from cdn.swu-db.com, so this page needs an internet connection. A card with no picture there shows its text.':'Card art can’t load inside a claude.ai page. Use “View art” on a card, or open the downloaded copy of this page, where the art shows up everywhere.'}
+function artNote(){$('artnote').textContent=art?'Card art loads live from cdn.swu-db.com, so this page needs an internet connection. A card with no picture there shows its text.':'Card art can’t load inside this preview. Use “View art” on a card, or open the downloaded copy of this page, where the art shows up everywhere.'}
 (async()=>{try{C=window.CARDS||await(await fetch('cards.json')).json()}catch{$('count').textContent='The card list didn’t load. Reload the page to try again.';return}
  for(const c of C){tag(c);c.k_=[c.n,c.s,c.x,(c.tr||[]).join(' '),c.id].join(' ').toLowerCase();for(const i of c.ids||[c.id])by[i]=c}
  try{const s=JSON.parse(localStorage.getItem('swu-bench'));if(s&&by[s.leader]){const v=/^in_/.test(s.sid||'')&&saved[s.sid];S=v&&v.at>s.at?cp(v):s}}catch{}if(!S)S=cp(PRE.reduce((a,b)=>Date.parse(CHANGED[b.name])>=Date.parse(CHANGED[a.name])?b:a));
