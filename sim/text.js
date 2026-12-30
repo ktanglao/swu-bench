@@ -4,7 +4,7 @@
 module.exports=K=>{
 const E=s=>1-s,NUM={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,another:1,the:1},num=x=>NUM[x]??+x;
 const ASP=['Vigilance','Command','Aggression','Cunning','Heroism','Villainy'],KW='Grit|Saboteur|Overwhelm|Sentinel|Hidden|Ambush|Shielded|Support';
-const rem=K.rem,alive=u=>rem(u)>0;
+const rem=K.rem,alive=u=>rem(u)>0||!!u.stz;
 /* Cards whose printed text is reworded, or trimmed, into something the reader handles */
 const FIX={
  ASH_147:'When Played: Choose one:\n• Deal 2 damage to an undamaged ground unit.\n• Deal 5 damage to a damaged ground unit.',

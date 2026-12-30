@@ -405,7 +405,7 @@ HMW_247:{x:'',ab:{play:(g,s)=>{if(['Endor','Kashyyyk','Naboo','Tatooine'].some(n
 HMW_253:{ev:(g,s)=>{const t=live(g,E(s),u=>!u.ex).sort((a,b)=>pw(g,E(s),b)-pw(g,E(s),a)),m=live(g,s,u=>nl(u)&&uv(g,s,u)<7).sort((a,b)=>uv(g,s,a)-uv(g,s,b));let k=0;for(const u of m){const x=t.splice(0,2);if(x.length<2&&k||!x.length||x.reduce((a,v)=>a+pw(g,E(s),v),0)<uv(g,s,u)*.9)break;kill(u);for(const v of x)v.ex=1;k=1}return k}},
 HMW_265:{x:'',ab:{play:(g,s,c)=>c.u&&is(c.u,"TWI'LEK")&&pull(g,s,8,d=>d.t=='Unit'&&d.tr.includes("TWI'LEK"),5)}},
 HMW_266:{ev:(g,s)=>{const sh=u=>live(g,s,v=>v!==u&&v.d.tr.some(t=>u.d.tr.includes(t))).length>0,u=my(g,s,u=>!u.ex,u=>pw(g,s,u)+(sh(u)?2:0));if(!u)return 0;if(sh(u))u.aw+=2;return attack(g,s,u)}},
-HMW_267:{ev:(g,s)=>{const p=g.P[s],u=my(g,s,u=>u.cond||u.lock);if(u){u.cond=0;u.lock=0}else if(p.hp>=p.D.B.h)return 0;K.heal(g,s,3);return 1}},
+HMW_267:{ev:(g,s)=>{const p=g.P[s],u=my(g,s,u=>u.cond||u.lock);if(u){u.cond=0;u.lock=0;for(const o of K.upsOf(u))if(o.d&&u.eu?.includes(o.d))K.stripUp(g,s,u,o)}else if(p.hp>=p.D.B.h)return 0;K.heal(g,s,3);return 1}},
 HMW_270:{x:'',ab:{play:(g,s)=>fdrop(g,E(s))}},
 /* ---- Icons 2027 ---- */
 IC27_019:{x:'',ab:{play:(g,s)=>{const t=en(g,s,u=>!K.ar(u),u=>Math.min(3,pw(g,E(s),u)));if(t)t.bw-=3;return!!t}}},

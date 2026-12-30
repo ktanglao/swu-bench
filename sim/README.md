@@ -2,7 +2,7 @@
 
 Plays full games between two decks to compare lists. It needs only Node (no packages) and reads the cards and decks straight from `../index.html`, so a deck added to the site can be simulated right away.
 
-Last run: December 30, 2026. 20 decks, 600 games per matchup, about 25 minutes on two cores.
+Last run: December 30, 2026. 20 decks, 600 games per matchup, about 50 minutes on two cores.
 
 **Every published number is an estimated match win rate**, not a raw share of games. See "From games to matches".
 
@@ -72,14 +72,14 @@ Checks after changing either file: play random decks of legal cards and look for
 
 | Method | Log loss, lower is better | Average miss |
 | --- | --- | --- |
-| Raw simulated games, as matches | 0.791 | 19.4 points |
+| Raw simulated games, as matches | 0.806 | 20.0 points |
 | Saying 50% every time | 0.693 | 13.6 |
-| Fitted, on decks it never saw | 0.692 | 12.3 |
+| Fitted, on decks it never saw | 0.693 | 12.4 |
 | Sample size alone, the best possible | | about 8 |
 
-The day before, with a weaker player and some wrong card data, the fitted line read 0.686 and 11.8. Players with and without the look-ahead all land between 0.691 and 0.692 on today's code, so the look-ahead makes the player stronger but doesn't make it predict tournaments better. Most of the extra raw error comes with Vader (JTL), who now gives his real +5/+5 as a pilot and wins more in simulation than in tournaments.
+Earlier the same day, before four rules errors found by the referee were fixed, the lines read 0.791 and 19.4 raw, 0.692 and 12.3 fitted. Getting the rules right made the prediction slightly worse: units now survive under bonuses such as Victor Leader's, which makes Vader (JTL) stronger still, and he was already the deck the simulator overrates most. The day before, with a weaker player and some wrong card data, the fitted line read 0.686 and 11.8. Players with and without the look-ahead all land between 0.691 and 0.692 on today's code, so the look-ahead makes the player stronger but doesn't make it predict tournaments better. Most of the extra raw error comes with Vader (JTL), who now gives his real +5/+5 as a pilot and wins more in simulation than in tournaments.
 
-- **Raw games are worse than a coin flip as a prediction.** They pick useful directions but are far too extreme. The slope of about 0.26 means a 10-point edge in games is worth 3 or 4 points in matches.
+- **Raw games are worse than a coin flip as a prediction.** They pick useful directions but are far too extreme. The slope of about 0.24 means a 10-point edge in games is worth 3 or 4 points in matches.
 - The fitted version barely beats a coin flip on a deck it has never seen. Treat an estimate as a lean, not a forecast.
 - Raw games are still the sharper tool for comparing two versions of one deck, because both face the same shuffles.
 
@@ -100,7 +100,7 @@ Lando is still about 20 points too low in raw games, with no broken card found. 
 
 ## Checked against Karabast
 
-`referee/` replays simulated games inside Karabast, the open-source rules engine, and compares the board after every action. On December 30, 2026 the two agreed on 748 of 851 actions in 21 games. The confirmed differences, and the fix that is still waiting, are listed in [referee/README.md](referee/README.md). All 40 cards in the three most played Lando lists were also checked one by one against their text and behave as printed.
+`referee/` replays simulated games inside Karabast, the open-source rules engine, and compares the board after every action. On December 30, 2026, after the four rules errors it found were fixed, the two agreed on 781 of 849 actions in 21 games. What it found and what it can't check yet are in [referee/README.md](referee/README.md). All 40 cards in the three most played Lando lists were also checked one by one against their text and behave as printed.
 
 ## How far to trust it
 

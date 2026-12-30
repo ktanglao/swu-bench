@@ -2,7 +2,7 @@
 
 [Karabast](https://github.com/SWU-Karabast/forceteki) is the open-source rules engine people play Star Wars: Unlimited on. It implements every card and has a test for each. The referee replays simulated games inside it and reports every action where the two engines disagree.
 
-Last run: December 30, 2026, on 21 games (7 pairings, 3 games each): 748 of 851 actions agree, 74 differ and 29 could not be run.
+Last run: December 30, 2026, on 21 games (7 pairings, 3 games each): 781 of 849 actions agree, 30 differ and 38 could not be run.
 
 ## How it works
 
@@ -28,12 +28,17 @@ Karabast is about 130 times slower per action than the simulator (2.5 ms against
 
 ## What it found
 
-Confirmed in the simulator, December 30, 2026:
+Fixed in the simulator on December 30, 2026:
 
-- **Always-on bonuses didn't keep units alive.** `stats()` cleared every such bonus and gave it back only to units that were alive without it, so a TIE Fighter at 2/2 under Victor Leader died to 1 damage, and a Clone Combat Squadron died once its damage reached its printed HP. The fix is in `bonus-fix.patch` here (`git apply sim/referee/bonus-fix.patch`), tested but not yet applied, because it moves win rates and every published number has to be rerun with it.
-- **Stolen AT-Hauler:** when defeated, the opponent gets it into play at once. In Karabast it goes to the discard pile and the opponent may spend an action to play it for free that phase.
-- **Condemn, Craving Power, Shadow of Stygeon Prime:** the effect is applied but the card goes to the discard pile instead of staying attached, so it can't be removed and doesn't count as an upgrade.
-- **Mastery:** paying for it can leave credits below zero with one resource too many ready.
+- **Always-on bonuses didn't keep units alive.** `stats()` cleared every such bonus and gave it back only to units that were alive without it, so a TIE Fighter at 2/2 under Victor Leader died to 1 damage, and a Clone Combat Squadron died once its damage reached its printed HP. Bonuses are now worked out first and swapped in afterwards.
+- **Stolen AT-Hauler:** when defeated, the opponent got it into play at once. It now goes to its owner's discard pile, and the opponent may spend an action to play it from there for free that phase.
+- **Condemn, Craving Power, Shadow of Stygeon Prime, Frozen in Carbonite:** the effect was applied but the card went to the discard pile. They now stay attached (`hang()`), count as upgrades, can be removed, and go to their owner's discard pile.
+- **Mastery:** paying for it could leave credits below zero with one resource too many ready.
+
+Still different, and small:
+
+- **Snub Fighter Squadron** must deal its 1 damage to a space unit even when only its own side has one. The simulator skips it then.
+- Splitting damage and choosing several cards are answered by rule in the simulator, and the referee can't yet tell a wrong answer from a different legal one.
 
 ## What it can't check yet
 

@@ -1,16 +1,16 @@
 {
- "slope": 0.262,
+ "slope": 0.239,
  "deck": {
-  "Lando": 0.248,
-  "Mace": -0.048,
-  "HemRed": 0.22,
-  "Boba": 0.105,
-  "Vader": -0.269,
-  "Maul": -0.001,
-  "Bossk": 0.097,
-  "Talzin": -0.004,
-  "Wicket": -0.065,
-  "HemDV": -0.083,
-  "SidTour": -0.2
+  "Lando": 0.231,
+  "Mace": -0.041,
+  "HemRed": 0.24,
+  "Boba": 0.13,
+  "Vader": -0.311,
+  "Maul": -0.002,
+  "Bossk": 0.091,
+  "Talzin": -0.009,
+  "Wicket": -0.06,
+  "HemDV": -0.07,
+  "SidTour": -0.198
  }
 }
