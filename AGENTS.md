@@ -38,7 +38,6 @@ GitHub Pages publishes `main` at <https://ktanglao.github.io/swu-bench>, usually
 | `add` | `addv()`, `adGrid()`, `adNo()`, `shPane()` | Scan and add by number first, then sign-in and history, then the set grid, which loads 60 more cards as its end comes near (`adIO`) |
 | `cards` | `drawPool()` | Card search, opened from Deck. Scrolls to the pool on desktop |
 | `shop` | `shop()` | Shopping list |
-| `rig` | `drawRig()` | Build around one unit, phones only as its own view |
 
 ### Back button
 

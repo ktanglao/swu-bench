@@ -29,7 +29,6 @@ Card art is loaded live from swu-db.com. Decks and card counts are saved in your
 - **Card viewer:** tap any card to see it full screen. Drag to tilt it, swipe for the next one, and tap a leader to flip it.
 - **Game log:** tap Log a game on Home or Deck after a match, pick the leader you faced, and say whether you won. Each deck shows its real record next to the estimate, shared with your group when you're signed in.
 - **Active deck:** the small picture in the menu bar is the leader of the deck that Deck, the shopping list and your odds on Meta work on. Tap it on any page to switch decks.
-- **Rig builder:** build around one unit. It opens from the Deck page.
 
 Tap any win percentage to see how it was worked out.
 
