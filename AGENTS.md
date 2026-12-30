@@ -94,6 +94,14 @@ The owner found the pages too floaty when everything sat loose on the background
 
 Picking a deck from the Switch list while on Home stays on Home (`toDeck()`), so the new leader beams in; from any other page it opens Deck.
 
+## Face-off, deal and card viewer
+
+- **Face-off:** `duel(key,j)` opens a deck against `FOES[j]` in the one dialog (`.du`): your leader in blue and theirs in red on two projectors, the odds between them, then notes from `META`, your removal, the cards they run three of (`foeList()`, from `MLIST` or a recommended list) and your logged games. Anything with `data-foe` and `data-k` (a deck key, empty for the active deck) opens it: the bars on Recent decks, matchup rows on Deck and in deck pop-ups, and leaders on Meta. Arrows and arrow keys step through opponents (`duGo`).
+- **Its hologram** borrows the two WebGL canvases from `#stage`, so only one scene is ever live. `duSync()` watches the dialog, starts the scene when a `.du` is showing and rebuilds the page's own scene when the dialog closes. `r:1` on a projector turns its light red (uniform `K`), and `#hof-f` does the same for the figure. Styles for hologram parts are written for `:is(#stage,.dus)`.
+- **The deal:** the first time a deck opens from another page, `dealOut()` breaks the hologram into sparks and sends its cards round once in 3D before they fall to the wall, about two seconds. It's a layer (`#deal`) that never blocks the page: any tap, key or scroll ends it. `swu-deal` remembers which decks have had it. When the wall is below the fold, `deal()` finishes the landing as it scrolls into view.
+- **Card viewer:** `tilt()` sets the angle and where the light falls (`--lx`, `--ly`, `--fo`), which moves the foil. `hello()` turns the card once after it opens. On phones `tiltTurn()` drives it from motion data; iOS asks for that after the first touch (`tiltAsk()`).
+- None of the motion runs under reduced motion or on phones marked slow (`fx.lite`); the face-off then shows still figures.
+
 ## Strategy guides
 
 `strat(id)` opens a guide full screen in the one dialog, reusing the deck pop-up's look (`.pk.sg`), so Back closes it. `guideOf(deck)` finds the guide by leader, and `stratBtn(deck)` puts a "Strategy guide" button on Deck and in the deck pop-up when there is one. Home has a slim row, `stratRow()`, that opens the list of guides (`stratList()`). To add a guide, add an entry to `STRATS` in `strategy.js`: it appears everywhere by itself. Matchup bars show estimated match wins or real records, never raw shares of games.
@@ -243,6 +251,7 @@ Setup in the Firebase console: Google enabled under Authentication, `ktanglao.gi
 | `swu-format` | Format chosen on Home: `P` or `T` |
 | `swu-guide` | `hidden` once the quick guide is dismissed |
 | `swu-intro` | Decks whose full-screen opening has played |
+| `swu-deal` | Decks whose opening deal has been shown |
 | `swu-list` | `viable` or `ideal`: which list the Deck page shows |
 | `swu-alt` | Swaps chosen by hand for viable lists: deck, then the card taken out, then the card put in (`-` leaves it missing) |
 | `swu-vsim` | Win rates simulated for viable lists, by the list's stamp (the last 30) |
