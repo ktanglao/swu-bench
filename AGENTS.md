@@ -67,7 +67,7 @@ Nearly all clicks go through one `document` click listener that reads `data-*` a
 The last part of the styles, from "the magazine layer", sets the look the owner asked for: a fashion or art magazine. Follow it when adding anything:
 
 - Bodoni Moda (`--serif`) for titles, names and big numbers; Archivo for everything else, in sentence case. No capitals-only labels and no wide letter spacing outside `#stage`.
-- All serif text uses the sturdy cut (`"opsz" 11`, weight 500), titles included. The display cut's thin strokes are under a pixel at these sizes, so they break up, and 41% reads as 11%.
+- Titles use the display cut (`"opsz" 28`, section headings 18, weight 400). The owner likes its fine strokes: don't swap it for a heavier one. A 0.3px `-webkit-text-stroke` in the same color keeps those strokes from breaking up (0.45px on ordinary-density screens). Names, numbers and the menu use the sturdy cut (`"opsz" 11`, weight 500), because at that size 41% would read as 11%.
 - Space separates things. No borders, panels or rules around content; form fields keep one line underneath.
 - Yellow has two meanings: you can tap this, or you are here. Numbers, bars and names are white or grey.
 - A deck row shows art, name, symbols, how many cards are missing, and its win rate. The rest is in the pop-up.
