@@ -546,13 +546,14 @@ html body[data-view=browse] #scrim{background:none}html body[data-view=browse] #
 html body[data-view=browse] #browse{touch-action:pan-y pinch-zoom}
 #stage .hocone{transform-origin:50% 100%;clip-path:polygon(0 0,100% 0,59% 100%,41% 100%);background:linear-gradient(transparent 30%,rgb(80 170 240/.12) 68%,rgb(130 210 255/.55));filter:blur(3px)}
 #stage .hov,#stage .hol,#stage .hos,#stage .gl,#stage .gl>i{inset:0}#stage .hov{transform-origin:50% 100%;isolation:isolate}
-#stage .hol{--z:0px;isolation:isolate;mix-blend-mode:screen;transform:perspective(900px) rotateY(calc(var(--tx,0)*12deg + var(--hr,0deg))) rotateX(calc(var(--ty,0)*-5deg)) translateZ(var(--z));-webkit-mask:radial-gradient(ellipse 49% 52% at 48% 47%,#000 26%,rgb(0 0 0/.72) 56%,transparent 98%);mask:radial-gradient(ellipse 49% 52% at 48% 47%,#000 26%,rgb(0 0 0/.72) 56%,transparent 98%)}
-#stage .hol .crop{scale:1;opacity:1;transition:none;filter:grayscale(1) brightness(1.38) contrast(1.42)}
-#stage .hol::after{content:"";position:absolute;inset:0;background:linear-gradient(#a4e2ff,#58b6ff);mix-blend-mode:multiply}
-#stage .ho0{--z:-46px;opacity:.4}#stage .ho0 .crop{filter:grayscale(1) contrast(1.4) blur(5px)}
-#stage .ho2{--z:44px;opacity:.42}#stage .ho2 .crop{filter:grayscale(1) contrast(3.4) brightness(.6)}
-#stage .hos{background:repeating-linear-gradient(transparent 0 2px,rgb(9 12 24/.42) 2px 3px),linear-gradient(transparent,rgb(150 220 255/.16),transparent) 0 -60%/100% 40% no-repeat;-webkit-mask:radial-gradient(ellipse 49% 52% at 48% 47%,#000 26%,rgb(0 0 0/.72) 56%,transparent 98%);mask:radial-gradient(ellipse 49% 52% at 48% 47%,#000 26%,rgb(0 0 0/.72) 56%,transparent 98%)}
-#stage .gl .hol{mix-blend-mode:normal}#stage .glch{mix-blend-mode:screen}#stage .glr .hol::after{background:#d42c50}#stage .glcy .hol::after{background:#2aa6da}#stage .glb{mix-blend-mode:screen}
+#stage .hol{--z:0px;mix-blend-mode:screen;mix-blend-mode:plus-lighter;will-change:transform;transform:perspective(900px) rotateY(calc(var(--tx,0)*12deg + var(--hr,0deg))) rotateX(calc(var(--ty,0)*-5deg)) translateZ(var(--z))}
+#stage .hol .crop{scale:1;opacity:1;transition:none;filter:url(#hof-b)}
+#stage .ho1{--z:15px;-webkit-mask:radial-gradient(ellipse 50% 48% at 48% 48%,#000 24%,transparent 46%);mask:radial-gradient(ellipse 50% 48% at 48% 48%,#000 24%,transparent 46%)}#stage .ho2{--z:9px;-webkit-mask:radial-gradient(ellipse 50% 48% at 48% 48%,transparent 24%,#000 46%,#000 46%,transparent 64%);mask:radial-gradient(ellipse 50% 48% at 48% 48%,transparent 24%,#000 46%,#000 46%,transparent 64%)}#stage .ho3{--z:0px;-webkit-mask:radial-gradient(ellipse 50% 48% at 48% 48%,transparent 46%,#000 64%,#000 62%,transparent 84%);mask:radial-gradient(ellipse 50% 48% at 48% 48%,transparent 46%,#000 64%,#000 62%,transparent 84%)}#stage .ho3 .crop{filter:url(#hof-b) blur(.8px)}
+#stage .ho4{--z:-12px;opacity:.62;-webkit-mask:radial-gradient(ellipse 50% 48% at 48% 48%,transparent 60%,#000 82%,#000 80%,transparent 100%);mask:radial-gradient(ellipse 50% 48% at 48% 48%,transparent 60%,#000 82%,#000 80%,transparent 100%)}#stage .ho4 .crop{filter:url(#hof-b) blur(3px)}
+#stage .ho0{--z:-70px;opacity:.26;-webkit-mask:radial-gradient(ellipse 50% 48% at 48% 48%,#000 30%,transparent 100%);mask:radial-gradient(ellipse 50% 48% at 48% 48%,#000 30%,transparent 100%)}#stage .ho0 .crop{filter:url(#hof-b) blur(9px)}
+#stage .hoall{--z:10px;-webkit-mask:radial-gradient(ellipse 50% 48% at 48% 48%,#000 60%,transparent 96%);mask:radial-gradient(ellipse 50% 48% at 48% 48%,#000 60%,transparent 96%)}
+#stage .hos{background:repeating-linear-gradient(transparent 0 2px,rgb(9 12 24/.3) 2px 3px),linear-gradient(transparent,rgb(150 220 255/.16),transparent) 0 -60%/100% 40% no-repeat;-webkit-mask:radial-gradient(ellipse 49% 52% at 48% 47%,#000 26%,rgb(0 0 0/.72) 56%,transparent 98%);mask:radial-gradient(ellipse 49% 52% at 48% 47%,#000 26%,rgb(0 0 0/.72) 56%,transparent 98%)}
+#stage .gl .hol{mix-blend-mode:normal}#stage .gl>i{mix-blend-mode:screen}#stage .glr .hol .crop{filter:url(#hof-r)}#stage .glcy .hol .crop{filter:url(#hof-c)}
 </style>
 <div id="bgi" aria-hidden="true"><i class="neb"></i><canvas id="sky"></canvas><canvas class="orb"></canvas><canvas class="moon"></canvas></div>
 <div id="dock"><div id="act"><button id="b-act"></button><button id="b-switch">Switch</button></div><nav id="nav" aria-label="Sections"><button data-view="browse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Home</button><button data-view="meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9zM10 20V4h4v16zM16 20v-7h4v7z"/></svg>Meta</button><button data-view="deck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11v14H4zM8 7V3h12v14h-5"/></svg>Deck</button><button data-view="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10v18H5zM19 9v8M15 13h8" transform="translate(-2 0)"/></svg>Add cards</button></nav></div>
@@ -3836,18 +3837,87 @@ const EO='cubic-bezier(.1,.9,.2,1)',EI='cubic-bezier(.7,0,.9,.4)',EB='cubic-bezi
 const mv=(e,kf,duration,delay=0,easing=EO,fill='both')=>e.animate(kf,{duration,delay,easing,fill});
 function shape(o,cls,css,...A){const e=document.createElement('i');if(cls)e.className=cls;e.style.cssText=css;o.append(e);for(const a of A)mv(e,...a);return e}
 const loop=(e,kf,duration,o={})=>calm.matches||fx.lite?0:e.animate(kf,{duration,iterations:Infinity,...o});
-/* Home: the active deck's leader as a hologram over a projector. holoScene() draws the projector and the beam; holoFill() puts
-   a leader in it. The picture is three copies of the card art at different depths: a blurred one behind, the figure, and only its
-   brightest parts in front. They are grey, tinted by a blue multiply, and added together with screen, so dark parts of the art
-   read as empty air. --tx/--ty (tilt or mouse) and --hr (a sideways drag) turn all three around the same upright axis */
-function holoScene(o,W,H){const g=shape(o,'sc','background:#0f0d11'),wide=W>=900,top=wide?84:Math.max(14,H*.03),foot=H*(wide?.46:.312),d=Math.min(W*.8,(foot-top)*.94),x=wide?Math.min(W*.74,W/2+430):W/2,rx=d*.34,ry=rx*.2;
- shape(g,'',`left:${x-d*1.5}px;top:${top-d*.4}px;width:${d*3}px;height:${d*1.9}px;background:radial-gradient(closest-side,rgb(46 128 205/.3),rgb(30 84 150/.1) 55%,transparent)`,[[{opacity:0},{opacity:1}],700,150]);
- shape(g,'',`left:${x-d*.95}px;top:${foot-d*.13}px;width:${d*1.9}px;height:${d*.26}px;background:radial-gradient(closest-side,rgb(92 186 255/.42),transparent)`,[[{opacity:0},{opacity:1}],500,120]);
- shape(g,'hopr',`left:${x-rx}px;top:${foot-ry}px;width:${rx*2}px;height:${ry*3.4}px`,[[{opacity:0},{opacity:1}],260,60]).innerHTML=`<svg viewBox="0 0 200 68" width="100%" height="100%"><path d="M0 20v16a100 20 0 0 0 200 0V20z" fill="#17151b"/><path d="M0 28v3a100 20 0 0 0 200 0v-3a100 20 0 0 1-200 0" fill="#7fd0ff" opacity=".75"/><ellipse cx="100" cy="20" rx="100" ry="20" fill="#2b2831"/><ellipse cx="100" cy="20" rx="72" ry="13.5" fill="#121015"/><ellipse cx="100" cy="20" rx="50" ry="9" fill="#2f93dd"/><ellipse cx="100" cy="20" rx="34" ry="5.6" fill="#dff4ff"/></svg>`;
- shape(g,'hocone',`left:${x-d*.62}px;top:${top}px;width:${d*1.24}px;height:${foot-top}px`,[[{transform:'scale(.1,0)',opacity:0},{transform:'scale(.25,1)',opacity:1,offset:.5},{transform:'none',opacity:1}],520,260]);
- const e=shape(g,'ho',`left:${x-d/2}px;top:${top}px;width:${d}px;height:${d}px`);TILT.holo=e;holoFill(e,620)}
+/* Home: the active deck's leader as a hologram over a projector.
+   HGL draws everything but the figure, on two WebGL canvases that are kept and reused. The back one is a still, traced once: a metal
+   projector standing on a dark polished floor, lit by the figure above it. The front one moves: the beam, with haze drifting in it,
+   and dust. Each speck has a place in 3D, and the further it is from the figure's plane the larger and fainter its disc, as through
+   a wide lens. Nothing here reads the card art: its host doesn't allow that, so the figure stays an ordinary picture between the two */
+const HGL={ok:null,raf:0,f:0,
+ back:`precision highp float;uniform vec2 R;uniform float S;uniform vec3 G;const vec3 B=vec3(.0588,.051,.0667);
+float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+float cy(vec3 p,float r,float h,float b){vec2 d=abs(vec2(length(p.xz),p.y))-vec2(r-b,h-b);return min(max(d.x,d.y),0.)+length(max(d,0.))-b;}
+float map(vec3 p){float r=length(p.xz),a=atan(p.z,p.x),q=(fract(a*3.8197)-.5)/3.8197;
+ float m=cy(p+vec3(0,.13,0),1.,.13,.022);m=max(m,-cy(p,.72,.05,.012));
+ vec3 k=abs(vec3(r-1.,p.y+.105,q*r))-vec3(.045,.038,.075);m=max(m,-(length(max(k,0.))+min(max(k.x,max(k.y,k.z)),0.)-.008));
+ m=min(m,cy(p+vec3(0,.31,0),1.12,.05,.02));
+ m=min(m,length(vec2(r-.45,p.y+.045))-.026);m=min(m,length(vec2(r-.6,p.y+.05))-.012);
+ return min(m,max(length(p+vec3(0,1.61,0))-1.6,max(r-.42,-p.y-.2)));}
+vec3 nor(vec3 p){vec2 e=vec2(.0015,0);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
+float mar(vec3 o,vec3 d,float m){float t=0.;for(int i=0;i<90;i++){float h=map(o+d*t);if(h<.0008)return t;t+=h*.8;if(t>m)break;}return -1.;}
+/* what a ray sees when it leaves: the bright figure, and two weak lights in the room */
+vec3 env(vec3 o,vec3 d,float w){vec3 c=vec3(0),m=vec3(0,1.6,0),q=o+d*max(dot(m-o,d),0.)-m;c+=vec3(.26,.66,1.)*1.35*exp(-(dot(q.xz,q.xz)/(.9*w)+q.y*q.y/(1.5*w)));
+ c+=vec3(1.,.72,.48)*.85*pow(max(dot(d,normalize(vec3(-.82,.42,.38))),0.),9.);c+=vec3(.5,.62,.9)*.3*pow(max(dot(d,normalize(vec3(.75,.3,-.6))),0.),10.);return c;}
+vec3 met(vec3 p,vec3 d){float r=length(p.xz);
+ if(p.y>-.0495&&r<.415){float g=smoothstep(.42,.0,r);return mix(vec3(.05,.34,.8),vec3(.85,.97,1.),pow(g,.8))*(1.05+.25*sin(r*95.))+vec3(.1,.3,.4)*g;}
+ if(r>.97&&r<1.02&&p.y<-.196&&p.y>-.226)return vec3(.42,.86,1.)*1.1;
+ vec3 n=nor(p),v=reflect(d,n);float ao=1.;for(int i=1;i<5;i++){float h=.045*float(i);ao-=(h-map(p+n*h))*(2.2/float(i));}ao=clamp(ao,.12,1.);
+ float f=.26+.74*pow(1.-max(dot(-d,n),0.),5.),br=.82+.36*ns(vec2(r*70.,atan(p.z,p.x)*3.));
+ vec3 c=env(p,v,1.7)*f*br;c+=vec3(.05,.13,.22)*max(n.y,0.)*.35;c+=vec3(.12,.42,.75)*.5/(1.+22.*max(r-.4,0.)*max(r-.4,0.))*max(dot(n,normalize(vec3(-p.x,.25,-p.z))),0.);
+ return(c+vec3(.012,.012,.016))*ao;}
+void main(){vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/S;vec3 c=vec3(0);vec3 d=vec3(0,-.2,-.9798),u=vec3(0,.9798,-.2);
+ vec2 s=vec2(px.x-G.x,G.y-px.y)/G.z;vec3 o=vec3(s.x,0,0)+u*s.y-d*9.;float t=-1.;if(abs(s.x)<1.2&&s.y>-.75&&s.y<.35)t=mar(o,d,14.);
+ if(t>0.)c=met(o+d*t,d);
+ else{float q=(o.y+.36)/.2;vec3 p=o+d*q;float r=length(p.xz);
+  /* floor: soft light from above, a rough mirror, and the dark ring where the base touches it */
+  float g=ns(p.xz*vec2(2.2,3.))*.6+ns(p.xz*9.)*.4;vec3 n=normalize(vec3((ns(p.xz*24.)-.5)*.035,1.,(ns(p.xz*24.+7.)-.5)*.035)),v=reflect(d,n);
+  float sh=smoothstep(1.08,1.5,r);c=vec3(.05,.16,.3)*(.75+.5*g)/(1.+.42*r*r)*mix(.12,1.,sh);
+  float h=r<3.4?mar(p+n*.004,v,4.):-1.;vec3 m=env(p,v,1.3)*.8;if(h>0.)m=mix(m,met(p+v*h,v),exp(-h*1.7)*smoothstep(3.3,1.6,r));c+=m*(.2+.18*g)*exp(-r*.2);c*=smoothstep(7.5,1.5,length(p.xz*vec2(1.,.55)));}
+ /* light caught in the air behind the figure */
+ vec2 w=(px-vec2(G.x,G.y-G.z*1.65))/(G.z*vec2(3.3,2.9));c+=vec3(.035,.1,.19)*exp(-dot(w,w)*1.9)*(t>0.?.3:1.);
+ float e=smoothstep(0.,.16,1.-px.y*S/R.y);c=c/(1.+c*.32)*e;gl_FragColor=vec4(B+c+(hs(gl_FragCoord.xy)-.5)/170.,1.);}`,
+ quad:'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}',
+ beam:`precision highp float;uniform vec2 R;uniform float S,T;uniform vec4 G;
+float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/S;float h=(G.y-p.y)/(G.y-G.w),w=mix(.13,.56,clamp(h,0.,1.))*G.z,u=(p.x-G.x)/w;
+ float sm=ns(vec2(u*1.7,h*2.6-T*.16))*.6+ns(vec2(u*3.6+4.,h*6.-T*.3))*.4,ray=.55+.9*pow(ns(vec2(u*9.+T*.12,T*.22)),1.6);
+ float b=exp(-u*u*1.9)*smoothstep(1.7,.7,abs(u))*smoothstep(-.03,.03,h)*(.62*exp(-h*4.4)+.1*exp(-h*1.4))*(.45+1.1*sm)*ray*smoothstep(1.,.55,h);
+ vec2 q=(p-G.xy)/(G.z*vec2(.24,.075));float l=exp(-dot(q,q))*.42;vec2 q2=(p-G.xy)/(G.z*vec2(.6,.2));l+=exp(-dot(q2,q2)*1.6)*.13;
+ vec3 c=vec3(.36,.76,1.)*b+vec3(.5,.84,1.)*l;c+=(hs(gl_FragCoord.xy+T)-.5)/200.*step(.004,b+l);c=max(c,0.);gl_FragColor=vec4(c,max(c.r,max(c.g,c.b)));}`,
+ dv:`precision highp float;attribute vec4 a;uniform vec2 R;uniform float S,T,Y;uniform vec4 G;varying vec2 v;
+void main(){float d=G.z,H=G.y-G.w,room=step(.78,a.w),k=fract(a.w*57.3),h=fract(a.x+T*mix(.035,.09,k)*mix(1.,.16,room)),rd,an=a.z*6.2832+Y+T*mix(.1,-.13,k);
+ rd=mix(mix(.12,.6,h)*sqrt(a.y),.35+1.5*a.y,room)*d;vec3 p=vec3(cos(an)*rd,h*H*mix(1.04,1.25,room),sin(an)*rd);p.x+=sin(T*.5+a.x*40.)*d*.018;
+ float c=abs(p.z/d-.06),pe=1./(1.-p.z/(d*4.2)),sz=mix(1.3,2.1,k)+c*mix(9.,21.,room)*(p.z>0.?1.35:1.);
+ vec2 s=vec2(G.x+p.x*pe,G.y-p.y-(p.z<0.?-p.z*-.2:p.z*-.2)*.5);gl_Position=vec4(s.x*S/R.x*2.-1.,1.-s.y*S/R.y*2.,0,1);gl_PointSize=sz*S*pe;
+ v=vec2(min(1.,.95/(1.+sz*sz*.032))*smoothstep(0.,.08,h)*smoothstep(1.,mix(.35,.7,room),h)*mix(.8,.42,room)*(.65+.35*sin(T*mix(1.,2.6,k)+a.y*50.)),smoothstep(2.,7.,sz));}`,
+ df:`precision highp float;varying vec2 v;void main(){float r=length(gl_PointCoord-.5)*2.,s=exp(-r*r*4.5),b=smoothstep(1.,.86,r)*(.62+.38*smoothstep(.45,.95,r)),i=v.x*mix(s,b,v.y);gl_FragColor=vec4(vec3(.55,.86,1.)*i,i);}`,
+ prog(g,v,f){const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]]){const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(x)||'shader');g.attachShader(p,x)}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error('link');return p},
+ init(){if(this.ok!=null)return this.ok;try{const mk=o=>{const c=document.createElement('canvas'),g=c.getContext('webgl',{antialias:false,depth:false,...o});if(!g)throw Error('no webgl');c.addEventListener('webglcontextlost',()=>{this.ok=false;cancelAnimationFrame(this.raf);if(c.isConnected)setTimeout(()=>setStage(document.body.dataset.view,1),0)});const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);return{c,g,b}};
+  this.A=mk({alpha:false,preserveDrawingBuffer:true});this.A.p=this.prog(this.A.g,this.quad,this.back);const Z=this.Z=mk({alpha:true,premultipliedAlpha:true}),g=Z.g;Z.p=this.prog(g,this.quad,this.beam);Z.q=this.prog(g,this.dv,this.df);const r=seeded(77);Z.n=300;Z.d=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,Z.d);g.bufferData(g.ARRAY_BUFFER,new Float32Array(Array.from({length:Z.n*4},r)),g.STATIC_DRAW);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);this.ok=true}catch(e){this.ok=false}return this.ok},
+ set(g,p,o){g.useProgram(p);for(const k in o){const l=g.getUniformLocation(p,k),v=o[k];if(l)v.length?g['uniform'+v.length+'f'](l,...v):g.uniform1f(l,v)}},
+ attr(g,p,b,n){const l=g.getAttribLocation(p,'a');g.bindBuffer(g.ARRAY_BUFFER,b);g.enableVertexAttribArray(l);g.vertexAttribPointer(l,n,g.FLOAT,false,0,0)},
+ size(w,h,o){this.o=o;const f=(q,s)=>{q.s=s;q.c.width=Math.round(w*s);q.c.height=Math.round(h*s);q.c.style.cssText=`position:absolute;left:0;top:0;width:${w}px;height:${h}px`;q.g.viewport(0,0,q.c.width,q.c.height)},r=devicePixelRatio||1;f(this.A,Math.min(r,w>900?1.25:2));f(this.Z,Math.min(r,w>900?1:1.5));
+  const{g,p,b,c,s}=this.A;this.set(g,p,{R:[c.width,c.height],S:s,G:[o.x,o.foot,o.rx]});this.attr(g,p,b,2);g.drawArrays(g.TRIANGLES,0,3)},
+ frame(T){const{g,p,q,b,d,n,c,s}=this.Z,o=this.o,U={R:[c.width,c.height],S:s,T,G:[o.x,o.foot,o.d,o.top]};g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);this.set(g,p,U);this.attr(g,p,b,2);g.drawArrays(g.TRIANGLES,0,3);this.set(g,q,{...U,Y:(TILT.x*12+TILT.h)*Math.PI/180});this.attr(g,q,d,4);g.drawArrays(g.POINTS,0,n)},
+ run(){cancelAnimationFrame(this.raf);if(!this.ok)return;const t0=this.t0??=performance.now(),go=t=>{if(!this.ok||!this.Z.c.isConnected)return;if(!dim.off&&!document.hidden)this.frame((t-t0)/1000+20);if(!calm.matches&&!fx.lite)this.raf=requestAnimationFrame(go)};if(calm.matches||fx.lite)this.frame(20);else this.raf=requestAnimationFrame(go)}};
+/* the figure's filters. Each keeps local contrast and drops flat areas, so folds and faces stand out while a plain background fades
+   to nothing, then maps the result from dark through one color to white: cold for the figure, warm and cold for the glitch */
+const HOF=k=>{const T={b:['0 .035 .2 .6 .96','0 .15 .52 .87 1','0 .32 .8 1 1'],r:['0 .3 .8 1 1','0 .03 .14 .4 .7','0 .08 .26 .5 .8'],c:['0 .0 .04 .2 .5','0 .2 .56 .82 1','0 .3 .75 .95 1']}[k];
+ return`<filter id="hof-${k}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0" result="l"/><feGaussianBlur in="l" stdDeviation="16"/><feComponentTransfer result="i"><feFuncR type="linear" slope="-1" intercept="1"/><feFuncG type="linear" slope="-1" intercept="1"/><feFuncB type="linear" slope="-1" intercept="1"/></feComponentTransfer><feGaussianBlur in="l" stdDeviation="1.8"/><feComponentTransfer result="j"><feFuncR type="linear" slope="-1" intercept="1"/><feFuncG type="linear" slope="-1" intercept="1"/><feFuncB type="linear" slope="-1" intercept="1"/></feComponentTransfer><feComposite in="l" in2="i" operator="arithmetic" k2=".5" k3=".5" result="m"/><feComposite in="l" in2="j" operator="arithmetic" k2=".5" k3=".5" result="n"/><feComposite in="m" in2="n" operator="arithmetic" k2=".5" k3=".5" result="s"/><feComposite in="s" in2="l" operator="arithmetic" k2="1" k3=".17"/><feComponentTransfer>${['R','G','B'].map(c=>`<feFunc${c} type="linear" slope="3.3" intercept="-1.58"/>`).join('')}</feComponentTransfer><feComponentTransfer>${T.map((v,i)=>`<feFunc${'RGB'[i]} type="table" tableValues="${v}"/>`).join('')}</feComponentTransfer></filter>`};
+/* holoScene() places it all; holoFill() puts a leader in the beam. The figure is five copies of the card art, each masked to a ring
+   around its middle and set at its own depth, near in the middle and further out toward the edge, so it has a rounded front when
+   --tx/--ty (tilt or mouse) and --hr (a sideways drag) turn it. The outer ones are out of focus */
+function holoScene(o,W,H){const g=shape(o,'sc','background:#0f0d11'),wide=W>=900,top=wide?84:Math.max(14,H*.03),foot=H*(wide?.46:.312),d=Math.min(W*.8,(foot-top)*.94),x=wide?Math.min(W*.74,W/2+430):W/2,rx=d*.34,ry=rx*.2,gl=HGL.init();
+ if(!$('hofs'))document.body.insertAdjacentHTML('beforeend',`<svg id="hofs" width="0" height="0" aria-hidden="true" style="position:absolute">${HOF('b')+HOF('r')+HOF('c')}</svg>`);
+ if(gl){const h=Math.round(foot+d*.62),e=shape(g,'',`left:0;top:0;width:${W}px;height:${h}px`,[[{opacity:0},{opacity:1}],600,80]);HGL.size(W,h,{x,foot,rx,d,top});e.append(HGL.A.c)}
+ else{shape(g,'',`left:${x-d*1.5}px;top:${top-d*.4}px;width:${d*3}px;height:${d*1.9}px;background:radial-gradient(closest-side,rgb(46 128 205/.3),rgb(30 84 150/.1) 55%,transparent)`);
+  shape(g,'hopr',`left:${x-rx}px;top:${foot-ry}px;width:${rx*2}px;height:${ry*3.4}px`).innerHTML=`<svg viewBox="0 0 200 68" width="100%" height="100%"><path d="M0 20v16a100 20 0 0 0 200 0V20z" fill="#17151b"/><path d="M0 28v3a100 20 0 0 0 200 0v-3a100 20 0 0 1-200 0" fill="#7fd0ff" opacity=".75"/><ellipse cx="100" cy="20" rx="100" ry="20" fill="#2b2831"/><ellipse cx="100" cy="20" rx="50" ry="9" fill="#2f93dd"/><ellipse cx="100" cy="20" rx="34" ry="5.6" fill="#dff4ff"/></svg>`;
+  shape(g,'hocone',`left:${x-d*.62}px;top:${top}px;width:${d*1.24}px;height:${foot-top}px`)}
+ const e=shape(g,'ho',`left:${x-d/2}px;top:${top}px;width:${d}px;height:${d}px`);TILT.holo=e;
+ if(gl){shape(g,'',`left:0;top:0;transform-origin:${x}px ${foot}px;pointer-events:none`,[[{opacity:0,transform:'scale(.3,0)'},{opacity:1,transform:'none'}],620,260]).append(HGL.Z.c);HGL.run()}
+ holoFill(e,620)}
 const holoPic=()=>{const L=by[S.leader];return L&&cropImg(L)||`<svg viewBox="0 0 240 240" width="100%" height="100%" style="filter:invert(1);color:#000">${ROBE}</svg>`};
-function holoFill(e,wait){const p=holoPic(),lay=(k)=>`<i class="hol ho${k}">${p}</i>`;e.innerHTML=`<i class="hov">${fx.lite?'':lay(0)}${lay(1)}${lay(2)}<i class="hos"></i></i>`;const v=e.firstChild,im=v.querySelector('.ho1 img');if(calm.matches)return;
+function holoFill(e,wait){const p=holoPic(),lay=(k)=>`<i class="hol ho${k}">${p}</i>`;e.innerHTML=`<i class="hov">${(fx.lite?[1]:[0,1,2,3,4]).map(lay).join('')}<i class="hos"></i></i>`;const v=e.firstChild,im=v.querySelector('.ho1 img');if(calm.matches)return;
  v.style.opacity=0;let done=0;const go=()=>{if(done++||!v.isConnected)return;v.style.opacity='';v.animate([{clipPath:'inset(100% -20% -5% -20%)',opacity:.5},{clipPath:'inset(45% -20% -5% -20%)',opacity:1,offset:.45},{clipPath:'inset(45% -20% -5% -20%)',opacity:.55,offset:.55},{clipPath:'inset(-10% -20% -5% -20%)',opacity:1}],{duration:620,easing:'ease-out'}).finished.then(()=>{if(!v.isConnected)return;glitch(e);if(dim.off)return;
    /* now and then the picture dips, softly and never fast */
    loop(v,[{opacity:1},{opacity:1,offset:.62},{opacity:.78,offset:.632},{opacity:1,offset:.65},{opacity:1,offset:.9},{opacity:.86,offset:.915},{opacity:1,offset:.93},{opacity:1}],9000);
@@ -3858,12 +3928,12 @@ function holoSwap(){const e=TILT.holo;$('stage').dataset.k='browse'+S.leader;if(
 /* signal glitch, after each beam-in and on each tap: the figure splits into a warm and a cold copy that slide apart while bands
    of it jump sideways. It is taken out when it ends, so nothing can be left on screen */
 function glitch(e){const v=e.firstChild,src=v?.querySelector('.ho1');if(!src||calm.matches||fx.lite||e.querySelector('.gl'))return;
- const g=document.createElement('i'),ms=560,w=e.offsetWidth,R=Math.random,add=(cls,kf)=>{const n=document.createElement('i'),q=src.cloneNode(true);n.className=cls;n.append(q);g.append(n);n.animate(kf,{duration:ms,fill:'both'})};g.className='gl';
+ const g=document.createElement('i'),ms=560,w=e.offsetWidth,R=Math.random,add=(cls,kf)=>{const n=document.createElement('i'),q=src.cloneNode(true);n.className=cls;q.className='hol hoall';n.append(q);g.append(n);n.animate(kf,{duration:ms,fill:'both'})};g.className='gl';
  /* two bursts with a beat between them, strongest first, held frame by frame */
  const beat=[1,-.6,.8,0,0,.55,-.35,.15,0],hold=f=>beat.map((k,i)=>({...f(k,i),easing:'steps(1,end)',offset:i/(beat.length-1)}));
  for(const[c,s]of[['glr',1],['glcy',-1]])add('glch '+c,hold(k=>({opacity:k?1:0,transform:`translateX(${(s*k*w*.05).toFixed(1)}px)`})));
- let y=6+R()*8;while(y<92){const h=3+R()*9,s=R()<.5?-1:1;add('glb',hold((k,i)=>({clipPath:`inset(${y.toFixed(1)}% -30% ${(100-y-h).toFixed(1)}% -30%)`,opacity:k&&R()<.75?1:0,transform:`translateX(${(s*k*w*(.05+R()*.13)).toFixed(1)}px)`})));y+=h+6+R()*12}
- src.animate(hold(k=>({opacity:k?.35:1})),{duration:ms});v.append(g);setTimeout(()=>g.remove(),ms)}
+ let y=6+R()*8;while(y<92){const h=3+R()*9,s=R()<.5?-1:1;add('glb',hold((k,i)=>({clipPath:`inset(${y.toFixed(1)}% -30% ${(100-y-h).toFixed(1)}% -30%)`,opacity:k&&R()<.75?1:0,transform:`translateX(${(s*k*w*(.05+R()*.13)).toFixed(1)}px)`})));y+=h+12+R()*16}
+ v.querySelectorAll(':scope>.hol').forEach(q=>q.animate(hold(k=>({opacity:k?.3:getComputedStyle(q).opacity})),{duration:ms}));v.append(g);setTimeout(()=>g.remove(),ms)}
 const seeded=n=>()=>((n=n*16807%2147483647)-1)/2147483646;
 /* low ground with grass */
 function ground(W,h){const r=seeded(4242),u=h/230,n=v=>v.toFixed(1);let g=`M0 ${h}`;for(let x=0;x<=60;x++){const k=x/60,y=h-u*(3+9*Math.max(0,Math.sin(k*3.1+.1)));g+=`L${n(k*W)} ${n(y)}`;if(x<60)g+=`l${n(u*(2+5*r()))} ${n(-u*(4+11*r()))}L${n(k*W+u*2.4)} ${n(y)}`}return`<path d="${g}L${W} ${h}Z" fill="#0f0d11"/>`}
@@ -3994,7 +4064,7 @@ if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermissio
  document.addEventListener('pointerdown',e=>{if(!clear3(e))return;const v=document.body.dataset.view,s=TILT.holo;
   if(v=='browse'&&s&&s.isConnected){const r=s.getBoundingClientRect();if(e.clientX>r.left-20&&e.clientX<r.right+20&&e.clientY>r.top&&e.clientY<r.bottom+20){P={holo:s,x:e.clientX,used:1};return}}
   if(v=='meta'&&e.clientY+scrollY<innerHeight*.27)P={spin:parseFloat($('stage').style.getPropertyValue('--spin'))||0,x:e.clientX,y:e.clientY}});
- addEventListener('pointermove',e=>{if(!P)return;if(P.holo){const m=e.clientX-P.x;if(Math.abs(m)>6)P.moved=1;if(P.moved)turn(Math.max(-38,Math.min(38,m*.3)));return}const dx=e.clientX-P.x,dy=e.clientY-P.y;if(!P.used){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;if(Math.abs(dy)>Math.abs(dx)){P=null;return}P.used=1}$('stage').style.setProperty('--spin',Math.max(-24,Math.min(24,P.spin+dx*.22)).toFixed(1)+'deg')},{passive:true});
+ addEventListener('pointermove',e=>{if(!P)return;if(P.holo){const m=e.clientX-P.x;if(Math.abs(m)>6)P.moved=1;if(P.moved)turn(Math.max(-32,Math.min(32,m*.27)));return}const dx=e.clientX-P.x,dy=e.clientY-P.y;if(!P.used){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;if(Math.abs(dy)>Math.abs(dx)){P=null;return}P.used=1}$('stage').style.setProperty('--spin',Math.max(-24,Math.min(24,P.spin+dx*.22)).toFixed(1)+'deg')},{passive:true});
  addEventListener('pointerup',end);addEventListener('pointercancel',()=>{if(P)P.off=1;end()})}
 /* the scene dims as the page scrolls over it */
 function dim(){const q=Math.min(1,Math.max(0,scrollY/(innerHeight*.45))),off=q==1;$('scrim').style.setProperty('--q',q.toFixed(3));if(off!=dim.off){dim.off=off;$('stage').getAnimations({subtree:true}).forEach(a=>{if(a.effect.getComputedTiming().iterations==Infinity)off?a.pause():a.play()});still(off)}}
