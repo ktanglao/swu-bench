@@ -31,7 +31,7 @@ GitHub Pages publishes `main` at <https://ktanglao.github.io/swu-bench>, usually
 
 | View | Drawn by | Notes |
 | --- | --- | --- |
-| `browse` | `browse()`, `usedNow()`, `boxes()`, `guide()`, `deckRow()` | Home: decks in use, what's waiting to be added, quick guide, then every deck |
+| `browse` | `browse()`, `heroNow()`, `usedNow()`, `boxes()`, `guide()`, `deckRow()` | Home: the active deck, decks in use, slim rows for what's waiting to be added and the quick guide, then the other decks |
 | `meta` | `meta()`, `capCol()`, `mtOpen()` | Data in `META`, `MLIST`, `FOES`, `MIX`. Each leader is a compact row that opens; `MO` holds the open ones, and jump links open their row first |
 | `deck` | `draw()`, `drawSum()`, `drawFull()` | The active deck |
 | `add` | `addv()`, `adGrid()`, `adNo()`, `shPane()` | Scan and add by number first, then sign-in and history, then the set grid, which loads 60 more cards as its end comes near (`adIO`) |
@@ -62,6 +62,8 @@ Nearly all clicks go through one `document` click listener that reads `data-*` a
 `sim/cards.js` evaluates the text from `const D=(leader` to `const ROLES=`, so keep that order and don't put page code between them.
 
 ## Home list
+
+`heroNow()` is the headline: the active deck, matching the hologram above it, with its win rate, cards owned, and Open deck, Switch and Buy missing buttons. The active-deck strip in `#dock` is hidden on Home because of it. The other decks stop at `CAPN` (8) until "Show all" sets `B.all` for the visit; a filter always shows every match. The quick guide is one row until opened (`G.open`). Home hides every `header`, so don't use that tag there.
 
 `usedNow()` draws "Being tested now": every deck someone is using, newest change first, with the person's name as a small label on the row (`deckRow(x,k,who)`), then one line of names for handing out a deck. Home uses space, not rules, to separate things: rows, chips and tabs have no borders, and the only hairline is above "All decks". Don't add rules or boxes back.
 
