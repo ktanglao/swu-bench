@@ -8,6 +8,7 @@ Background for deck advice: how the game is played, what wins, and what the grou
 | [meta.md](meta.md) | The current Premier field, real matchup results, suspended cards, rotation |
 | [history.md](history.md) | Past formats and major events, and what they teach |
 | [decks.md](decks.md) | Plans, combos and weak points for Kyle's, Zyan's and Nigel's decks |
+| [sidious.md](sidious.md) | How Kyle's Sidious deck wins and loses round by round, and a log of real games |
 | [cards.md](cards.md) | The whole Premier pool sorted by what cards do. Generated |
 
 ## Before giving advice
