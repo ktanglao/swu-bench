@@ -80,13 +80,17 @@ Signed in, games are stored in the shared `cards` record under `games`, one JSON
 
 ## Menu bar
 
-`#dock` is one row: the active deck's leader (`#b-act`, opens the Switch list from any page), then the four sections as words. `navLine()` slides the yellow line under the current one. On phones it sits at the bottom and fades into the page; from 701px it's at the top and also shows the deck's name. No icons, borders or folding.
+`#dock` is a solid bar of five equal cells, each an icon over a small word: the active deck's leader (`#b-act`, opens the Switch list from any page), then Home, Meta, Deck and Add cards. `navLine()` slides the yellow line along the top edge to the current one. On phones it sits at the bottom; from 701px it's at the top and the first cell shows the deck's name instead of "Switch". Its styles are one block, "the menu bar". Edit that block; don't add another on top.
+
+## Composition
+
+The owner found the pages too floaty when everything sat loose on the background. Lists are now solid rows in one flat tone (`--row`), 6px apart so a list reads as one block, with the leader art filling the row's left edge and the numbers in a column at the right. Deck rows, Meta's leaders, Deck's summary, Home's slim rows and the ways to add cards all follow this. No borders, outlines, shadows or rounded corners. Deck rows run in two columns from 860px, Meta's from 1000px; don't go narrower, names get cut off.
 
 ## Home list
 
 `heroNow()` is the headline: the active deck, matching the hologram above it, with its win rate, cards owned, and Open deck, Switch and Buy missing buttons.  The other decks stop at `CAPN` (8) until "Show all" sets `B.all` for the visit; a filter always shows every match. The quick guide is one row until opened (`G.open`). Home hides every `header`, so don't use that tag there.
 
-`usedNow()` draws "Now testing": every deck someone is using, newest change first, with the person's name as a small label on the row (`deckRow(x,k,who)`), then one line of names for handing out a deck. Home uses space, not rules, to separate things: rows, chips and tabs have no borders, and the only hairline is above "All decks". Don't add rules or boxes back.
+`usedNow()` draws "Now testing": every deck someone is using, newest change first, with the person's name as a small label on the row (`deckRow(x,k,who)`), then one line of names for handing out a deck. Lists are solid rows, see [Composition](#composition).
 
 Picking a deck from the Switch list while on Home stays on Home (`toDeck()`), so the new leader beams in; from any other page it opens Deck.
 
