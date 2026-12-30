@@ -79,7 +79,7 @@ Estimated match win rate, before and after: Boba 40 to 45%, Hemlock with Aggress
 
 **The Warrior's action goes away when she deploys.** At 5 resources, deploying gives a 3/6 with Ambush. Staying back keeps the Ambush engine. Prefer to stay back with Raiding Party or Tribubble in hand.
 
-**Careful:** Raid only works on attack, so its blockers hit back weakly. Teeka can give a sturdier unit Sentinel. **Rotation:** loses nothing. The simulator plays it, and estimates 30% against the tournament field.
+**Careful:** Raid only works on attack, so its blockers hit back weakly. Teeka can give a sturdier unit Sentinel. **Rotation:** loses nothing. The simulator plays it, and estimates 33% against the tournament field.
 
 ## Nigel: Rey, In Balance, on Origin Tree
 
@@ -106,6 +106,16 @@ Estimated match win rate, before and after: Boba 40 to 45%, Hemlock with Aggress
 
 Estimated match win rates, from simulation only: Kyle over Bossk 57%, Kyle over The Warrior 68%, Kyle over Nigel 67%, Bossk over The Warrior 60%, Bossk over Nigel 54%, Nigel over The Warrior 64%.
 
-Against the tournament field: Kyle 50%, Bossk 44%, Nigel 33%, The Warrior 30%.
+Against the tournament field, after the December 29 simulator update: Bossk 47%, Nigel 37%, The Warrior 33%. The head-to-head numbers above are from before that update.
+
+## Suggested changes for Nigel and Zyan
+
+Tested December 29, 2026 against all eleven opponents, 1,200 games each, with cards the group owns or commons. Not in anyone's list yet.
+
+| Deck | Out | In | Estimate |
+| --- | --- | --- | --- |
+| Bossk | 2 Hold For Questioning, 2 Wat Tambor, 2 War Juggernaut | 2 Savage Opress (Monster), 2 Arvel Skeen, 2 Night Wind Assailants | 47% to 49% |
+| The Warrior | 2 Black One, 2 Broken Horn, 1 New Tactics | 3 Dune Sea Nomads, 1 Sabine Wren (Liberator of Krownest), 1 Captain Tarpals | 33% to 38% |
+| Rey | 2 Kelnacca, 2 Lost and Forgotten | 2 Ben Kenobi (Don't Be Afraid), 2 Haymaker | 37% to 40% |
 
 **Shared cards:** Kyle uses 2 0-0-0 and Bossk uses 3. Kyle and Bossk share Mining Guild Trespasser, Kyle and Nigel share Overgrowth and Outer Rim Garrison, and Zyan's two decks share Sullustan Sapper. Those are all commons.
