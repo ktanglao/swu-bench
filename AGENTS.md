@@ -32,7 +32,7 @@ GitHub Pages publishes `main` at <https://ktanglao.github.io/swu-bench>, usually
 
 | View | Drawn by | Notes |
 | --- | --- | --- |
-| `browse` | `browse()`, `heroNow()`, `usedNow()`, `boxes()`, `guide()`, `deckRow()` | Home: the active deck, decks in use, slim rows for what's waiting to be added and the quick guide, then the other decks |
+| `browse` | `browse()`, `heroNow()`, `recNow()`, `boxes()`, `guide()`, `deckRow()` | Home: the active deck, recent decks with matchup charts, slim rows for what's waiting to be added and the quick guide, then the other decks |
 | `meta` | `meta()`, `capCol()`, `mtOpen()` | Data in `META`, `MLIST`, `FOES`, `MIX`. Each leader is a compact row that opens; `MO` holds the open ones, and jump links open their row first |
 | `deck` | `draw()`, `drawSum()`, `drawFull()` | The active deck |
 | `add` | `addv()`, `adGrid()`, `adNo()`, `shPane()` | Scan and add by number first, then sign-in and history, then the set grid, which loads 60 more cards as its end comes near (`adIO`) |
@@ -80,17 +80,17 @@ Signed in, games are stored in the shared `cards` record under `games`, one JSON
 
 ## Menu bar
 
-`#dock` is a solid bar of five equal cells, each an icon over a small word: the active deck's leader (`#b-act`, opens the Switch list from any page), then Home, Meta, Deck and Add cards. `navLine()` slides the yellow line along the top edge to the current one. On phones it sits at the bottom; from 701px it's at the top and the first cell shows the deck's name instead of "Switch". Its styles are one block, "the menu bar". Edit that block; don't add another on top.
+`#dock` is a frosted bar (the one real `backdrop-filter`) of five equal cells, each an icon over a small word: the active deck's leader (`#b-act`, opens the Switch list from any page), then Home, Meta, Deck and Add cards. `navLine()` slides the yellow line along the top edge to the current one. On phones it sits at the bottom; from 701px it's at the top and the first cell shows the deck's name instead of "Switch". Its styles are one block, "the menu bar". Edit that block; don't add another on top.
 
 ## Composition
 
-The owner found the pages too floaty when everything sat loose on the background. Lists are now solid rows in one flat tone (`--row`), 6px apart so a list reads as one block, with the leader art filling the row's left edge and the numbers in a column at the right. Deck rows, Meta's leaders, Deck's summary, Home's slim rows and the ways to add cards all follow this. No borders, outlines, shadows or rounded corners. Deck rows run in two columns from 860px, Meta's from 1000px; don't go narrower, names get cut off.
+The owner found the pages too floaty when everything sat loose on the background. Lists are now solid rows of frosted glass (`--row`, a light see-through tint; the backdrop behind is already blurred, so rows need no `backdrop-filter`, which would be slow on phones), 6px apart so a list reads as one block, with the leader art filling the row's left edge and the numbers in a column at the right. Deck rows, Meta's leaders, Deck's summary, Home's slim rows and the ways to add cards all follow this. No borders, outlines, shadows or rounded corners. Deck rows run in two columns from 860px, Meta's from 1000px; don't go narrower, names get cut off.
 
 ## Home list
 
 `heroNow()` is the headline: the active deck, matching the hologram above it, with its win rate, cards owned, and Open deck, Switch and Buy missing buttons.  The other decks stop at `CAPN` (8) until "Show all" sets `B.all` for the visit; a filter always shows every match. The quick guide is one row until opened (`G.open`). Home hides every `header`, so don't use that tag there.
 
-`usedNow()` draws "Now testing": every deck someone is using, newest change first, with the person's name as a small label on the row (`deckRow(x,k,who)`), then one line of names for handing out a deck. Lists are solid rows, see [Composition](#composition).
+`recNow()` draws "Recent decks": the `RECN` (3) decks made or changed last, whoever they belong to, each a card with its win rate against the 11 `FOES` as bars (best first, white at 50% or better) over that leader's face. An edited deck with no result is played in the background first (`canSim`, `vsimNext`), then `recDone()` redraws its card; on phones marked slow, and for Twin Suns, the chart is cards by cost instead. Bars grow once per visit when they scroll into view (`recGo`). When the list below is sorted by newest with no filter, it leaves these decks out. The owner had "Now testing" (who has which deck) removed from Home; that's still set on the Deck page. A copy of a `ROUGH` deck stays rough (`scoreOf`). Lists are solid rows, see [Composition](#composition).
 
 Picking a deck from the Switch list while on Home stays on Home (`toDeck()`), so the new leader beams in; from any other page it opens Deck.
 
@@ -183,7 +183,7 @@ Function names share one scope, and a second `function x` silently replaces the 
 - One copy of each card (`cap(c)`) and 80 cards or more (`minDeck()`). Switching a deck to Twin Suns takes out extra copies, as one undo step.
 - No win rates, simulated or real, because those are for two-player Premier.
 
-Home shows one format at a time (`data-fm`), with the rules in `twinTop()`. The switch also filters the decks in use at the top.
+Home shows one format at a time (`data-fm`), with the rules in `twinTop()`. The switch also filters the recent decks at the top.
 
 ## Links
 
@@ -191,7 +191,7 @@ Home shows one format at a time (`data-fm`), with the rules in `twinTop()`. The 
 
 ## Waiting to be added
 
-Nothing outside the site can write to the shared inventory. To hand over a deck or a card list, add an entry to `inbox.json` and push. `boxes()` shows it on Home, under the decks in use, for everyone in the group until one person adds or skips it. It's one line with a count until its heading is tapped (`B.bx`); the states that need action (signed out by Google, offline, wrong account) are always open.
+Nothing outside the site can write to the shared inventory. To hand over a deck or a card list, add an entry to `inbox.json` and push. `boxes()` shows it on Home, under the recent decks, for everyone in the group until one person adds or skips it. It's one line with a count until its heading is tapped (`B.bx`); the states that need action (signed out by Google, offline, wrong account) are always open.
 
 - Deck: `{id, title, deck: {name, fmt?, leader, leader2?, base, main, side?, user?}}`
 - Cards: `{id, title, cards: {cardId: count}}`. Commons can be listed; they're ignored.
