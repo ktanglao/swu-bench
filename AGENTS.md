@@ -61,6 +61,10 @@ Nearly all clicks go through one `document` click listener that reads `data-*` a
 
 `sim/cards.js` evaluates the text from `const D=(leader` to `const ROLES=`, so keep that order and don't put page code between them.
 
+## Aspect icons
+
+Deck rows on Home show each deck's aspects. `icoLoad()` looks once for `icons/vigilance.svg` (then `.png`), and the same for command, aggression, cunning, heroism and villainy, and `aspSq()` uses whichever loaded. A missing file leaves that aspect as its colored dot. Only add icon files the owner has the right to publish.
+
 ## Viable and ideal
 
 Every deck is two lists. **Ideal** is the list as written. **Viable** is the closest one the group can build today.
