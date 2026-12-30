@@ -34,7 +34,7 @@ GitHub Pages publishes `main` at <https://ktanglao.github.io/swu-bench>, usually
 | `browse` | `browse()`, `usedNow()`, `boxes()`, `guide()`, `deckRow()` | Home: decks in use, what's waiting to be added, quick guide, then every deck |
 | `meta` | `meta()`, `capCol()`, `mtOpen()` | Data in `META`, `MLIST`, `FOES`, `MIX`. Each leader is a compact row that opens; `MO` holds the open ones, and jump links open their row first |
 | `deck` | `draw()`, `drawSum()`, `drawFull()` | The active deck |
-| `add` | `addv()`, `adGrid()`, `adNo()`, `shPane()` | Collection, sign-in and history |
+| `add` | `addv()`, `adGrid()`, `adNo()`, `shPane()` | Scan and add by number first, then sign-in and history, then the set grid, which loads 60 more cards as its end comes near (`adIO`) |
 | `cards` | `drawPool()` | Card search, opened from Deck. Scrolls to the pool on desktop |
 | `shop` | `shop()` | Shopping list |
 | `rig` | `drawRig()` | Build around one unit, phones only as its own view |
