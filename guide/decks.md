@@ -106,6 +106,8 @@ Estimated match win rate, before and after: Boba 40 to 45%, Hemlock with Aggress
 
 Checked December 30, 2026. Kyle stays with Sidious: Emperor Palpatine (According to My Design) has won about 30% in the few tournament decks recorded, Sidious 44% to 46%. With only cards the group owns, Palpatine drops to about 35% estimated. The best list found with any post-rotation card is "Palpatine's design" on the site (Shadowlands base), about 45% estimated, which real results don't support yet.
 
+The one good Palpatine result found is a [budget swarm](https://melee.gg/Decklist/View/41872af5-8562-4f5d-87e9-b510004d427e) on Emperor's Throne Room: 2nd of 8 at a store event, November 28, 2026. It runs 3 each of twelve units that cost 2 or less, so Palpatine's action gives many tokens at once. The simulator gives it only 23%, and may play that style badly, since it always resources and spends like a normal deck. Jar Jar Binks and Porg leave at rotation.
+
 No swap tested in Kyle's Sidious list beat it: Arvel Skeen for Open Fire and Death Star Stormtrooper for Storm Raider were each within noise or worse. Haxion Aggressor earns its place, since every replacement did worse.
 
 ## Against each other
