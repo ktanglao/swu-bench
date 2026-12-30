@@ -29,3 +29,7 @@ Background for deck advice: how the game is played, what wins, and what the grou
 
 - Work with a plain page fetch: SWU Competitive Hub (`/matchup-matrix/`, `/meta/`, `/suspended-list/`, event pages), TCG Contender (`/swu/meta`), Holocron Card Hub (`/meta`), Starflash, swumeta.net.
 - Come back empty because they need JavaScript: official articles on starwarsunlimited.com, TCGplayer articles, the rules pages on swudb.com and starwarsunlimited.gg. Search results still show short extracts.
+
+## The illustrated guides
+
+Kyle also keeps a private page called "Deck strategy guides" with card art, outside this repo. It holds Sidious and Vader (No One to Stop Us) as of December 30, 2026. Its text lives in its own `guides.js`, one entry per deck. When `sidious.md` or a deck listed there changes, that page needs the same change.
