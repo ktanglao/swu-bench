@@ -31,7 +31,7 @@ GitHub Pages publishes `main` at <https://ktanglao.github.io/swu-bench>, usually
 
 | View | Drawn by | Notes |
 | --- | --- | --- |
-| `browse` | `browse()`, `usedNow()`, `guide()`, `deckRow()` | Home: decks in use, quick guide, then every deck |
+| `browse` | `browse()`, `usedNow()`, `boxes()`, `guide()`, `deckRow()` | Home: decks in use, what's waiting to be added, quick guide, then every deck |
 | `meta` | `meta()`, `capCol()` | Data in `META`, `MLIST`, `FOES`, `MIX` |
 | `deck` | `draw()`, `drawSum()`, `drawFull()` | The active deck |
 | `add` | `addv()`, `adGrid()`, `adNo()`, `shPane()` | Collection, sign-in and history |
@@ -131,7 +131,7 @@ Home shows one format at a time (`data-fm`), with the rules in `twinTop()`. The 
 
 ## Waiting to be added
 
-Nothing outside the site can write to the shared inventory. To hand over a deck or a card list, add an entry to `inbox.json` and push. `boxes()` shows it at the top of Home for everyone in the group until one person adds or skips it.
+Nothing outside the site can write to the shared inventory. To hand over a deck or a card list, add an entry to `inbox.json` and push. `boxes()` shows it on Home, under the decks in use, for everyone in the group until one person adds or skips it. It's one line with a count until its heading is tapped (`B.bx`); the states that need action (signed out by Google, offline, wrong account) are always open.
 
 - Deck: `{id, title, deck: {name, fmt?, leader, leader2?, base, main, side?, user?}}`
 - Cards: `{id, title, cards: {cardId: count}}`. Commons can be listed; they're ignored.
