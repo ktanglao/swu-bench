@@ -2,7 +2,7 @@
 
 Plays full games between two decks to compare lists. It needs only Node (no packages) and reads the cards and decks straight from `../index.html`, so a deck added to the site can be simulated right away.
 
-Last run: December 30, 2026. 21 decks, 600 games per matchup, about 50 minutes on two cores.
+Last run: December 30, 2026. 21 decks, 600 games per matchup. The engine has since been made 1.8 times as fast without changing a single game (33 ms a game down to 18, measured with `golden.js --time`), and every script that plays many games now uses all processor cores.
 
 **Every published number is an estimated match win rate**, not a raw share of games. See "From games to matches".
 
@@ -10,12 +10,13 @@ Last run: December 30, 2026. 21 decks, 600 games per matchup, about 50 minutes o
 
 | Command | What it does |
 | --- | --- |
+| `node sim/golden.js` | Checks that 478 fixed games still play out exactly as saved. Run it after every change to the engine. `--time` adds milliseconds per game; `--write` saves new fingerprints after a change that is meant to alter games |
 | `node sim/run.js` | Every recommended deck against the field |
 | `node sim/run.js Sidious` | Only decks with "Sidious" in the name |
 | `node sim/run.js --write` | Same, and updates the win rates on the site and `results.json` |
 | `node sim/compare.js "Deck name" "LAW_037-3,LAW_097+3"` | Tests card swaps in one deck |
 | `node sim/trace.js "Tarkin, green" Wicket 7` | Prints one game move by move (deck, opponent key, seed) |
-| `node sim/fit.js --write` | Refits `scale.json` after the simulator or `games.json` changes. Run it before `run.js --write`. Add a number for fewer games per pairing: the default 800 takes about 40 minutes |
+| `node sim/fit.js --write` | Refits `scale.json` after the simulator or `games.json` changes. Run it before `run.js --write`. Add a number for fewer games per pairing. Its "Fitted, on decks it never saw" line is the accuracy score to beat |
 | `node sim/real.js` | Lists simulated games beside real games, pairing by pairing, and how far off each deck is |
 | `node sim/arena.js 8 '{}' '{"k":0}'` | Two players against each other: 8 games per pairing, today's player and the old one |
 | `node sim/engine.js` | Lists opponent cards whose effects aren't modeled |
@@ -28,6 +29,8 @@ Last run: December 30, 2026. 21 decks, 600 games per matchup, about 50 minutes o
 | `text.js` | Reads the rules text of every card without hand-written effects and turns it into effects |
 | `more.js` | About 380 cards finished by hand where the reader needs help |
 | `arena.js` | Plays two versions of the player against each other |
+| `pool.js` | Shares a list of games between all processor cores. `run.js`, `fit.js`, `real.js` and `compare.js` play through it; `CORES=2` limits it |
+| `golden.js`, `golden.json` | The fixed games and their fingerprints: every pairing of the opponents, every recommended deck against three of them, and 40 random decks of Premier cards |
 | `worker.js` | Runs the same engine in the browser for the site's Simulate button |
 | `cards.js` | Loads card data and the recommended decks (`PRE`) from `../index.html` |
 | `opponents.js` | Tournament lists for Wicket, Mace Windu, Lando, Maul, Talzin and Vader (JTL) |
@@ -55,7 +58,7 @@ Every Premier-legal card has effects, and no sentence is skipped.
 
 How the two connect, in `engine.js`: `def()` stores the result as `T` on the card. `emit()` runs triggered abilities, `stats()` keeps always-on bonuses current, `uacts()` lists action abilities, and `srcs()` adds the leader before he deploys, the base and base upgrades. All of it is skipped when neither deck needs it (`g.tx`). Optional effects ("you may") are tried on a copy of the game first and used only when they help.
 
-Checks after changing either file: play random decks of legal cards and look for crashes, run a linter for undefined names, and confirm that matchups without text-read cards give the same games as before (with the look-ahead off, which is much faster).
+Checks after changing either file: run `node sim/golden.js`, play random decks of legal cards and look for crashes, and run a linter for undefined names. A change that only makes the engine faster must leave all 478 golden games matching. A rules or player change will alter some: look at which, then save them with `--write` in the same commit.
 
 ## How it plays
 
@@ -64,6 +67,7 @@ Checks after changing either file: play random decks of legal cards and look for
 - `LOOK` in `engine.js` sets this: `k` actions checked, `m` how close to the best they must score, `d` reply and follow-up pairs, `b` how much the outcome counts against the score now. `LOOK='{"k":0}' node ...` turns it off and gives the old, faster player.
 - The score weighs base HP, each unit's power, HP and keywords, cards in hand and resources (`uval`, `side`, `score`, weights in `W`).
 - Random seeds are fixed, so the same code gives the same numbers.
+- Speed: about 18 ms a game with the look-ahead and 2 ms without, on one core. Each position the look-ahead tries (copy the game, play an action, score it) takes under 2 microseconds, so little is left to gain there; the remaining cost is how many positions it tries. Checking three actions instead of five (`k`) is about 30% faster and won 47.9% of 1,452 games against five, give or take 2.6, which is too close to call. Staying within 4 points of the best action instead of 8 (`m`) won 44.4% and is worse.
 
 ## From games to matches
 

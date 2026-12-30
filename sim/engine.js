@@ -1,7 +1,7 @@
 // Two-player Star Wars: Unlimited game simulator. See sim/README.md.
 const {by,PRE,C}=require('./cards.js'),HERO=require('./opponents.js');
 /* Cards named anywhere in this file have hand-written effects; every other card is read from its text by text.js */
-const SRC=module.src||require('fs').readFileSync(__filename,'utf8'),byHand=c=>(c.ids||[c.id]).some(i=>SRC.includes(i));let TX=null;
+const SRC=module.src||require('fs').readFileSync(__filename,'utf8'),BH=new Map,byHand=c=>{let r=BH.get(c);if(r===undefined)BH.set(c,r=(c.ids||[c.id]).some(i=>SRC.includes(i)));return r};let TX=null;
 let seed=1;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 // ---- card definitions
 const DEF={};
@@ -21,9 +21,9 @@ function deck(src){const L=def(by[src.leader]),b=by[src.base],B={n:b.n,s:b.s||''
  let BT=null;if(b.x&&TX&&!byHand(b)&&!SRC.includes(`'${b.s}'`)){const T=TX.compile({...b,t:'Unit'});if(T.act.length||Object.keys(T.ab).length)BT=T}
  return{name:src.name,L,B,main,BT,cost,tx:!!L.T||!!BT||main.some(d=>d.T),costOf:d=>cost[d.id]??d.c+2*d.a.filter(a=>!L.a.includes(a)&&!B.a.includes(a)).length,mx:Math.max(...main.map(d=>cost[d.id])),best:Math.max(...Object.values(asp))/main.length}}
 // ---- state
-const NOU=[];const mk=(d)=>({d,dmg:0,ex:1,sh:0,xp:0,wk:0,adv:0,bw:0,bh:0,tw:0,th:0,ups:0,cond:0,fresh:1,lead:0,sent:0,lock:0,debt:0,own:-1,atkB:0,pilot:0,upg:NOU,rd:0,rs:0,gr:0,sb:0,bf:0,once:0,gv:0,ax:0,np:0,amb:0,aw:0,ah:0,sw:0,sx:0,ak:null,tk:null,sk:null,hurt:0,atk1:0,caps:NOU,usd:NOU,mute:0,safe:0,nb:0,bdm:0,prv:0,ret:-1,bye:0,kl:0,ld:0,gt:null,pt:null,gx:null,lt:null,no:null,mk:0});
+const NOU=[];const mk=(d)=>({d,dmg:0,ex:1,sh:0,xp:0,wk:0,adv:0,bw:0,bh:0,tw:0,th:0,ups:0,cond:0,fresh:1,lead:0,sent:0,lock:0,debt:0,own:-1,atkB:0,pilot:0,upg:NOU,rd:0,rs:0,gr:0,sb:0,bf:0,once:0,gv:0,ax:0,np:0,amb:0,aw:0,ah:0,sw:0,sx:0,ak:null,tk:null,sk:null,hurt:0,atk1:0,caps:NOU,usd:NOU,mute:0,safe:0,nb:0,bdm:0,prv:0,ret:-1,bye:0,kl:0,ld:0,gt:null,pt:null,gx:null,lt:null,no:null,mk:0,nx:0,nw:0,stz:0,eu:undefined,gnd:undefined,held:undefined,holds:undefined});
 const cloneP=p=>({D:p.D,hp:p.hp,hand:p.hand.slice(),deck:p.deck.slice(),disc:p.disc.slice(),res:p.res,rd:p.rd,cr:p.cr,us:p.us.map(u=>({...u})),dep:p.dep,ep:p.ep,pl:p.pl,lex:p.lex,fort:p.fort,F:{...p.F},gun:p.gun,done:p.done,disc1:p.disc1,vindi:p.vindi,tg:p.tg,force:p.force,nd:p.nd,pc:p.pc,hd:p.hd,bd:p.bd,epu:p.epu,nx:p.nx,na:p.na,dl:p.dl,da:p.da,ud:p.ud,ba:p.ba,pb:p.pb,dr:p.dr,lat:p.lat,xd:p.xd,ldd:p.ldd,indir:p.indir,ban:p.ban,tolled:p.tolled,rs:p.rs,w:p.w,dc:p.dc,noh:p.noh});
-const clone=g=>({P:[cloneP(g.P[0]),cloneP(g.P[1])],cur:g.cur,init:g.init,taken:g.taken,rn:g.rn,win:g.win,dep:0,ps:g.ps,guard:g.guard,tx:g.tx,sim:g.sim,dp:0,rg:g.rg});
+const clone=g=>({P:[cloneP(g.P[0]),cloneP(g.P[1])],cur:g.cur,init:g.init,taken:g.taken,rn:g.rn,win:g.win,dep:0,ps:g.ps,guard:g.guard,tx:g.tx,sim:g.sim,dp:0,rg:g.rg,noax:g.noax});
 const nup=u=>u.sh+u.xp+u.wk+u.adv+u.upg.length+u.pilot;const nf=(g,s)=>{let n=g.P[s].fort;for(const k in g.P[s].F)n+=g.P[s].F[k];return n};const up=u=>u.sh+u.xp+u.wk+u.adv+u.ups+u.cond+u.pilot>0;
 const kbase=(g,s,n)=>g.P[s].D.B.s.includes(n);
 /* Keywords given by card text: tk for the phase, ak for one attack, sk while something is true */
@@ -42,7 +42,7 @@ const kw=(g,s,u,k)=>{if(u.cond&&g.att===u)return 0;const id=u.d.id;
 const rst=(g,s,u)=>u.mute?0:u.d.rest+u.rs+(u.d.id=='HMW_066'?nf(g,s):0)+(u.d.id=='IC27_037'&&up(u)?2:0)+(g.tx?xk(u,'rest'):0);
 const raid=(g,s,u)=>{if(!g.tx)return raid0(g,s,u);if(u.mute||u.kl)return 0;return xk(u,'swap')?rst(g,s,u):raid0(g,s,u)*(xk(u,'rdx')?2:1)};
 const raid0=(g,s,u)=>(g.tx?xk(u,'raid'):0)+u.d.raid+u.rd+(!u.lead&&u.d.c>=3&&g.P[s].D.L.id=='HMW_007'?1:0)+(u.d.id=='SEC_171'?g.P[1-s].us.filter(v=>v.dmg>0).length:0)+g.P[s].fort;
-function uval(g,s,u){const w=pw(g,s,u),h=rem(u);if(h<=0)return 0;let v=W.one+w*W.pow+HP[Math.min(h,9)]*W.hp+u.sh*1.7+u.d.raid*.7+u.d.rest*.7;
+function uval(g,s,u,w=pw(g,s,u)){const h=rem(u);if(h<=0)return 0;let v=W.one+w*W.pow+HP[Math.min(h,9)]*W.hp+u.sh*1.7+u.d.raid*.7+u.d.rest*.7;
  if(kw(g,s,u,'sentinel'))v+=W.sent;if(u.d.k.overwhelm)v+=.4;if(u.d.k.saboteur)v+=.4;if(u.cond)v*=.45;if(u.lock)v=v*.25-(u.lock==2?4:0);/* Shadow of Stygeon Prime also hurts its controller's base every round */if(u.debt)v*=.25;
  const id=u.d.id;v+=(EV[id]||0)+(u.d.T&&!u.mute?tval(u.d.T):0)+(g.tx&&(u.tk||u.sk)?.4*(xk(u,'overwhelm')+xk(u,'saboteur'))+.7*(Math.min(6,xk(u,'raid'))+Math.min(6,xk(u,'rest'))):0)+(u.ret>=0?-2:0)+(u.safe?.8:0)+u.rd*.7+u.rs*.7+u.sb*.4;if(id=='HMW_066')v+=nf(g,s)*.7;if(!u.ex)v+=W.rdy+w*W.rdw;return v}
 /* What an ability written on a unit is worth while it stays in play */
@@ -72,7 +72,7 @@ function weak(g,s,n,f){const t=pick(g,E(s),f,u=>rem(u)<=n?uval(g,E(s),u)+2:2+uva
 function kill(g,s,f){const t=pick(g,E(s),f,u=>uval(g,E(s),u));if(t)t.dmg=999;return t}
 /* Gallius Rax: +2/+2 for other units with two or more different keywords */
 const kws=(g,s,u)=>Object.keys(u.d.k).length+(raid(g,s,u)>0?1:0)+(u.d.rest+u.rs>0?1:0);
-function auras(g){for(const s of[0,1]){const U=g.P[s].us,r=U.find(v=>v.d.id=='ASH_100'&&rem(v)>0);for(const u of U)u.ax=r&&u!==r&&kws(g,s,u)>1?2:0}if(g.tx)stats(g)}
+function auras(g){if(!g.noax)for(const s of[0,1]){const U=g.P[s].us,r=U.find(v=>v.d.id=='ASH_100'&&rem(v)>0);for(const u of U)u.ax=r&&u!==r&&kws(g,s,u)>1?2:0}if(g.tx)stats(g)}
 function settle(g){for(let it=0;it<12;it++){let any=0;auras(g);for(const s of[g.cur,E(g.cur)]){const p=g.P[s];for(let i=0;i<p.us.length;i++){const u=p.us[i];if(rem(u)>0)continue;if(g.tx&&saved(g,s,u)){any=1;i=-1;continue}any=1;p.us.splice(i--,1);
   if(u.lead){p.dep=0;p.ep=1;p.lex=1;if(u.pilot)p.disc.push(u.d);}else if(!u.d.tok)g.P[u.own>=0?u.own:s].disc.push(u.d);
   for(const x of u.upg){(u.eu?.includes(x)?g.P[E(s)]:p).disc.push(x.unit||x);if(x.id=='SEC_039')kill(g,s,v=>nl(v)&&rem(v)<=3)}
@@ -156,7 +156,7 @@ const EVT={HMW_192:(g,s)=>fight(g,s,{rv:1}),IC27_176:(g,s)=>{if(!g.P[s].us.some(
  HMW_151:(g,s)=>{if(kbase(g,s,'Kashyyyk'))fight(g,s);g.P[s].res++;g.keep=1;return 1},HMW_114:(g,s)=>fight(g,s,{ar:1,breach:1}),LAW_168:(g,s)=>fight(g,s,{ar:1,xp:1}),LOF_128:(g,s)=>fight(g,s,{hp:1,f:u=>!u.d.tr.includes('VEHICLE')}),
  IC27_030:(g,s)=>{const t=pick(g,E(s),nl,u=>uval(g,E(s),u));if(!t)return 0;const w=pw(g,E(s),t);t.dmg=999;base(g,s,w,-1);return 1},HMW_102:(g,s)=>!!kill(g,s,u=>nl(u)&&pw(g,E(s),u)<=4),
  IC27_044:(g,s)=>{const t=bestMinus(g,s,4,u=>u.fresh);if(!t)return 0;t.th-=4;t.tw-=4;return 1},IC27_166:(g,s)=>{const t=bounce(g,s,99);const m=myBest(g,s);if(m)m.sh++;return!!t},HMW_218:(g,s)=>{const e=E(s),t=pick(g,e,nl,u=>uval(g,e,u));if(!t)return 0;const q=g.P[e];q.us.splice(q.us.indexOf(t),1);drop(g,e,t);if(!t.d.tok)g.P[t.own>=0?t.own:e].deck.unshift(t.d);return 1}};
-const isAtt=d=>ATT.has(d.id)||d.t=='Upgrade'&&!UPG[d.id]&&!FT.has(d.id)&&!!TX&&!byHand(by[d.id])&&!/\bFortify\b/.test(d.x);
+const isAtt=d=>ATT.has(d.id)||d.t=='Upgrade'&&!UPG[d.id]&&!FT.has(d.id)&&!!TX&&!byHand(by[d.id])&&!(d.fz??=/\bFortify\b/.test(d.x));
 /* Cost now: printed cost and penalties, the card's own discount, waiting "next card" effects, and units that change costs */
 const cst=(g,s,d)=>{if(!g.tx)return cst0(g,s,d);const p=g.P[s];let c=(p.D.cost[d.id]??p.D.costOf(d))+(d.T?.less?.(g,s)||0);for(const x of p.nx)if(x.less&&x.f(d))c-=x.less;for(const u of p.us)for(const T of Ts(u))if(T?.cs)for(const f of T.cs)c+=f(g,s,d,c);for(const T of srcs(p))if(T.cs)for(const f of T.cs)c+=f(g,s,d,c);return Math.max(0,c)};
 /* "The next card you play": uses up what applies and returns what it gives */
@@ -254,7 +254,7 @@ function acts(g){const s=g.cur,p=g.P[s],e=E(s),L=[];const m=p.rd+p.cr,tx=tax(g,s
  p.us.forEach((u,i)=>{if(u.d.id=='ASH_109'&&!u.ex&&p.us.some(v=>v!==u&&!v.ex))L.push({k:'t6',u:i})});
  if(g.tx){p.us.forEach((u,i)=>uacts(u).forEach((x,j)=>{if(!(x.ex&&u.ex)&&x.c<=m&&!u.usd.includes(''+j))L.push({k:'tact',u:i,j})}));const F=p.D.L.T?.front;if(F&&!p.dep)F.act.forEach((x,j)=>{if(!(x.ex&&p.lex)&&x.c<=m&&!(p.epu||NOU).some(k=>k=='L'+j||k=='L'+j+'e'))L.push({k:'tact',u:-1,j})});if(p.D.BT)p.D.BT.act.forEach((x,j)=>{if(x.c<=m&&!(p.epu||NOU).some(k=>k=='B'+j||k=='B'+j+'e'))L.push({k:'tact',u:-2,j})});for(const id in p.F)if(p.F[id]>0)DEF[id]?.T?.act?.forEach((x,j)=>{if(x.c<=m)L.push({k:'fact',id,j})});p.xd.forEach((x,i)=>{if((x.z?g.P[e]:p).disc.includes(x.d)&&xcost(g,s,x)<=m&&canPlay(g,s,x.d))L.push({k:'xd',i})})}
  if(!g.taken)L.push({k:'init'});L.push({k:'pass'});return L}
-function side(g,s){const p=g.P[s];let v=p.hp*W.base;if(p.hp<15)v-=(15-p.hp)*W.low;let atk=0;for(const u of p.us){v+=uval(g,s,u);atk+=u.lock||u.np?0:pw(g,s,u)}v+=p.hand.length*W.hand+(W.hc?p.hand.reduce((a,c)=>a+c.c-4,0)*W.hc:0)+(W.clock?p.us.reduce((a,u)=>a+(u.ex?0:pw(g,s,u)),0)*W.clock:0)+p.res*W.res+p.rd*.08+p.cr*W.cr+p.fort*4+(g.tx?fval(p)+(p.force?1.2:0)+p.nx.length*.7+p.xd.length*1.2-p.ban.length*1.5+(p.pb?1.5:0):0)+(p.F.HMW_070||0)*4+(p.F.HMW_112||0)*2.5+(p.F.HMW_271||0)*3+(p.F.HMW_206||0)*2.6+(p.F.HMW_172||0)*4+(p.F.HMW_081||0)*4.5;if(!p.dep)v+=p.lex?0:.35;return[v,atk]}
+function side(g,s){const p=g.P[s];let v=p.hp*W.base;if(p.hp<15)v-=(15-p.hp)*W.low;let atk=0;for(const u of p.us){const w=pw(g,s,u);v+=uval(g,s,u,w);atk+=u.lock||u.np?0:w}v+=p.hand.length*W.hand+(W.hc?p.hand.reduce((a,c)=>a+c.c-4,0)*W.hc:0)+(W.clock?p.us.reduce((a,u)=>a+(u.ex?0:pw(g,s,u)),0)*W.clock:0)+p.res*W.res+p.rd*.08+p.cr*W.cr+p.fort*4+(g.tx?fval(p)+(p.force?1.2:0)+p.nx.length*.7+p.xd.length*1.2-p.ban.length*1.5+(p.pb?1.5:0):0)+(p.F.HMW_070||0)*4+(p.F.HMW_112||0)*2.5+(p.F.HMW_271||0)*3+(p.F.HMW_206||0)*2.6+(p.F.HMW_172||0)*4+(p.F.HMW_081||0)*4.5;if(!p.dep)v+=p.lex?0:.35;return[v,atk]}
 const BASEW={hand:3,low:.9,race:.9,one:1,pow:1.15,hp:.8,sent:.8,base:1.25,res:1.6,cr:1.3,init:.25,atk:.5,reply:0,wide:4,slope:1.1,floor:-9,plot:2,rdy:.4,rdw:.12,hx:1,keepTop:3};
 /* Worth of remaining HP, curved by hx: below 1, the first points matter most */
 let HP=[0,1,2,3,4,5,6,7,8,9];const hpt={},hpOf=w=>hpt[w.hx]||=HP.map((_,h)=>h?9*(h/9)**w.hx:0);
@@ -280,7 +280,7 @@ function choose(g,o=LOOK){const s=g.cur;W=o.w||g.P[s].D.w||BASEW;HP=hpOf(W);cons
 function resource(g,s,n){const p=g.P[s],W=p.w||p.D.w||BASEW;while(n--&&p.hand.length){const cap=Math.max(7,p.D.mx);if(p.res>=cap+(W.cap||0)||(p.res>=6&&p.hand.length<=1))return;const cnt={};p.hand.forEach(c=>cnt[c.id]=(cnt[c.id]||0)+1);let b=0,bv=1e9;p.hand.forEach((c,i)=>{const k=p.D.cost[c.id],r=p.res+1;let v=k<=r+1?5+k*.25:Math.max(W.floor,5-(k-r-1)*W.slope);if(c.plot)v-=W.plot;if(cnt[c.id]>1&&c.u)v-=2;/* keepTop: a card too dear to play soon isn't the first to become a resource, unless a second copy is in hand. Without it, slow decks resourced their sweepers and finishers */if(W.keepTop&&k>r+1)v+=cnt[c.id]>1?0:W.keepTop;if(c.t!='Unit'&&r<=2)v-=.8;if(k<=2&&r<=2)v+=2;if(k<=2&&r>=6)v-=1.5;if(v<bv){bv=v;b=i}});rput(p,p.hand.splice(b,1)[0])}}
 function game(A,B,first,sd,log,think=choose){seed=sd;const P=[A,B].map((D,side)=>{const dk=[...D.main];const sh=a=>{for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}};sh(dk);const p={D,hp:D.B.h,hand:dk.splice(-6),deck:dk,disc:[],res:0,rd:0,cr:0,us:[],dep:0,ep:0,pl:NOU,lex:0,fort:0,F:{},gun:0,done:0,vindi:0,force:0,nd:0,pc:NOU,hd:0,w:null,bd:0,epu:NOU,nx:NOU,na:0,dl:NOU,da:0,ud:0,ba:0,pb:0,dr:0,lat:NOU,xd:NOU,ldd:0,indir:0,ban:NOU};
   p.w=think.ws?.[side]||null;if(!p.hand.some(c=>c.t=='Unit'&&D.cost[c.id]<=3)||p.hand.filter(c=>D.cost[c.id]<=3).length<2){p.deck.push(...p.hand);sh(p.deck);p.hand=p.deck.splice(-6)}return p});
- const g={P,cur:first,init:first,taken:0,rn:1,win:-1,dep:0,tx:A.tx||B.tx?1:0,dp:0};resource(g,0,2);resource(g,1,2);begin(g);return play(g,think,log)}
+ const g={P,cur:first,init:first,taken:0,rn:1,win:-1,dep:0,tx:A.tx||B.tx?1:0,dp:0,noax:A.main.some(d=>d.id=='ASH_100')||B.main.some(d=>d.id=='ASH_100')?0:1};resource(g,0,2);resource(g,1,2);begin(g);return play(g,think,log)}
 function begin(g){for(const p of g.P){p.rd=p.res;p.done=0;p.vindi=0;p.gun=0;p.tg=0;p.nd=p.hd=p.bd=p.na=p.da=p.ud=p.ba=p.pb=p.dr=p.ldd=p.indir=p.dc=p.noh=0;p.pc=p.nx=p.dl=p.xd=p.ban=NOU;if(p.epu?.length)p.epu=p.epu.filter(k=>/e$/.test(k))}g.taken=0;g.rg=0;g.cur=g.init;g.ps=0;g.guard=0}
 /* Plays on from any point in a game */
 /* One action, then the turn passes. True when both players are finished for the round */
@@ -301,7 +301,7 @@ function play(g,think,log){for(;g.rn<=25&&g.win<0;){
 const est=(S,p,opp,self)=>{const c=Math.min(.98,Math.max(.02,p)),q=c*c*(3-2*c),z=S.slope*Math.log(q/(1-q))+(S.deck[self]||0)-(S.deck[opp]||0);return 1/(1+Math.exp(-z))};
 /* ---- cards read from their text ---- */
 /* Every set of abilities a unit has now: printed, from upgrades, and granted for a while */
-const Ts=u=>{if(u.mute)return NOU;if(!u.upg.length&&!u.gt&&!u.pt&&!u.gx&&!u.lt)return u.d.T?[u.d.T]:NOU;const r=[u.d.T,...u.upg.map(x=>x.T)];if(u.gt)r.push(...u.gt);if(u.pt)r.push(...u.pt);if(u.gx)r.push(...u.gx);if(u.lt)r.push(u.lt);return r.filter(Boolean)};
+const Ts=u=>{if(u.mute)return NOU;if(!u.upg.length&&!u.gt&&!u.pt&&!u.gx&&!u.lt)return u.d.T?u.d.T.me||(u.d.T.me=[u.d.T]):NOU;const r=[u.d.T,...u.upg.map(x=>x.T)];if(u.gt)r.push(...u.gt);if(u.pt)r.push(...u.pt);if(u.gx)r.push(...u.gx);if(u.lt)r.push(u.lt);return r.filter(Boolean)};
 const uacts=u=>{let r=NOU;for(const T of Ts(u))if(T.act?.length)r=r.length?[...r,...T.act]:T.act;return r};
 /* Damage about to be dealt to a unit, after effects that prevent or add to it */
 function cut(g,s,u,n,src,nc){if(xk(u,'wall'))return 0;const S=src>=0?src:s;if(nc)for(const v of g.P[S].us)if(v.d.T?.plus&&!v.mute)n+=v.d.T.plus;for(const T of Ts(u))if(T.cut)n=T.cut(g,s,u,n,src,nc);for(const v of g.P[s].us)if(v!==u&&v.d.T?.cutA&&!v.mute&&rem(v)>0)n=v.d.T.cutA(g,s,u,n,src,nc,v);if(u.prv){const k=u.prv;u.prv=0;n-=k}return n}
@@ -329,7 +329,7 @@ function runAll(g,list){g.dp=(g.dp||0)+1;const at=g.att,df=g.dfn;for(const[a,z,v
 function watch(a,g,z,v,s,u,c){if(a.f)return z==s&&!!c.pd&&u!==v&&a.f(c.pd);if(!a.q||!u||a.q.other&&u===v)return 0;if(a.q.who&&(a.q.who==1)!=(z==s))return 0;return a.q.it?u===v:a.q.T.every(f=>f(g,z,s,u,{u:v}))}
 /* Always-on bonuses, worked out again whenever the board changes */
 function stats(g){const L=[];for(const s of[0,1]){for(const u of g.P[s].us){u.nw=u.nx=0;u.stz=1;u.sk=u.no=u.gt=null;for(const T of Ts(u))if(T.st?.length)for(const x of T.st)L.push([x,s,u])}const p=g.P[s],F=p.D.L.T?.front;if(F&&!p.dep)for(const x of F.st)L.push([x,s,null]);for(const k in p.F)for(const x of DEF[k]?.T?.st||NOU)L.push([x,s,null])}
- for(const[x,s,u]of L){const c={u};if(x.c&&!x.c(g,s,c))continue;const n=x.each?x.each(g,s,c):1;if(!n)continue;for(const[,t]of TX.units({...x.q,n:99},g,s,c)){if(x.gT){t.gt=[...(t.gt||NOU),x.gT];continue}if(x.b.no){t.no={...t.no,...x.b.no};continue}t.nw+=x.b.w*n;t.nx+=x.b.h*n;if(x.b.k){t.sk={...t.sk};for(const k in x.b.k)t.sk[k]=(t.sk[k]||0)+x.b.k[k]*(k=='raid'||k=='rest'?n:1)}}}
+ for(const[x,s,u]of L){const c={u};if(x.c&&!x.c(g,s,c))continue;const n=x.each?x.each(g,s,c):1;if(!n)continue;for(const[,t]of TX.units(x.q9||(x.q9={...x.q,n:99}),g,s,c)){if(x.gT){t.gt=[...(t.gt||NOU),x.gT];continue}if(x.b.no){t.no={...t.no,...x.b.no};continue}t.nw+=x.b.w*n;t.nx+=x.b.h*n;if(x.b.k){t.sk={...t.sk};for(const k in x.b.k)t.sk[k]=(t.sk[k]||0)+x.b.k[k]*(k=='raid'||k=='rest'?n:1)}}}
  for(const s of[0,1])for(const u of g.P[s].us){u.sw=u.nw;u.sx=u.nx;u.stz=0}
  for(const s of[0,1])for(const u of g.P[s].us){if(!u.mute)for(const T of Ts(u))T.aura?.(g,s,u)}}
 /* Cards captured by a unit come back when it leaves */

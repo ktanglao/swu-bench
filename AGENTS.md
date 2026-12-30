@@ -252,7 +252,7 @@ Setup in the Firebase console: Google enabled under Authentication, `ktanglao.gi
 
 ## Testing
 
-There's no test suite in the repo. Use a headless browser, and replace the three `firebasejs` modules with stand-ins to simulate several people. Check signing in, two people adding the same card, undo, a deck deleted while open, and an account outside the group. After changing the simulator or `PRE`, run `node sim/run.js --write`.
+The site has no test suite. Use a headless browser, and replace the three `firebasejs` modules with stand-ins to simulate several people. Check signing in, two people adding the same card, undo, a deck deleted while open, and an account outside the group. After changing the simulator, run `node sim/golden.js`: it replays 478 fixed games and fails if any plays out differently (see `sim/README.md`). After changing the simulator or `PRE`, run `node sim/run.js --write`.
 
 ## Planned
 
