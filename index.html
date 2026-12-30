@@ -700,6 +700,11 @@ html .share button:not(#z#z#z#z#z#z#z#z){position:relative;overflow:hidden;isola
 html .share button:not(#z#z#z#z#z#z#z#z):is(:hover,:focus-visible,:active) .tl{filter:none}html .share :is(strong,small):not(#z#z#z#z#z#z#z#z){text-shadow:0 1px 8px rgb(15 13 17/.8)}html .share small:not(#z#z#z#z#z#z#z#z){color:#d6d2d9!important}
 html :is(.glw,.gll) strong:not(#z#z#z#z#z#z#z#z#z){color:var(--ink)!important}
 @media(min-width:700px){html .share .tl:not(#z#z#z#z#z#z#z#z#z){left:auto!important;width:min(100%,210px);-webkit-mask:linear-gradient(90deg,transparent,#000 55%);mask:linear-gradient(90deg,transparent,#000 55%)}}
+/* the faint leader behind every page: --q is how far the page has scrolled over its scene, so it takes over as the scene leaves.
+   Add cards and Shopping list have no scene and show it from the top */
+#amb{position:absolute;right:0;top:0;z-index:1;width:33.4vw;height:min(33.4vh,46vw);transform:scale(3);transform-origin:100% 0;pointer-events:none;overflow:hidden;opacity:calc(var(--q)*.26);filter:grayscale(.72) contrast(.9) brightness(.85) blur(1.1px);-webkit-mask:linear-gradient(#000 45%,transparent 98%);mask:linear-gradient(#000 45%,transparent 98%)}
+body:is([data-view=add],[data-view=shop]) #amb{opacity:.26}
+@media(min-width:900px){#amb{width:22vw;height:30vh;-webkit-mask:linear-gradient(90deg,transparent,#000 60%),linear-gradient(#000 50%,transparent 98%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 60%),linear-gradient(#000 50%,transparent 98%);mask-composite:intersect}}
 </style>
 <div id="bgi" aria-hidden="true"><i class="neb"></i><canvas id="sky"></canvas><canvas class="orb"></canvas><canvas class="moon"></canvas></div>
 <p id="unof">Unofficial, free fan site. Not affiliated with, sponsored or endorsed by Fantasy Flight Games, Asmodee, Lucasfilm or Disney. Star Wars: Unlimited, its card images and symbols belong to their owners.</p>
@@ -3851,7 +3856,9 @@ document.addEventListener('error',e=>{const m=e.target;if(m.dataset?.crop==null)
 /* the leader over the Deck page. from: where the tapped portrait was on Home, so the art can grow out of it */
 let HK='',from=null,seenIn=new Set(lj('swu-intro',[]));
 const leads=()=>[by[S.leader],twin()&&by[S.leader2]].filter(Boolean),heroKey=()=>S.sid||S.name||'';
-function drawHero(){const L=leads(),k=L.map(c=>c.id).join()+art;if(k==drawHero.k)return;drawHero.k=k;document.body.classList.toggle('hero',art&&L.length>0);$('hero').innerHTML=art?L.map(c=>`<div>${cropImg(c)}</div>`).join(''):'';{const v=document.body.dataset.view,k=$('stage')?.dataset.k;if(v=='deck'&&k!='deck'+S.leader)setStage('deck',1);else if(v=='browse'&&k?.startsWith('browse')&&k!='browse'+S.leader)holoSwap()}}
+/* the active deck's leader, small, blurred and washed out, then scaled up to sit faintly behind every page */
+function ambient(){const s=$('scrim'),L=by[S.leader],o=$('amb');if(!s)return;const n=document.createElement('div');n.id='amb';n.setAttribute('aria-hidden',true);n.innerHTML=L?cropImg(L):'';o?o.replaceWith(n):s.append(n);if(!calm.matches)n.animate([{opacity:0},{}],900)}
+function drawHero(){const L=leads(),k=L.map(c=>c.id).join()+art;if(k==drawHero.k)return;drawHero.k=k;ambient();document.body.classList.toggle('hero',art&&L.length>0);$('hero').innerHTML=art?L.map(c=>`<div>${cropImg(c)}</div>`).join(''):'';{const v=document.body.dataset.view,k=$('stage')?.dataset.k;if(v=='deck'&&k!='deck'+S.leader)setStage('deck',1);else if(v=='browse'&&k?.startsWith('browse')&&k!='browse'+S.leader)holoSwap()}}
 function enterDeck(){drawHero();cropAll();drift();const k=heroKey(),f=from;from=null;const same=k==HK;HK=k;if(f===1){if(sum(S.main)){seenIn.add(k);ls('swu-intro',JSON.stringify([...seenIn].slice(-80)))}if(!calm.matches)deal();return}if(calm.matches||!document.body.classList.contains('hero')||same&&!f)return;
  if(!seenIn.has(k)&&sum(S.main)){seenIn.add(k);ls('swu-intro',JSON.stringify([...seenIn].slice(-80)));{if(!calm.matches)deal();return}}
  const h=$('hero'),r=h.getBoundingClientRect();
