@@ -32,4 +32,4 @@ Background for deck advice: how the game is played, what wins, and what the grou
 
 ## The illustrated guides
 
-Kyle also keeps a private page called "Deck strategy guides" with card art, outside this repo. It holds Sidious and Vader (No One to Stop Us) as of December 30, 2026. Its text lives in its own `guides.js`, one entry per deck. When `sidious.md` or a deck listed there changes, that page needs the same change.
+Kyle also keeps a private page called "Deck strategy guides" with card art, outside this repo. It holds Sidious and Vader (No One to Stop Us) as of December 30, 2026. The site has its own version of both guides, in `strategy.js`; that one comes first. The private page adds a log of games played.

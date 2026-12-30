@@ -17,6 +17,7 @@ Read this first. It describes how the site works now, not its history. What a vi
 | Path | Contents |
 | --- | --- |
 | `index.html` | The whole site: styles, markup, card data (`window.CARDS`) and script. No build step |
+| `strategy.js` | The strategy guides, one entry per leader (`STRATS`); the format is at the top of the file |
 | `scan.js`, `scan-worker.js` | Card scanning, loaded the first time someone scans |
 | `sim/` | The deck simulator, run with Node. `sim/referee/` checks it against Karabast, and lists the rules errors found and not yet fixed |
 | `guide/` | Game notes: how to play, the meta, history, the group's decks, and a generated card index. Start at `guide/README.md` |
@@ -79,6 +80,10 @@ The last part of the styles, from "the magazine layer", sets the look the owner 
 `usedNow()` draws "Now testing": every deck someone is using, newest change first, with the person's name as a small label on the row (`deckRow(x,k,who)`), then one line of names for handing out a deck. Home uses space, not rules, to separate things: rows, chips and tabs have no borders, and the only hairline is above "All decks". Don't add rules or boxes back.
 
 Picking a deck from the Switch list while on Home stays on Home (`toDeck()`), so the new leader beams in; from any other page it opens Deck.
+
+## Strategy guides
+
+`strat(id)` opens a guide full screen in the one dialog, reusing the deck pop-up's look (`.pk.sg`), so Back closes it. `guideOf(deck)` finds the guide by leader, and `stratBtn(deck)` puts a "Strategy guide" button on Deck and in the deck pop-up when there is one. Home has a slim row, `stratRow()`, that opens the list of guides (`stratList()`). To add a guide, add an entry to `STRATS` in `strategy.js`: it appears everywhere by itself. Matchup bars show estimated match wins or real records, never raw shares of games.
 
 ## Aspect icons
 

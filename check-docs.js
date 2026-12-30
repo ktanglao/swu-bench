@@ -1,6 +1,6 @@
 // Fails when the docs and the code disagree. Run before every push: node check-docs.js
-const fs=require('fs'),read=f=>fs.readFileSync(__dirname+'/'+f,'utf8'),h=read('index.html')+read('scan.js'),a=read('AGENTS.md'),bad=[];
-const {PRE}=require('./sim/cards.js'),need=(ok,msg)=>ok||bad.push(msg),uniq=(s,re)=>[...new Set([...s.matchAll(re)].map(m=>m[1]))];
+const fs=require('fs'),read=f=>fs.readFileSync(__dirname+'/'+f,'utf8'),h=read('index.html')+read('scan.js')+read('strategy.js'),a=read('AGENTS.md'),bad=[];
+const {PRE,by}=require('./sim/cards.js'),need=(ok,msg)=>ok||bad.push(msg),uniq=(s,re)=>[...new Set([...s.matchAll(re)].map(m=>m[1]))];
 // storage keys, both ways
 const keys=uniq(h,/['"](swu-[a-z-]+)['"]/g).filter(k=>k!='swu-tanglao'),table=a.slice(a.indexOf('## Browser storage'),a.indexOf('## Testing')),doc=uniq(table,/`(swu-[a-z-]+)`/g);
 for(const k of keys)need(doc.includes(k),`storage key ${k} is missing from AGENTS.md`);
@@ -12,6 +12,8 @@ for(const v of vdoc)need(h.includes(`'${v}'`)||views.includes(v),`AGENTS.md list
 // every function and constant the docs name must exist
 for(const f of uniq(a,/`([A-Za-z]\w*)\([\w,]*\)`/g))need(new RegExp(`function ${f}\\(|[ ,;]${f}=`).test(h),`AGENTS.md names ${f}(), which isn't in index.html`);
 for(const c of uniq(a,/`([A-Z]{2,})`/g))need(new RegExp(`[ ,;]${c}[=;]`).test(h),`AGENTS.md names ${c}, which isn't in index.html`);
+// every card a strategy guide names must exist
+for(const i of new Set(read('strategy.js').match(/'[A-Z]+\d*_\d{3}'/g)))need(by[i.slice(1,-1)],`strategy.js names ${i}, which isn't a card`);
 // facts that change
 need(a.includes(`the ${PRE.length} recommended decks`),`AGENTS.md should say "the ${PRE.length} recommended decks"`);
 need(read('sim/README.md').includes(`${PRE.length} decks,`),`sim/README.md should say "${PRE.length} decks,"`);
