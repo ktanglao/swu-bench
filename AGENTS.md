@@ -61,6 +61,16 @@ Nearly all clicks go through one `document` click listener that reads `data-*` a
 
 `sim/cards.js` evaluates the text from `const D=(leader` to `const ROLES=`, so keep that order and don't put page code between them.
 
+## Viable and ideal
+
+Every deck is two lists. **Ideal** is the list as written. **Viable** is the closest one the group can build today.
+
+- `viable(d)` returns `{main, swaps, left, used}`. For each copy in the main list that isn't free to use (`free()`), it takes the best stand-in from `swapPool()`: same type, legal in the format, no aspect penalty, under the copy limit and free to use. `swapScore()` ranks them by shared roles and keywords, then cost, then size and arena for units. Copies with no good stand-in stay in the list and are reported in `left`. Cards not marked yet count as owned, as they do in `tally()`. Leaders, bases and the sideboard are never swapped, and Twin Suns decks have no viable list.
+- `LIST` (`swu-list`) says which list the Deck page shows. `asViable(f)` runs `f` with `S.main` replaced by the viable list and puts the ideal list back afterwards. `drawSum()`, `drawGlance()`, `drawFull()`, `drawOwn()` and `drawDeck()` are thin wrappers that call their real bodies (`drawSum0()` and so on) through it, so nothing that draws needs to know. Nothing is saved while the swap is in place, and every edit goes to the ideal list.
+- `vPanel()` adds the Ideal/Viable switch and the list of what changed to the top of the deck's summary. It shows only when the ideal list is short of cards, or Viable is on. `swapPick(id)` lets someone choose the stand-in for one card; choices are kept in `ALT` (`swu-alt`) in this browser only, not shared with the group.
+- A viable list has its own stamp, so its simulated win rate is kept apart in `VS` (`swu-vsim`), never on the deck. `simOf()` looks there too.
+- `vLine()` adds one line to a deck's pop-up on Home saying how many cards would be swapped.
+
 ## Who is using a deck
 
 `PEOPLE` lists the names in the "Who's using it" dropdown: Kyle, Nigel and Zyan. The choice is stored as `user` on the saved deck by `setUser(key,name)`. Choosing someone on a recommended deck saves a copy first. A person can have up to `MAXD` (3) decks in each format; `held(user,isTwin)` counts them. Home lists these decks at the top, and leaves them out of the list below unless a filter is on, and `giver(name)` picks a deck for someone without one.
@@ -184,6 +194,9 @@ Setup in the Firebase console: Google enabled under Authentication, `ktanglao.gi
 | `swu-format` | Format chosen on Home: `P` or `T` |
 | `swu-guide` | `hidden` once the quick guide is dismissed |
 | `swu-intro` | Decks whose full-screen opening has played |
+| `swu-list` | `viable` or `ideal`: which list the Deck page shows |
+| `swu-alt` | Swaps chosen by hand for viable lists: deck, then the card taken out, then the card put in (`-` leaves it missing) |
+| `swu-vsim` | Win rates simulated for viable lists, by the list's stamp (the last 30) |
 | `swu-tilt` | `yes` or `no`: the answer to iOS's motion question, so a no isn't asked again |
 
 ## Testing
