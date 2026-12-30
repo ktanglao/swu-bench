@@ -110,6 +110,8 @@ The one good Palpatine result found is a [budget swarm](https://melee.gg/Decklis
 
 No swap tested in Kyle's Sidious list beat it: Arvel Skeen for Open Fire and Death Star Stormtrooper for Storm Raider were each within noise or worse. Haxion Aggressor earns its place, since every replacement did worse.
 
+Retested the same afternoon, after the Karabast rules fixes: about 290 legal cards were tried as two-ofs, and the best repeated with the stronger player. Second Persecutor and more Ninth Sisters looked 3 to 4 points better in raw games, then 0 on fresh ones, so the main deck stays as it is (46.5% estimated). His worst matchups are Hemlock with red (34%), Boba and Hemlock on Data Vault (41% each). For those, 3 Pegasus Tri-Wing in for 2 Moff Gideon and 1 0-0-0 did best: 27.6% to 30.5% of raw games over 1,500, and ahead in the first screen too. That is only a lean. Corpo Thugs, Banking Clan Warship and Rogue-class Starfighter from his sideboard did not help there.
+
 ## Against each other
 
 Estimated match win rates, from simulation only: Kyle over Bossk 58%, Kyle over The Warrior 62%, Kyle over Nigel 60%, Bossk over The Warrior 60%, Bossk over Nigel 53%, Nigel over The Warrior 59%.
