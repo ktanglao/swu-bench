@@ -32,7 +32,7 @@ GitHub Pages publishes `main` at <https://ktanglao.github.io/swu-bench>, usually
 | View | Drawn by | Notes |
 | --- | --- | --- |
 | `browse` | `browse()`, `usedNow()`, `boxes()`, `guide()`, `deckRow()` | Home: decks in use, what's waiting to be added, quick guide, then every deck |
-| `meta` | `meta()`, `capCol()` | Data in `META`, `MLIST`, `FOES`, `MIX` |
+| `meta` | `meta()`, `capCol()`, `mtOpen()` | Data in `META`, `MLIST`, `FOES`, `MIX`. Each leader is a compact row that opens; `MO` holds the open ones, and jump links open their row first |
 | `deck` | `draw()`, `drawSum()`, `drawFull()` | The active deck |
 | `add` | `addv()`, `adGrid()`, `adNo()`, `shPane()` | Collection, sign-in and history |
 | `cards` | `drawPool()` | Card search, opened from Deck. Scrolls to the pool on desktop |
