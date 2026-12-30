@@ -29,6 +29,8 @@ Card art is loaded live from swu-db.com. Decks and card counts are saved in your
 - **Card viewer:** tap any card to see it full screen. Drag to tilt it, swipe for the next one, and tap a leader to flip it.
 - **Game log:** tap Log a game on Home or Deck after a match, pick the leader you faced, and say whether you won. Each deck shows its real record next to the estimate, shared with your group when you're signed in.
 - **Face-off:** tap a bar in a matchup chart to see your leader against theirs, with your odds, how to beat them and your real record.
+- **Did that edit help?** after you change a deck, the Deck page shows its win rate before and after, which matchups moved, and a way back to the old version.
+- **One change to try:** in a face-off, the site looks through cards you own for a swap that helps against that opponent.
 - **Active deck:** the small picture in the menu bar is the leader of the deck that Deck, the shopping list and your odds on Meta work on. Tap it on any page to switch decks.
 
 Tap any win percentage to see how it was worked out.

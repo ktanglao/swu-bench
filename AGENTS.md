@@ -94,6 +94,18 @@ The owner found the pages too floaty when everything sat loose on the background
 
 Picking a deck from the Switch list while on Home stays on Home (`toDeck()`), so the new leader beams in; from any other page it opens Deck.
 
+## Pills
+
+`tgp(text,kind)` draws a status as a pill: filled `on` for the active one, hollow for facts, `ok` done, `need` missing or wrong, `up`/`dn` for or against you, `fup`/`fdn` filled for a verdict. `tagsOf(x,tally)` is the set for a deck and is used on Home's rows, the recent cards and the deck pop-up. Use a pill for a short state someone scans for, not for sentences or numbers that already stand on their own. Don't show one that nearly every deck would have: decks show `21 rotating`, not "safe". Never yellow; a pill that can be tapped is a real `button.tg` and is larger.
+
+## Did that edit help?
+
+`putS()` keeps up to five earlier versions of a saved deck in `hist` (tied to the deck's id, so copies don't inherit it), with the win rates each had. `beforeOf(d)` picks what to compare with, and `chgPanel()` shows it on Deck: cards in and out, the win rate before and after, matchups that moved by 5 or more, and a way back (`goBack()`). Under 2 points overall is "too close to call".
+
+## One change to try
+
+In the face-off, `findSwap()` tries up to 14 swaps from cards you own (`tryList()`) against that one opponent, replays the best three over 600 fresh games beside the unchanged deck, and reports one only if it gains 2 points or more, along with what it does to the overall rate. The second round uses games the first didn't (`from`), so a lucky first round can't win by itself; keep that. `useSwap()` puts it in the deck with its numbers.
+
 ## Face-off, deal and card viewer
 
 - **Face-off:** `duel(key,j)` opens a deck against `FOES[j]` in the one dialog (`.du`): your leader in blue and theirs in red on two projectors, the odds between them, then notes from `META`, your removal, the cards they run three of (`foeList()`, from `MLIST` or a recommended list) and your logged games. Anything with `data-foe` and `data-k` (a deck key, empty for the active deck) opens it: the bars on Recent decks, matchup rows on Deck and in deck pop-ups, and leaders on Meta. Arrows and arrow keys step through opponents (`duGo`).
