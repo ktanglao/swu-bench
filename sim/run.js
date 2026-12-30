@@ -1,11 +1,11 @@
 // Simulates every recommended deck against the field and prints estimated match win rates.
-//   node sim/run.js                 all decks, 2,000 games per matchup
+//   node sim/run.js                 all decks, 600 games per matchup
 //   node sim/run.js Sidious         only decks whose name contains "Sidious"
 //   node sim/run.js --games=500     quicker, noisier
 //   node sim/run.js --write         also update SIM in index.html and sim/results.json
 const fs=require('fs'),path=require('path'),{fork}=require('child_process'),{deck,DECKS,game,est}=require('./engine.js'),{PRE}=require('./cards.js');
 const FIELD=require('./field.json'),SCALE=require('./scale.json'),args=process.argv.slice(2),opt=k=>args.find(a=>a.startsWith('--'+k+'='))?.split('=')[1];
-const N=+(opt('games')||2000),pick=args.find(a=>!a.startsWith('--'))||'',T=FIELD.reduce((a,f)=>a+f.share,0),part=opt('part');
+const N=+(opt('games')||600),pick=args.find(a=>!a.startsWith('--'))||'',T=FIELD.reduce((a,f)=>a+f.share,0),part=opt('part');
 if(part!=null){PRE.forEach((d,i)=>{if(i%2!=part||!d.name.includes(pick))return;const D=deck(d);
   const self=FIELD.find(f=>f.site==d.name)?.key,r=FIELD.map((f,k)=>{if(f.site==d.name)return .5;let w=0;for(let j=0;j<N;j++)w+=game(D,DECKS[f.key],j%2,(j>>1)*15485863+k*977+i*13+7).win==0;return est(SCALE,w/N,f.key,self)});
   process.send([d.name,...r.map(x=>Math.round(x*100)),Math.round(r.reduce((a,x,k)=>a+x*FIELD[k].share/T,0)*100)])});process.exit()}

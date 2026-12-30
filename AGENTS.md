@@ -10,7 +10,7 @@ Read this first. It describes how the site works now, not its history. What a vi
 4. The site is mostly used on phones. Check 390px wide first, then 1280px, with no sideways scrolling.
 5. Never commit the group's email addresses, a service account key or any password. The repo is public.
 6. Tournament numbers need a source and a date. Mark simulated numbers as simulated.
-7. **Read [guide/README.md](guide/README.md) before giving deck or strategy advice.** When a deck in `inbox.json` changes, update its section in `guide/decks.md`. Card data comes from swu-db.com and can be wrong: Wrecker (HMW_263) was listed at 5 but the printed card says 6. When a card does surprisingly well, check its picture. After changing card data, run `node guide/make-cards.js`; the docs check fails if that index is out of date.
+7. **Read [guide/README.md](guide/README.md) before giving deck or strategy advice.** When a deck in `inbox.json` changes, update its section in `guide/decks.md`. Card data was checked on December 30, 2026 against the publisher's records kept by [Karabast](https://github.com/SWU-Karabast/forceteki) (`card-data/official`, with corrections in `card-data/patches`), which fixed 30 cards. Its `patches/upgradeStats.ts` is also the source of `up`, the power and HP a Pilot gives as an upgrade. Check new sets the same way. After changing card data, run `node guide/make-cards.js`; the docs check fails if that index is out of date.
 
 ## Layout of the repo
 
@@ -71,7 +71,7 @@ Cards in a deck with a `user` are set aside: `free(id,sid)` is the count owned m
 
 Results saved on decks carry `SIMV`. Raise it after a simulator change that moves win rates, so old results are dropped and people run them again.
 
-`simulate()` runs `sim/worker.js` in a web worker: 300 games against each opponent in `FOES`. The worker loads `sim/engine.js` unchanged through a small stand-in for `require`, so keep `engine.js`, `text.js` and `opponents.js` free of other Node features. Results are estimated match win rates, converted with `sim/scale.json`; the site never shows raw shares of games.
+`simulate()` starts up to four `sim/worker.js` web workers, one per processor core, and shares the opponents in `FOES` between them: `SIMN` (120) games each, about half a minute. The worker loads `sim/engine.js` unchanged through a small stand-in for `require`, so keep `engine.js`, `text.js`, `more.js` and `opponents.js` free of other Node features. Results are estimated match win rates, converted with `sim/scale.json`; the site never shows raw shares of games.
 
 - The result is stored on the deck as `sim`: `{k,r,n,un,at}`. `k` is `stamp(deck)`, so an edited deck drops its old result. `r` holds one win rate per opponent, in the order of `FOES`, then the average at index `NF`. `un` lists cards with a sentence the simulator couldn't read.
 - `scoreOf(deck)` gives the numbers for lists: from `SIM` when the deck matches its recommended list, otherwise from `sim`.

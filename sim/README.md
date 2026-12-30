@@ -2,7 +2,7 @@
 
 Plays full games between two decks to compare lists. It needs only Node (no packages) and reads the cards and decks straight from `../index.html`, so a deck added to the site can be simulated right away.
 
-Last run: December 29, 2026. 19 decks, 2,000 games per matchup, about 4 minutes on two cores.
+Last run: December 30, 2026. 19 decks, 600 games per matchup, about 25 minutes on two cores.
 
 **Every published number is an estimated match win rate**, not a raw share of games. See "From games to matches".
 
@@ -17,6 +17,7 @@ Last run: December 29, 2026. 19 decks, 2,000 games per matchup, about 4 minutes 
 | `node sim/trace.js "Tarkin, green" Wicket 7` | Prints one game move by move (deck, opponent key, seed) |
 | `node sim/fit.js --write` | Refits `scale.json` after the simulator or `real.json` changes. Run it before `run.js --write` |
 | `node sim/real.js` | Lists simulated games beside real matches, pairing by pairing |
+| `node sim/arena.js 8 '{}' '{"k":0}'` | Two players against each other: 8 games per pairing, today's player and the old one |
 | `node sim/engine.js` | Lists opponent cards whose effects aren't modeled |
 
 ## Files
@@ -25,6 +26,8 @@ Last run: December 29, 2026. 19 decks, 2,000 games per matchup, about 4 minutes 
 | --- | --- |
 | `engine.js` | Rules, card effects and the player logic |
 | `text.js` | Reads the rules text of every card without hand-written effects and turns it into effects |
+| `more.js` | About 380 cards finished by hand where the reader needs help |
+| `arena.js` | Plays two versions of the player against each other |
 | `worker.js` | Runs the same engine in the browser for the site's Simulate button |
 | `cards.js` | Loads card data and the recommended decks (`PRE`) from `../index.html` |
 | `opponents.js` | Tournament lists for Wicket, Mace Windu, Lando, Maul, Talzin and Vader (JTL) |
@@ -35,20 +38,27 @@ Last run: December 29, 2026. 19 decks, 2,000 games per matchup, about 4 minutes 
 
 ## How cards get their effects
 
-1. **By hand:** 244 of the 1,707 Premier-legal cards have effects written in `engine.js`. A card counts as hand-written when its id appears anywhere in that file, and then `text.js` leaves it alone.
-2. **From the text:** `text.js` reads the rest. `compile(card)` splits the text into abilities, then sentences, and matches each against the patterns in `EFF`. It understands 894 cards completely.
-3. **In part:** 569 cards have at least one sentence it can't read. That sentence is skipped and the rest works. `DEF[id].miss` lists what was skipped, and the site shows these cards under "only partly understands".
+Every Premier-legal card has effects, and no sentence is skipped.
 
-`FIX` in `text.js` rewords a card into something the reader handles. Use it before writing a card by hand.
+1. **By hand in `engine.js`:** 243 cards, mostly from the first tournament decks. A card counts as hand-written when its id appears anywhere in that file, and then the other files leave it alone.
+2. **From the text:** `text.js` reads the rest. `compile(card)` splits the text into abilities, then sentences, and matches each against the patterns in `EFF`.
+3. **Finished in `more.js`:** about 380 cards whose text the reader can't handle alone. Each entry replaces or completes what was read; the format is at the top of the file.
+
+`DEF[id].miss` lists any sentence that was skipped, and the site shows those cards under "only partly understands". It is empty for every Premier card today, so a card listed there is new. Older cards, for Twin Suns, are read from their text only.
+
+`FIX` in `text.js` rewords a card into something the reader handles. Try that first, then `more.js`.
+
+"Modeled" doesn't mean perfect: choices the opponent makes, named cards and rare timing are simplified.
 
 How the two connect, in `engine.js`: `def()` stores the result as `T` on the card. `emit()` runs triggered abilities, `stats()` keeps always-on bonuses current, `uacts()` lists action abilities, and `srcs()` adds the leader before he deploys, the base and base upgrades. All of it is skipped when neither deck needs it (`g.tx`). Optional effects ("you may") are tried on a copy of the game first and used only when they help.
 
-Checks after changing either file: play random decks of legal cards and look for crashes, and confirm that matchups without text-read cards give the same games as before.
+Checks after changing either file: play random decks of legal cards and look for crashes, run a linter for undefined names, and confirm that matchups without text-read cards give the same games as before (with the look-ahead off, which is much faster).
 
 ## How it plays
 
 - Setup, mulligan, resources, initiative, alternating actions, combat, regroup and leader deployment follow the normal rules. Each deck goes first in half its games.
-- Both sides use the same logic: try every legal action, score the board after it, take the best. It looks one action ahead.
+- Both sides use the same logic. Score the board after every legal action, then look ahead with the best few: play on through the opponent's reply and this side's follow-up, twice over, and keep the action that ends best. The opponent's hidden cards are dealt again first, so the player never peeks.
+- `LOOK` in `engine.js` sets this: `k` actions checked, `m` how close to the best they must score, `d` reply and follow-up pairs, `b` how much the outcome counts against the score now. `LOOK='{"k":0}' node ...` turns it off and gives the old, faster player.
 - The score weighs base HP, each unit's power, HP and keywords, cards in hand and resources (`uval`, `side`, `score`, weights in `W`).
 - Random seeds are fixed, so the same code gives the same numbers.
 
@@ -56,27 +66,33 @@ Checks after changing either file: play random decks of legal cards and look for
 
 `est()` in `engine.js` turns a share of simulated games into an estimated share of real best-of-three matches: first best of three, then a shrink (`slope`), then a small correction for each known deck (`deck`), all from `scale.json`.
 
-`fit.js` fits those to 55 real pairings (1,066 matches, from `real.json`) and tests them on decks left out of the fit. December 29, 2026:
+`fit.js` fits those to 55 real pairings (1,066 matches, from `real.json`) and tests them on decks left out of the fit. December 30, 2026:
 
 | Method | Log loss, lower is better | Average miss |
 | --- | --- | --- |
-| Raw simulated games, as matches | 0.765 | 17.6 points |
+| Raw simulated games, as matches | 0.791 | 19.4 points |
 | Saying 50% every time | 0.693 | 13.6 |
-| Fitted, on decks it never saw | 0.686 | 11.8 |
+| Fitted, on decks it never saw | 0.692 | 12.3 |
 | Sample size alone, the best possible | | about 8 |
 
-- **Raw games are worse than a coin flip as a prediction.** They pick useful directions but are far too extreme. The slope of about 0.28 means a 10-point edge in games is worth 3 or 4 points in matches.
-- The fitted version beats a coin flip by a small margin. Treat an estimate as a lean, not a forecast.
+The day before, with a weaker player and some wrong card data, the fitted line read 0.686 and 11.8. Players with and without the look-ahead all land between 0.691 and 0.692 on today's code, so the look-ahead makes the player stronger but doesn't make it predict tournaments better. Most of the extra raw error comes with Vader (JTL), who now gives his real +5/+5 as a pilot and wins more in simulation than in tournaments.
+
+- **Raw games are worse than a coin flip as a prediction.** They pick useful directions but are far too extreme. The slope of about 0.26 means a 10-point edge in games is worth 3 or 4 points in matches.
+- The fitted version barely beats a coin flip on a deck it has never seen. Treat an estimate as a lean, not a forecast.
 - Raw games are still the sharper tool for comparing two versions of one deck, because both face the same shuffles.
+
+### What helped
+
+Two players can be compared directly with `node sim/arena.js 8 '{A options}' '{B options}'`: same decks, same shuffles, sides swapped.
+
+- **Looking ahead:** wins 70% of 484 games against the player that looks one action ahead. Two reply and follow-up pairs beat one about 56% of the time. Going deeper, checking more actions or dealing the hidden cards several times added nothing measurable.
 
 ### What was tried and didn't help
 
-Each of these was measured against the real records:
-
-- Looking at the opponent's best reply: no change.
-- Playing every option out to the end of the game many times, for both sides: Lando still won far too rarely, so his gap isn't caused by weak play.
-- Giving each deck its own trained priorities, or training one stronger general player: they win more against the current player (up to 10 points for Wicket) but match real results worse. The weights in `BASEW` stay as they were.
-- Keeping expensive cards instead of resourcing them: no change.
+- Playing every option out to the end of the game many times: Lando still won far too rarely, so his gap isn't caused by weak play.
+- Giving each deck its own trained priorities: they win more against the current player but match real results worse.
+- Changing how much the player values its hand, racing, holding a sentinel back, initiative, resources, Plot cards or readied units, how many resources it takes, or when it mulligans: no change that held up on fresh games. Stopping one resource earlier, or caring less about initiative, is clearly worse.
+- Searching for card pairs that win more together than apart: over 4,400 games per deck, pairs found in one half of the games didn't hold in the other half. The look-ahead already plays the combos it can see within a round.
 
 Lando is still about 20 points too low in raw games, with no broken card found. Real lists vary, and real matches include sideboards.
 
@@ -84,29 +100,28 @@ Lando is still about 20 points too low in raw games, with no broken card found. 
 
 - Use it to compare versions of one deck. Don't read a result as a real win rate.
 - Ignore gaps under about 2 points, in one matchup or overall.
-- It plays slow build-up plans badly: upgrades on one unit, and Tarkin's fortress base. Those decks are in `ROUGH` in `index.html` and marked as rough on the site.
+- It plans about two exchanges ahead, so it still plays slow build-up plans badly: upgrades on one unit, and Tarkin's fortress base. Those decks are in `ROUGH` in `index.html` and marked as rough on the site.
 - Sideboards aren't used, since every game is a game one.
 
 ## Simplified or left out
 
-- Left out: The First Legion's trait effect, Emerie Karr's discount, Vice Admiral Rampart, Batcher's defense bonus, and Captain Pellaeon's Raid.
 - Galen Erso always names the opponent's card with the most copies and impact.
 - Units with Support lend only their Overwhelm, Raid and Saboteur to the unit that attacks. Nightbrother's returned unit and Gallius Rax's bonus are modeled.
 - "Disclose" effects check the hand for the needed icons, and are always used when possible.
 - One Plot card at most is played when a leader deploys.
 - Leaders without hand-written effects are read from their text, on both sides.
-- Pilots played as upgrades give +1/+1 and pilot leaders other than Boba +3/+3, because the card data doesn't list their upgrade stats.
-- Cards that let the opponent choose, name a card, or lose all abilities are mostly skipped.
+- Pilots give their real bonus as upgrades (`up` in the card data).
+- Each side's resources are real cards (`rs`), so effects that play or return a resource pick from them. A side doesn't know which cards the other has resourced.
+- When the opponent chooses, they take the option that is better for them right now. A named card is the one their deck has most of.
 - Talzin loses too often in raw games, like Lando. The fit corrects for part of it.
 - Doctor Pershing's Support lends his card draw. T-6 Shuttle's action always attacks with the unit it boosts.
-- Boba Fett gives +4/+4 as an upgrade. The card data doesn't list it, but SWUDB and the publisher's article confirm it.
 - Lando's credit action uses the average chance of hitting the right aspect.
 - Most effects pick the target worth the most; the player logic doesn't weigh other targets.
 
 ## Adding or changing a deck
 
 1. Edit `PRE` in `../index.html`, add a one-line description to `NOTE`, and set the time in `CHANGED`.
-2. Run the deck and look at `DEF[id].miss` for each new card. If a sentence that matters was skipped, reword the card in `FIX` in `text.js`, or write it in `engine.js`: `PLAY` (when played), `ATK` (on attack), `DIE` (when defeated), `EVT` (events), `UPG` (upgrades for enemies), `ATT` and `attach` (upgrades for your units), `FT` and `fortify` (base upgrades). Keywords are read from the card text. Writing a card by hand replaces everything read from its text, so cover the whole card.
+2. Run the deck and look at `DEF[id].miss` for each new card. If a sentence that matters was skipped, reword the card in `FIX` in `text.js`, or add it to `more.js`. Cards already written in `engine.js` use `PLAY` (when played), `ATK` (on attack), `DIE` (when defeated), `EVT` (events), `UPG` (upgrades for enemies), `ATT` and `attach` (upgrades for your units), `FT` and `fortify` (base upgrades). Keywords are read from the card text. Writing a card by hand replaces everything read from its text, so cover the whole card.
 3. New leaders need their action in `acts` and `apply`, and any attack effect in `ATK`.
 4. Run `node sim/trace.js` on it to check the plays look sensible, then `node sim/fit.js --write` and `node sim/run.js --write`.
 5. If a tournament deck in the field changed, update `PRE` or `opponents.js`, and the shares in `field.json`.

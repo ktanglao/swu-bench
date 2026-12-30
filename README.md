@@ -11,7 +11,7 @@ Card art is loaded live from swu-db.com. Decks and card counts are saved in your
 - **Home:** the decks people are using come first, with a Choose button for anyone without one. A quick guide walks through signing in, adding cards, picking decks and shopping; hide it, or bring it back from the bottom of the page. Below is every deck, newest changes first, each showing one win rate. Tap a deck for its tournament result, matchups, card list and how many of its cards you own.
 - **Background:** a starfield drawn on a canvas (`sky` in `index.html`). Stars follow scrolling, touch, the mouse and phone tilt, stretch when you scroll fast, and jump when a deck opens. The planet and moon behind them are painted once by the page, with no image files. The animation slows down at rest, stops in a hidden tab, and stays still when the device asks for reduced motion.
 - **Deck:** its win rates, how to play it and matchups, then three views: the whole deck, full-width cards, and (on phones) an editable list. **Find cards** searches the pool and adds to the deck, and **Mark owned** lets you tap cards to set your count.
-- **Simulate this deck:** on a deck you made or edited, plays 2,400 quick games in your browser and shows an estimated match win rate for each matchup. It also runs by itself when you save a deck or add one that was waiting. It lists the cards the simulator only partly understands, and hides the score when there are too many.
+- **Simulate this deck:** on a deck you made or edited, plays 1,320 quick games in your browser, in about half a minute, and shows an estimated match win rate for each matchup. It also runs by itself when you save a deck or add one that was waiting. It lists the cards the simulator only partly understands, and hides the score when there are too many.
 - **Twin Suns:** switch Home to Twin Suns for a short rules summary and your Twin Suns decks, or set any deck's format to Twin Suns. It checks for two leaders on the same side, 80 cards and one copy of each.
 - **Shopping list:** what you still need for any mix of decks, with art and Amazon and TCGplayer searches.
 - **Deleting a deck:** open its row on Home and tap Delete deck. Your own decks are gone for good, for the whole group if you're signed in. Recommended decks are only hidden in that browser (`swu-hid`), and a button at the bottom of Home brings them back.
@@ -32,7 +32,7 @@ Tap any win percentage to see how it was worked out.
 
 ## Estimated win rates
 
-`SIM` in `index.html` holds each deck's estimated match win rate against eleven tournament decks (`FOES`, in order), then the average weighted by how common each opponent is (`MIX`, the same shares as `sim/field.json`). It comes from 2,000 simulated games per matchup, shrunk to fit real tournament records. The simulator reads the text of every Premier-legal card, fully for about two thirds of them. It looks one move ahead, so use the numbers to compare decks. Decks in `ROUGH` rely on upgrades or a fortress base, which it plays badly. The simulator, its results and how to run it are in [`sim/`](sim/README.md); `node sim/run.js --write` refreshes the numbers.
+`SIM` in `index.html` holds each deck's estimated match win rate against eleven tournament decks (`FOES`, in order), then the average weighted by how common each opponent is (`MIX`, the same shares as `sim/field.json`). It comes from 600 simulated games per matchup, shrunk to fit real tournament records. The simulator knows the effects of every Premier-legal card and plans about two exchanges ahead. Use the numbers to compare decks. Decks in `ROUGH` rely on upgrades or a fortress base, which it plays badly. The simulator, its results and how to run it are in [`sim/`](sim/README.md); `node sim/run.js --write` refreshes the numbers.
 
 ## Changing a recommended deck
 
@@ -44,6 +44,7 @@ Follows the LSU Libraries [Palefire](https://github.com/lsulibraries/palefire) t
 
 ## Credits
 
+- Corrections and Pilot upgrade bonuses come from [Karabast](https://github.com/SWU-Karabast/forceteki), MIT License.
 - Card data is adapted from [SWU-Organizer](https://github.com/MattyGroch/SWU-Organizer), copyright 2025 Matt Grochocinski, under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0). Noncommercial use only.
 - Card scanning uses [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) models (Apache 2.0), packaged by [Guten OCR](https://github.com/gutenye/ocr) (MIT), on [ONNX Runtime](https://onnxruntime.ai) (MIT).
 - Unofficial fan tool. Star Wars: Unlimited belongs to Lucasfilm and Fantasy Flight Games. Reveals, count-ups and chart animations play once per visit and are off when the device asks for reduced motion.
