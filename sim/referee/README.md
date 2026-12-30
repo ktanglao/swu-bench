@@ -35,12 +35,9 @@ Fixed in the simulator on December 30, 2026:
 - **Condemn, Craving Power, Shadow of Stygeon Prime, Frozen in Carbonite:** the effect was applied but the card went to the discard pile. They now stay attached (`hang()`), count as upgrades, can be removed, and go to their owner's discard pile.
 - **Mastery:** paying for it could leave credits below zero with one resource too many ready.
 
-Found later the same day and waiting in `pending.patch` (`git apply sim/referee/pending.patch`), because they move win rates a little and every published number has to be rerun with them:
-
 - **Returning a unit to hand or deck** (I've Got A Bad Feeling, The Axe Forgets, New Tactics, Qui-Gon Jinn) left its upgrades nowhere. They now go to the discard pile, and the unit goes to its owner.
 - **Shadow of Stygeon Prime** exhausted the unit it was played on. It only stops the unit readying.
 - **Snub Fighter Squadron** skipped its 1 damage when the enemy had no space unit. It must deal it, so it now picks the friendly space unit it hurts least.
-- The patch also adds `keepTop`, a weight that is off by default: when on, a card too dear to play soon is not the first to become a resource unless a second copy is in hand. At 3 it wins 53.6% of 1,452 games against the current player. With the most played real Lando list, never resourcing a sweeper raised its win rate against Vader from 33% to 48% in 150 games; real players win about 66% of those games.
 
 ## What it can't check yet
 

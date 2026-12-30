@@ -15,8 +15,8 @@ Last run: December 30, 2026. 21 decks, 600 games per matchup, about 50 minutes o
 | `node sim/run.js --write` | Same, and updates the win rates on the site and `results.json` |
 | `node sim/compare.js "Deck name" "LAW_037-3,LAW_097+3"` | Tests card swaps in one deck |
 | `node sim/trace.js "Tarkin, green" Wicket 7` | Prints one game move by move (deck, opponent key, seed) |
-| `node sim/fit.js --write` | Refits `scale.json` after the simulator or `real.json` changes. Run it before `run.js --write` |
-| `node sim/real.js` | Lists simulated games beside real matches, pairing by pairing |
+| `node sim/fit.js --write` | Refits `scale.json` after the simulator or `games.json` changes. Run it before `run.js --write`. Add a number for fewer games per pairing: the default 800 takes about 40 minutes |
+| `node sim/real.js` | Lists simulated games beside real games, pairing by pairing, and how far off each deck is |
 | `node sim/arena.js 8 '{}' '{"k":0}'` | Two players against each other: 8 games per pairing, today's player and the old one |
 | `node sim/engine.js` | Lists opponent cards whose effects aren't modeled |
 
@@ -32,10 +32,11 @@ Last run: December 30, 2026. 21 decks, 600 games per matchup, about 50 minutes o
 | `cards.js` | Loads card data and the recommended decks (`PRE`) from `../index.html` |
 | `opponents.js` | Tournament lists for Wicket, Mace Windu, Lando, Maul, Talzin and Vader (JTL) |
 | `field.json` | The eleven opponents, their share of the tournament field and, where known, their real win rate |
-| `real.json`, `real.js` | Real head-to-head records for 15 decks, and a comparison with the simulator |
+| `games.json`, `real.js` | Real game and match records between the eleven opponents, from SWU Meta Stats, November 27 to December 30, 2026, and a comparison with the simulator |
+| `real.json` | Older match records for 15 decks, kept for the guide |
 | `scale.json`, `fit.js` | The conversion from games to matches, and the script that fits and tests it |
 | `results.json` | Output of the last `--write` run |
-| `lists.json` | 28 real tournament lists with sideboards for the eleven opponents, grouped by build. Not used by the engine yet: playing them, with or without sideboards, did not predict real results better |
+| `lists.json` | 28 real tournament lists with sideboards for the eleven opponents, grouped by build. Not used by the engine: playing them, with or without sideboards, did not predict real results better, and that held when tested again on game records |
 | `referee/` | Replays simulated games in Karabast and reports where the two disagree. See `referee/README.md` |
 
 ## How cards get their effects
@@ -68,25 +69,26 @@ Checks after changing either file: play random decks of legal cards and look for
 
 `est()` in `engine.js` turns a share of simulated games into an estimated share of real best-of-three matches: first best of three, then a shrink (`slope`), then a small correction for each known deck (`deck`), all from `scale.json`.
 
-`fit.js` fits those to 55 real pairings (1,066 matches, from `real.json`) and tests them on decks left out of the fit. December 30, 2026:
+`fit.js` fits those to 55 real pairings (1,161 matches, from `games.json`) and tests them on decks left out of the fit. December 30, 2026, 500 games per pairing:
 
 | Method | Log loss, lower is better | Average miss |
 | --- | --- | --- |
-| Raw simulated games, as matches | 0.806 | 20.0 points |
-| Saying 50% every time | 0.693 | 13.6 |
-| Fitted, on decks it never saw | 0.693 | 12.4 |
+| Raw simulated games, as matches | 0.767 | 17.8 points |
+| Saying 50% every time | 0.693 | 13.4 |
+| Fitted, on decks it never saw | 0.690 | 11.5 |
 | Sample size alone, the best possible | | about 8 |
 
-Earlier the same day, before four rules errors found by the referee were fixed, the lines read 0.791 and 19.4 raw, 0.692 and 12.3 fitted. Getting the rules right made the prediction slightly worse: units now survive under bonuses such as Victor Leader's, which makes Vader (JTL) stronger still, and he was already the deck the simulator overrates most. The day before, with a weaker player and some wrong card data, the fitted line read 0.686 and 11.8. Players with and without the look-ahead all land between 0.691 and 0.692 on today's code, so the look-ahead makes the player stronger but doesn't make it predict tournaments better. Most of the extra raw error comes with Vader (JTL), who now gives his real +5/+5 as a pilot and wins more in simulation than in tournaments.
+Earlier numbers were fitted to an older, smaller set of match records, so they don't compare directly: 0.693 and 12.4 after the first rules fixes, 0.692 and 12.3 before them. Those fixes made the rules right but the prediction no better, because units surviving under bonuses such as Victor Leader's makes Vader (JTL) stronger, and he was already the deck the simulator overrates most.
 
-- **Raw games are worse than a coin flip as a prediction.** They pick useful directions but are far too extreme. The slope of about 0.24 means a 10-point edge in games is worth 3 or 4 points in matches.
-- The fitted version barely beats a coin flip on a deck it has never seen. Treat an estimate as a lean, not a forecast.
+- **Raw games are worse than a coin flip as a prediction.** They pick useful directions but are far too extreme. The slope of about 0.26 means a 10-point edge in games is worth 3 or 4 points in matches.
+- The fitted version beats a coin flip by about 2 points on a deck it has never seen. Treat an estimate as a lean, not a forecast.
 - Raw games are still the sharper tool for comparing two versions of one deck, because both face the same shuffles.
 
 ### What helped
 
 Two players can be compared directly with `node sim/arena.js 8 '{A options}' '{B options}'`: same decks, same shuffles, sides swapped.
 
+- **Not resourcing what a slow deck needs** (`keepTop` in `W`, 3): the card too dear to play soon used to be the first to become a resource, so control decks resourced their sweepers and finishers. Now it is kept unless a second copy is in hand. It wins 53.6% of 1,452 games against the player without it, and it is the first change to the player that also predicts better: against 2,555 real games, the miss on a deck left out of the fit fell from 9.4 to 8.8 points (a coin flip misses by 10.0, and about 5.4 is the best the sample allows). Lando went from 18 points too low in raw games to 10. Values of 1.5 and 6 predicted worse than 3.
 - **Looking ahead:** wins 70% of 484 games against the player that looks one action ahead. Two reply and follow-up pairs beat one about 56% of the time. Going deeper, checking more actions or dealing the hidden cards several times added nothing measurable.
 
 ### What was tried and didn't help
@@ -96,11 +98,11 @@ Two players can be compared directly with `node sim/arena.js 8 '{A options}' '{B
 - Changing how much the player values its hand, racing, holding a sentinel back, initiative, resources, Plot cards or readied units, how many resources it takes, or when it mulligans: no change that held up on fresh games. Stopping one resource earlier, or caring less about initiative, is clearly worse.
 - Searching for card pairs that win more together than apart: over 4,400 games per deck, pairs found in one half of the games didn't hold in the other half. The look-ahead already plays the combos it can see within a round.
 
-Lando is still about 20 points too low in raw games, with no broken card found. Real lists vary, and real matches include sideboards.
+Lando is still about 10 points too low in raw games and Vader (JTL) about 21 too high. Real players win about 66% of games with Lando or Hemlock red against Vader, and the simulator gives them 17 to 30%. All 40 cards in Lando's lists check out against Karabast, and real lists and sideboards don't close the gap. The miss is one-sided: Vader is 14 to 52 points too high in games against the decks that fight on the ground (Mace, Wicket, Maul, Lando, Hemlock red) and within 10 against the rest. Against an opponent who only passes he wins in round 5, and Hemlock red's whole deck delays that to round 6.8, a round before its 8-cost sweepers. Nothing tried on Hemlock's side helps (120 games each, real lists, 22% as played): scripted plans that use the leader every round, play removal first or sweep at three enemies win 7 to 15%, and no change to his priorities gets past 22%. So the open question is whether Vader's space swarm is too fast, not how the slow decks play.
 
 ## Checked against Karabast
 
-`referee/` replays simulated games inside Karabast, the open-source rules engine, and compares the board after every action. On December 30, 2026, after the four rules errors it found were fixed, the two agreed on 781 of 849 actions in 21 games, and on 807 of 841 with three smaller fixes that are waiting in `referee/pending.patch`. What it found and what it can't check yet are in [referee/README.md](referee/README.md). All 40 cards in the three most played Lando lists were also checked one by one against their text and behave as printed.
+`referee/` replays simulated games inside Karabast, the open-source rules engine, and compares the board after every action. On December 30, 2026, after the seven rules errors it found were fixed, the two agreed on 807 of 841 actions in 21 games. What it found and what it can't check yet are in [referee/README.md](referee/README.md). All 40 cards in the three most played Lando lists were also checked one by one against their text and behave as printed.
 
 ## How far to trust it
 

@@ -14,14 +14,14 @@ Background for deck advice: how the game is played, what wins, and what the grou
 ## Before giving advice
 
 1. Read the actual card text in `index.html`. Names repeat across sets with different text and stats, so go by id.
-2. Prefer real results over simulated ones. `sim/real.json` has head-to-head records for 15 decks. When quoting the simulator, give the estimated match win rate, not the share of games: 10 points in games is worth only 3 or 4 in matches.
+2. Prefer real results over simulated ones. `sim/games.json` has game and match records between the eleven most played decks, and `sim/real.json` has older match records for 15 decks. When quoting the simulator, give the estimated match win rate, not the share of games: 10 points in games is worth only 3 or 4 in matches.
 3. Check which cards the person owns, and what is already set aside for the other two decks.
 4. Say when something leaves on February 12, 2027.
 5. Mark anything unverified as unverified.
 
 ## Keeping it current
 
-- The meta moves weekly. Refresh `meta.md` and `sim/real.json` when they're more than two weeks old, or after a set release, rotation or suspension.
+- The meta moves weekly. Refresh `meta.md`, `sim/games.json` and `sim/real.json` when they're more than two weeks old, or after a set release, rotation or suspension.
 - After new cards are added to the site, run `node guide/make-cards.js`.
 - When someone changes a deck, update its section in `decks.md`.
 
