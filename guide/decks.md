@@ -102,6 +102,15 @@ Estimated match win rate, before and after: Boba 40 to 45%, Hemlock with Aggress
 
 **Careful:** it starts slowly. Resource the 7-, 8- and 9-drops early. Against Kyle's deck, General Grievous turns off every heal. **Rotation:** loses nothing. **Better leaders for these cards in simulation:** Luke Skywalker (I Can Save Him) or Vel Sartha.
 
+## Sidious: what a full search found
+
+December 30, 2026, evening. All 575 other legal cards in his colors were tried, rotating sets included, and the best replayed on fresh games in four rounds. The earlier searches had left out cards that rotate.
+
+- **Best change:** +2 Craving Power, +3 Droid Missile Platform, -2 Moff Gideon, -2 0-0-0, -1 Breach. Raw games 41.1% to 47.7%, estimated matches 45.4% to 48.2% (2,640 games each). Cutting 1 Outer Rim Garrison or 1 Open Fire in place of Breach, or 3 Haxion Aggressor in place of 0-0-0 and Breach, does as well.
+- Craving Power and Droid Missile Platform leave on February 12.
+- **After rotation:** 3 Highsinger and 3 Commander Pyre for 2 Gideon, 2 0-0-0 and 2 Garrison gave 46.9%. That one keeps the single Craving Power, so it still needs a last swap.
+- Adding Highsinger on top of the best change made it worse. The First Legion did not help in round one (45.8% raw against 48.4%); it has the same cost and size as Filthy Dianoga.
+
 ## Sidious or Palpatine?
 
 Checked December 30, 2026. Kyle stays with Sidious: Emperor Palpatine (According to My Design) has won about 30% in the few tournament decks recorded, Sidious 44% to 46%. With only cards the group owns, Palpatine drops to about 35% estimated. The best list found with any post-rotation card is "Palpatine's design" on the site (Shadowlands base), about 45% estimated, which real results don't support yet.
