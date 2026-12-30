@@ -39,6 +39,25 @@ Fixed in the simulator on December 30, 2026:
 - **Shadow of Stygeon Prime** exhausted the unit it was played on. It only stops the unit readying.
 - **Snub Fighter Squadron** skipped its 1 damage when the enemy had no space unit. It must deal it, so it now picks the friendly space unit it hurts least.
 
+## Reading the code side by side
+
+The referee only sees cards that come up in the games it replays, and only what the simulator chose to do with them. On December 30, 2026, every card in the eleven opponents' lists and sideboards (295 cards) was also read against Karabast's class for it, and the site's card data was compared with Karabast's card database. The three reports are in `audit/`. Card data: no card in use differs in cost, power, HP, arena, type or aspects. Behaviour: 53 cards differ, most of them slightly.
+
+Fixed from that reading:
+
+- **No Glory, Only Results** defeated the unit without taking control first, so a When Defeated ability worked for the wrong player.
+- **Yoda, A Disturbing Puzzle:** the chosen unit still dealt combat damage to a base.
+- **HK-47** dealt nothing for enemy units defeated in the same sweep that defeated it.
+- **Indirect damage** skipped everything that watches for damage (Logray, Gungi, text-read "is dealt damage" abilities).
+- **Outer Rim Constable** could only remove tokens. It now defeats upgrade cards, and removes an enemy's Condemn or Shadow of Stygeon Prime from a friendly unit.
+- **Cunning Ploy** skipped looking at the hand and discarding from it.
+- **Galen Erso, Destroying His Creation** was never handed to the opponent, so his controller's own enemy gained Raid 1 and Saboteur.
+- **New Tactics and Qui-Gon Jinn** always sent the unit to the bottom of the deck. Its owner chooses, and takes the top.
+- **Kelnacca** paid 3 resources with no enemy unit to hit.
+- **Direct Hit** couldn't target a TIE Fighter or X-Wing token.
+
+Still open, in rough order of effect: Condemn can't go on a leader unit and doesn't switch off always-on bonuses; Blue Leader always pays to move and still counts as a space unit afterwards; Darth Maul's Lightsaber, Lando Calrissian (Trust Me) and Annihilator each have a clause left out; Emerie Karr can't hit a friendly unit; Liberty returns no upgrade cards; tokens carry no traits; Jod Na Nawood, Queen Amidala, Shin Hati's Fiend Fighter and Reforge, which only the real lists play. The reports list the rest.
+
 ## What it can't check yet
 
 - Choices of several cards at once (Pre Vizsla, IG-2000) and choices the opponent makes (Syril Karn). These show up as mismatches.

@@ -281,7 +281,7 @@ const ref=(g,u)=>{for(const z of[0,1]){const i=g.P[z].us.indexOf(u);if(i>=0)retu
 const port=(g,h,c)=>{const f=u=>{if(!u)return u;const r=ref(g,u);return r?h.P[r[0]].us[r[1]]:{...u}};return{...c,u:f(c.u),t:f(c.t),d_:0,ts:c.ts?.map(f),def:c.def,dfn:f(c.dfn),d:c.d,ev:f(c.ev)}};
 const trial=(g,s,c,fn)=>{const h=K.clone(g);h.sim=1;h.att=g.att?port(g,h,{u:g.att}).u:null;h.dfn=g.dfn?port(g,h,{u:g.dfn}).u:null;h.dp=g.dp;const sd=K.seed();fn(h,port(g,h,c));K.settle(h);K.seed(sd);return K.score(h,s)};
 function go(R,g,s,c,i=0){for(;i<R.length&&g.win<0;i++){const r=R[i];if(r.do&&!c.did||r.no&&c.did)continue;if(r.if&&!r.if(g,s,c)){if(!r.do)c.did=0;continue}
-  if(r.may&&!g.sim){const a=trial(g,s,c,(h,k)=>go(R,h,s,k,i)),b=trial(g,s,c,(h,k)=>{k.did=0;go(R,h,s,k,i+1)});if(a<=b+.05){c.did=0;continue}}
+  /* Galen Erso goes to the opponent when there are friendly units to arm */if(r.may&&c.u?.d.id=='LAW_233'&&g.P[s].us.length>2){}else if(r.may&&!g.sim){const a=trial(g,s,c,(h,k)=>go(R,h,s,k,i)),b=trial(g,s,c,(h,k)=>{k.did=0;go(R,h,s,k,i+1)});if(a<=b+.05){c.did=0;continue}}
   const d=r.f(g,s,c);if(!r.do&&!r.no)c.did=d;if(d)c.any=1}return c.any}
 const pickOne=(O,n)=>(g,s,c)=>{const L=[...O];for(let k=0;k<n&&L.length;k++){let b=0,bv=-1e9;if(L.length>1&&!g.sim)L.forEach((o,i)=>{const v=trial(g,s,c,(h,k)=>go(o,h,s,k));if(v>bv){bv=v;b=i}});go(L.splice(b,1)[0],g,s,c)}return 1};
 /* ---- whole abilities ---- */
