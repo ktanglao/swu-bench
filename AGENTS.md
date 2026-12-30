@@ -71,6 +71,8 @@ Picking a deck from the Switch list while on Home stays on Home (`toDeck()`), so
 
 ## Aspect icons
 
+The line in `#unof`, at the bottom of every page, says this is an unofficial fan site. Keep it: Asmodee's [fan use policy](https://www.zmangames.com/ip-policy/) asks for it.
+
 Deck rows on Home show each deck's aspects. `icoLoad()` looks once for `icons/vigilance.svg` (then `.png`), and the same for command, aggression, cunning, heroism and villainy, and `aspSq()` uses whichever loaded. A missing file leaves that aspect as its colored dot. Only add icon files the owner has the right to publish.
 
 ## Viable and ideal
