@@ -1,0 +1,29 @@
+diff --git a/sim/engine.js b/sim/engine.js
+index 4474ad9..d7d9cba 100644
+--- a/sim/engine.js
++++ b/sim/engine.js
+@@ -326,8 +326,9 @@ function emit(g,ev,s,u,c={},m=0,only){if(!g.tx||(g.dp||0)>5||g.win>=0)return;con
+ function runAll(g,list){g.dp=(g.dp||0)+1;const at=g.att,df=g.dfn;for(const[a,z,v,k]of list){k.u=v;if(a.act&&g.rg||a.if&&!a.if(g,z,k))continue;if(a.once&&v){if(v.usd.includes(a.key))continue}const r=a.run(g,z,k);if(a.once&&v&&r)v.usd=[...v.usd,a.key]}g.dp--;g.att=at;g.dfn=df}
+ function watch(a,g,z,v,s,u,c){if(a.f)return z==s&&!!c.pd&&u!==v&&a.f(c.pd);if(!a.q||!u||a.q.other&&u===v)return 0;if(a.q.who&&(a.q.who==1)!=(z==s))return 0;return a.q.it?u===v:a.q.T.every(f=>f(g,z,s,u,{u:v}))}
+ /* Always-on bonuses, worked out again whenever the board changes */
+-function stats(g){const L=[];for(const s of[0,1]){for(const u of g.P[s].us){u.sw=u.sx=0;u.sk=u.no=u.gt=null;for(const T of Ts(u))if(T.st?.length)for(const x of T.st)L.push([x,s,u])}const p=g.P[s],F=p.D.L.T?.front;if(F&&!p.dep)for(const x of F.st)L.push([x,s,null]);for(const k in p.F)for(const x of DEF[k]?.T?.st||NOU)L.push([x,s,null])}
+- for(const[x,s,u]of L){const c={u};if(x.c&&!x.c(g,s,c))continue;const n=x.each?x.each(g,s,c):1;if(!n)continue;for(const[,t]of TX.units({...x.q,n:99},g,s,c)){if(x.gT){t.gt=[...(t.gt||NOU),x.gT];continue}if(x.b.no){t.no={...t.no,...x.b.no};continue}t.sw+=x.b.w*n;t.sx+=x.b.h*n;if(x.b.k){t.sk={...t.sk};for(const k in x.b.k)t.sk[k]=(t.sk[k]||0)+x.b.k[k]*(k=='raid'||k=='rest'?n:1)}}}
++function stats(g){const L=[];for(const s of[0,1]){for(const u of g.P[s].us){u.nw=u.nx=0;u.stz=1;u.sk=u.no=u.gt=null;for(const T of Ts(u))if(T.st?.length)for(const x of T.st)L.push([x,s,u])}const p=g.P[s],F=p.D.L.T?.front;if(F&&!p.dep)for(const x of F.st)L.push([x,s,null]);for(const k in p.F)for(const x of DEF[k]?.T?.st||NOU)L.push([x,s,null])}
++ for(const[x,s,u]of L){const c={u};if(x.c&&!x.c(g,s,c))continue;const n=x.each?x.each(g,s,c):1;if(!n)continue;for(const[,t]of TX.units({...x.q,n:99},g,s,c)){if(x.gT){t.gt=[...(t.gt||NOU),x.gT];continue}if(x.b.no){t.no={...t.no,...x.b.no};continue}t.nw+=x.b.w*n;t.nx+=x.b.h*n;if(x.b.k){t.sk={...t.sk};for(const k in x.b.k)t.sk[k]=(t.sk[k]||0)+x.b.k[k]*(k=='raid'||k=='rest'?n:1)}}}
++ for(const s of[0,1])for(const u of g.P[s].us){u.sw=u.nw;u.sx=u.nx;u.stz=0}
+  for(const s of[0,1])for(const u of g.P[s].us){if(!u.mute)for(const T of Ts(u))T.aura?.(g,s,u)}}
+ /* Cards captured by a unit come back when it leaves */
+ function free(g,u){for(const[z,d]of u.caps)enter(g,z,d);u.caps=NOU}
+diff --git a/sim/text.js b/sim/text.js
+index a7a8a57..67eae2c 100644
+--- a/sim/text.js
++++ b/sim/text.js
+@@ -4,7 +4,7 @@
+ module.exports=K=>{
+ const E=s=>1-s,NUM={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,another:1,the:1},num=x=>NUM[x]??+x;
+ const ASP=['Vigilance','Command','Aggression','Cunning','Heroism','Villainy'],KW='Grit|Saboteur|Overwhelm|Sentinel|Hidden|Ambush|Shielded|Support';
+-const rem=K.rem,alive=u=>rem(u)>0;
++const rem=K.rem,alive=u=>rem(u)>0||!!u.stz;
+ /* Cards whose printed text is reworded, or trimmed, into something the reader handles */
+ const FIX={
+  ASH_147:'When Played: Choose one:\n• Deal 2 damage to an undamaged ground unit.\n• Deal 5 damage to a damaged ground unit.',

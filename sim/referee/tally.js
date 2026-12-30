@@ -1,0 +1,4 @@
+const R=require(process.argv[2]);const tot={};for(const r of R){const k=r.what.replace(/ -> .*/,"").replace(/^attack .*/,"attack");(tot[k]??={match:0,mismatch:0,unsupported:0,error:0})[r.result]++}
+const rows=Object.entries(tot).map(([k,v])=>[k,v.match,v.mismatch,v.error,v.unsupported]).sort((a,b)=>(b[2]+b[3])-(a[2]+a[3]));console.log("action | match | mismatch | error | unsupported");for(const r of rows.slice(0,+process.argv[3]||30))console.log(r.join(" | "));
+const e={};for(const r of R.filter(x=>x.result=="error")){const k=(r.why||"").replace(/'[^']*'/g,"X").slice(0,100);e[k]=(e[k]||0)+1}console.log(e);
+const cl=R.filter(r=>!r.flags.length),c=k=>cl.filter(r=>r.result==k).length;console.log("no transient state:",cl.length,"actions:",c("match"),"match",c("mismatch"),"mismatch",c("error"),"error");

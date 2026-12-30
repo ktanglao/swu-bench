@@ -18,7 +18,7 @@ Read this first. It describes how the site works now, not its history. What a vi
 | --- | --- |
 | `index.html` | The whole site: styles, markup, card data (`window.CARDS`) and script. No build step |
 | `scan.js`, `scan-worker.js` | Card scanning, loaded the first time someone scans |
-| `sim/` | The deck simulator, run with Node |
+| `sim/` | The deck simulator, run with Node. `sim/referee/` checks it against Karabast, and lists the rules errors found and not yet fixed |
 | `guide/` | Game notes: how to play, the meta, history, the group's decks, and a generated card index. Start at `guide/README.md` |
 | `firestore.rules` | Template of the database access rules, with placeholder emails. The live rules are in the Firebase console |
 | `check-docs.js` | Compares these docs with the code |

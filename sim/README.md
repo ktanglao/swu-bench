@@ -35,6 +35,8 @@ Last run: December 30, 2026. 20 decks, 600 games per matchup, about 25 minutes o
 | `real.json`, `real.js` | Real head-to-head records for 15 decks, and a comparison with the simulator |
 | `scale.json`, `fit.js` | The conversion from games to matches, and the script that fits and tests it |
 | `results.json` | Output of the last `--write` run |
+| `lists.json` | 28 real tournament lists with sideboards for the eleven opponents, grouped by build. Not used by the engine yet: playing them, with or without sideboards, did not predict real results better |
+| `referee/` | Replays simulated games in Karabast and reports where the two disagree. See `referee/README.md` |
 
 ## How cards get their effects
 
@@ -95,6 +97,10 @@ Two players can be compared directly with `node sim/arena.js 8 '{A options}' '{B
 - Searching for card pairs that win more together than apart: over 4,400 games per deck, pairs found in one half of the games didn't hold in the other half. The look-ahead already plays the combos it can see within a round.
 
 Lando is still about 20 points too low in raw games, with no broken card found. Real lists vary, and real matches include sideboards.
+
+## Checked against Karabast
+
+`referee/` replays simulated games inside Karabast, the open-source rules engine, and compares the board after every action. On December 30, 2026 the two agreed on 748 of 851 actions in 21 games. The confirmed differences, and the fix that is still waiting, are listed in [referee/README.md](referee/README.md). All 40 cards in the three most played Lando lists were also checked one by one against their text and behave as printed.
 
 ## How far to trust it
 
