@@ -73,7 +73,7 @@ Picking a deck from the Switch list while on Home stays on Home (`toDeck()`), so
 
 The line in `#unof`, at the bottom of every page, says this is an unofficial fan site. Keep it: Asmodee's [fan use policy](https://www.zmangames.com/ip-policy/) asks for it.
 
-Deck rows on Home show each deck's aspects. `icoLoad()` looks once for `icons/vigilance.svg` (then `.png`), and the same for command, aggression, cunning, heroism and villainy, and `aspSq()` uses whichever loaded. A missing file leaves that aspect as its colored dot. Only add icon files the owner has the right to publish.
+`icons/` holds the game's six aspect symbols as 87 by 96 PNGs, supplied by the owner. `acsOf(list)` draws them and `aspSq(deck)` uses it for a deck: on Home's headline and rows, in a deck's pop-up, by each leader on Meta, and above the numbers on Deck (`acd()`). A file that fails to load becomes a dot in that aspect's color. The symbols belong to the publisher, so don't redraw or recolor them.
 
 ## Viable and ideal
 
