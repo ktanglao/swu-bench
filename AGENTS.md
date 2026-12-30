@@ -73,6 +73,12 @@ The last part of the styles, from "the magazine layer", sets the look the owner 
 - A deck row shows art, name, symbols, how many cards are missing, and its win rate. The rest is in the pop-up.
 - The `:not(#z#z#z#z)` in these selectors only adds weight, to win over older layers that use ids and `!important`.
 
+## Game log
+
+Real games the group logs. `logDlg()` asks who the active deck played and whether it won, `saveGame()` stores it, `gameList()` shows one deck's games, and `gamesOf(x)` finds them: by saved deck id, or by name for a recommended deck nobody has saved. Records show on Home's headline and rows, on Deck (`gameLine()`), and in each leader's details on Meta. The site says plainly that fewer than 20 games can't confirm an estimate; keep that.
+
+Signed in, games are stored in the shared `cards` record under `games`, one JSON string per id, so the live database rules already cover them. `GQ` holds changes the server hasn't confirmed; `sendGames()` retries them on connecting and `gotGames()` merges what arrives. Signed out, they stay in the browser and go to the group at the next sign-in.
+
 ## Menu bar
 
 `#dock` is one row: the active deck's leader (`#b-act`, opens the Switch list from any page), then the four sections as words. `navLine()` slides the yellow line under the current one. On phones it sits at the bottom and fades into the page; from 701px it's at the top and also shows the deck's name. No icons, borders or folding.
@@ -236,6 +242,8 @@ Setup in the Firebase console: Google enabled under Authentication, `ktanglao.gi
 | `swu-list` | `viable` or `ideal`: which list the Deck page shows |
 | `swu-alt` | Swaps chosen by hand for viable lists: deck, then the card taken out, then the card put in (`-` leaves it missing) |
 | `swu-vsim` | Win rates simulated for viable lists, by the list's stamp (the last 30) |
+| `swu-games` | Logged games, `{id: game}`; a copy of the shared ones when signed in |
+| `swu-games-q` | Ids of games added or removed here that the server hasn't confirmed |
 | `swu-tilt` | `yes` or `no`: the answer to iOS's motion question, so a no isn't asked again |
 
 ## Testing
