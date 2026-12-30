@@ -54,7 +54,7 @@ Nearly all clicks go through one `document` click listener that reads `data-*` a
 
 - `S`: the active deck, `{name,fmt,leader,base,main,side,star,carrier,ups,sid,at,from,by,user,sim,leader2}`. `main` and `side` map card id to count. `sid` links it to a saved deck, `at` is when its cards last changed.
 - `saved`: saved decks by id. `dirty()` is true when `S` differs from its saved copy.
-- `PRE`: the 20 recommended decks, with `SIM`, `NOTE`, `CHANGED` and `ROUGH` keyed by deck name. `allDecks()` merges `S`, `saved` and `PRE`, minus deleted ones in `HID`.
+- `PRE`: the 21 recommended decks, with `SIM`, `NOTE`, `CHANGED` and `ROUGH` keyed by deck name. `allDecks()` merges `S`, `saved` and `PRE`, minus deleted ones in `HID`.
 - `OWN`: card id to count owned. Missing means "not marked"; 0 means "none". Use `own(id)`, `setOwn(id,n)` and `bump(id,n)`. Reprints share one id, resolved through `by[id].id`.
 - Commons aren't counted, by the group's choice. `common(id)` is true for every common except leaders. `plenty(id)` is true for a common unless someone set it to 0, and then `free()` returns 99 and `tally()` counts it as owned. Scans and lists leave commons out.
 - `undo`: a stack of `[S, OWN]` pairs. Call `snap()` before a change.
