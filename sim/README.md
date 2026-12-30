@@ -2,7 +2,7 @@
 
 Plays full games between two decks to compare lists. It needs only Node (no packages) and reads the cards and decks straight from `../index.html`, so a deck added to the site can be simulated right away.
 
-Last run: December 30, 2026. 19 decks, 600 games per matchup, about 25 minutes on two cores.
+Last run: December 30, 2026. 20 decks, 600 games per matchup, about 25 minutes on two cores.
 
 **Every published number is an estimated match win rate**, not a raw share of games. See "From games to matches".
 

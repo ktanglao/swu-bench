@@ -102,6 +102,12 @@ Estimated match win rate, before and after: Boba 40 to 45%, Hemlock with Aggress
 
 **Careful:** it starts slowly. Resource the 7-, 8- and 9-drops early. Against Kyle's deck, General Grievous turns off every heal. **Rotation:** loses nothing. **Better leaders for these cards in simulation:** Luke Skywalker (I Can Save Him) or Vel Sartha.
 
+## Sidious or Palpatine?
+
+Checked December 30, 2026. Kyle stays with Sidious: Emperor Palpatine (According to My Design) has won about 30% in the few tournament decks recorded, Sidious 44% to 46%. With only cards the group owns, Palpatine drops to about 35% estimated. The best list found with any post-rotation card is "Palpatine's design" on the site (Shadowlands base), about 45% estimated, which real results don't support yet.
+
+No swap tested in Kyle's Sidious list beat it: Arvel Skeen for Open Fire and Death Star Stormtrooper for Storm Raider were each within noise or worse. Haxion Aggressor earns its place, since every replacement did worse.
+
 ## Against each other
 
 Estimated match win rates, from simulation only: Kyle over Bossk 58%, Kyle over The Warrior 62%, Kyle over Nigel 60%, Bossk over The Warrior 60%, Bossk over Nigel 53%, Nigel over The Warrior 59%.
