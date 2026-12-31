@@ -35,10 +35,9 @@ const STRATS=[
   ['Count the race from round 5.','Add up what each side can deal to the base. If you’re faster, stop trading.']],
  mnote:'Estimated match wins from our simulator, 400 games per opponent, December 30, 2026. Good for seeing which matchups are hard, not for predicting a match.',
  match:[['Vader (JTL)',57],['Wicket',52],['Sidious',52],['Lando',49],['Bossk',49],['Maul',49],['Talzin',48],['Mace Windu',46],['Hemlock, Data Vault',39],['Hemlock, red base',38],['Boba Fett',35]],
- mtips:[['Hemlock','Save Haymaker and Open Fire for his big units. In the losses we traced, he won by hitting the base from round 5 while this deck built its board.'],['Boba Fett','He wins in space. Put a unit there early and don’t leave his first ship alone.'],['Mace Windu','His units are sturdy. Remove the key one instead of trading evenly.']],
+ mtips:[['Hemlock','Save Haymaker and Open Fire for his big units. In the losses we traced, he won by hitting the base from round 5 while this deck built its board.'],['Boba Fett','He wins in space. Put a unit there early and don’t leave his first ship alone.'],['Mace Windu','His units are sturdy. Remove the key one instead of trading evenly.'],['Bossk','Keep your main deck. No sideboard swap beat it against Zyan’s Bossk.']],
  side:[
-  ['Hemlock or Boba Fett',[[3,'ASH_171']],[[2,'ASH_097'],[1,'LAW_174']],'The best swap we tested. The gain is small.'],
-  ['Bossk',[[3,'IC27_181'],[3,'HMW_143']],[[3,'LAW_175'],[3,'HMW_155']],'From an older test. Skip it if you’re already winning.']],
+  ['Hemlock or Boba Fett',[[3,'ASH_171']],[[2,'ASH_097'],[1,'LAW_174']],'The best swap we tested. The gain is small.']],
  sidecards:[[3,'ASH_171'],[3,'IC27_181'],[3,'HMW_143'],[1,'LAW_178']],snote:'Pegasus Tri-Wing takes the place of Corpo Thugs, which didn’t help in the bad matchups.'},
 {id:'sidious-rey',by:'Kyle’s Sidious and Nigel’s Rey',name:'Sidious against Rey',sub:'For playing Nigel’s Rey, In Balance',leader:'HMW_011',base:'HMW_024',vs:'IC27_002',
  plan:'Nigel wants to block, heal and win late. Kill the units that matter, keep hitting his base, and don’t let the game drag.',

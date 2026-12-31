@@ -34,7 +34,7 @@ Lists as of December 29, 2026, from `inbox.json`. The saved deck on the site win
 | --- | --- | --- |
 | Boba Fett | 3 Filthy Dianoga, 2 Open Fire, 2 0-0-0 | 3 Rogue-class, 3 Warship, 1 Persecutor |
 | Hemlock, Aggression | 3 Overgrowth, 1 Open Fire | 3 Corpo Thugs, 1 Persecutor |
-| Bossk | 3 Prototype TIE, 3 Filthy Dianoga | 3 Rogue-class, 3 Warship |
+| Bossk | none | none: keep the main deck (see "Sidious against Zyan's Bossk") |
 | Hemlock, Data Vault | 1 Overgrowth | 1 Persecutor |
 
 Estimated match win rate, before and after: Boba 40 to 45%, Hemlock with Aggression 43 to 46%, Bossk 53 to 56%, Hemlock on Data Vault 39 to 40%.
@@ -155,3 +155,18 @@ Gideon (ASH_097) is playable but not the best use of the slot. Stronger player, 
 | Same additions, keeping 2 Gideon (cuts 2 0-0-0, 1 Breach, 1 Garrison, 1 Haxion) | 46.3 | 47.7 |
 
 Gideon has 2 power, so he never sets off Sidious (needs 4 damage), and the only non-unique Imperial he can return is Prototype TIE Advanced. Single swaps are close to noise; do not buy cards only to replace him.
+
+### Sidious against Zyan's Bossk
+
+Kyle's main deck with 2 Secessionist Convert and 1 Commander Pyre (his photo of December 31), against `zyan-bossk`. 5,000 games per version, stronger player, single games:
+
+| Version | Won |
+| --- | --- |
+| Main deck unchanged | 63.3% |
+| 2 Banking Clan Warship for 2 Moff Gideon | 63.5% |
+| 2 Rogue-class for 2 Moff Gideon | 63.1% |
+| 2 Rogue-class for 2 0-0-0 | 62.5% |
+| Old advice: 3 Rogue-class and 3 Warship for 3 Prototype TIE and 3 Dianoga | 60.8% |
+| 3 Corpo Thugs for 2 Moff Gideon and 1 0-0-0 | 54.5% |
+
+So don't sideboard. Corpo Thugs lowered the result in all 16 swaps tried in the first round (1,600 games each).
