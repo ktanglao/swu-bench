@@ -8,7 +8,7 @@ const rem=K.rem,alive=u=>rem(u)>0||!!u.stz;
 /* Cards whose printed text is reworded, or trimmed, into something the reader handles */
 const FIX={
  ASH_147:'When Played: Choose one:\n• Deal 2 damage to an undamaged ground unit.\n• Deal 5 damage to a damaged ground unit.',
- SEC_068:'When Played: You may defeat another friendly non-leader unit. If you do, heal 6 damage from your base.',
+ 
  LOF_261:'Attach to a Force unit.\nIf attached unit is a Heroism unit, it gains Restore 2.\nIf attached unit is a Villainy unit, it gains Raid 2.',
  LOF_140:'Attach to a friendly non-Vehicle unit.',ASH_150:'',
  HMW_104:'While an opponent controls a unique unit, this unit gains Hidden.\nWhen Attack Ends: You may attack with another unit.',
@@ -230,8 +230,8 @@ const EFF=[
 [/^Disclose (.+)$/i,m=>{const L=m[1].split(/,? and |, /).map(x=>x.trim());const W=L.length>1&&/ or |and\/or/i.test(m[1])?null:L.flatMap(x=>x.split(/ +/));if(!W)return(g,s)=>g.P[s].hand.some(d=>d.a.some(a=>m[1].includes(a)));return W.every(a=>ASP.includes(a))&&((g,s)=>{const r=K.shows(g,s,W);if(r)K.pev(g,'pdisc',s,{rev:1});return r})}],
 [/^Take the initiative$/i,()=>(g,s)=>{if(g.taken)return 0;g.init=s;return 1}],
 [/^(?:This unit|It|That unit|(A friendly .*?unit|This leader)) captures (.+)$/i,m=>{const q=np(m[2]),w=m[1]&&!/leader/.test(m[1])?np(m[1]):null;return q&&(!m[1]||w||/leader/.test(m[1]))&&((g,s,c)=>{let cap=w?units(w,g,s,c).sort((a,b)=>rem(b[1])-rem(a[1])).filter(([,u])=>u!==c.t)[0]?.[1]:c.u;if(!cap)return 0;return on({...q,n:1},g,s,{...c,t:null},()=>{},(z,u)=>{removeU(g,z,u);if(!u.d.tok)cap.caps=[...cap.caps,[u.own>=0?u.own:z,u.d]];c.t=u},lose(g,s))})}],
-[/^(?:Have an opponent|An opponent) takes? control of this unit$/i,()=>(g,s,c)=>{const u=c.u,p=g.P[s];if(!u||!p.us.includes(u))return 0;p.us.splice(p.us.indexOf(u),1);u.own=u.own>=0?u.own:s;g.P[E(s)].us.push(u);return 1}],
-[/^Take control of (.+)$/i,m=>{const q=np(m[1]);return q&&((g,s,c)=>on({...q,who:q.who||2},g,s,c,()=>{},(z,u)=>{if(z==s)return;const p=g.P[z];p.us.splice(p.us.indexOf(u),1);u.own=u.own>=0?u.own:z;g.P[s].us.push(u)},{val:(z,u)=>u.lead||z==s?-9:K.uval(g,z,u)}))}],
+[/^(?:Have an opponent|An opponent) takes? control of this unit$/i,()=>(g,s,c)=>{const u=c.u,p=g.P[s];if(!u||!p.us.includes(u))return 0;p.us.splice(p.us.indexOf(u),1);u.own=u.own>=0?u.own:s;K.flip(u);g.P[E(s)].us.push(u);return 1}],
+[/^Take control of (.+)$/i,m=>{const q=np(m[1]);return q&&((g,s,c)=>on({...q,who:q.who||2},g,s,c,()=>{},(z,u)=>{if(z==s)return;const p=g.P[z];p.us.splice(p.us.indexOf(u),1);u.own=u.own>=0?u.own:z;K.flip(u);g.P[s].us.push(u)},{val:(z,u)=>u.lead||z==s?-9:K.uval(g,z,u)}))}],
 [/^Search the top (\d+) cards of your deck for (.+?),? (?:reveal (?:it|them|that card|those cards),? and draw (?:it|them)|and draw (?:it|them)|and discard (?:it|them)|reveal and draw it|then draw it)$/i,m=>{let n=1,x=m[2],y;if(y=x.match(/^(?:up to )?(\d+|two|any number of) (.+)$/i)){n=num(y[1])||9;x=y[2]}const f=cardf(x.replace(/s$/,''))||cardf(x);const w=/discard/i.test(m[0]);return f&&((g,s,c)=>{const p=g.P[s],top=p.deck.splice(-srch(g,s,+m[1]));const L=top.filter(f).sort((a,b)=>K.hv(p,b)-K.hv(p,a)).slice(0,n);for(const d of L){top.splice(top.indexOf(d),1);w?p.disc.push(d):p.hand.push(d)}p.deck.unshift(...top);c.card=L[0];return L.length>0})}],
 [/^Shuffle your deck$/i,()=>()=>1],[/^Choose (.+)$/i,m=>{if(/^an arena$/i.test(m[1]))return(g,s,c)=>{let b=0,bv=-1e9;for(const a of[0,1]){let v=0;for(const z of[0,1])for(const u of g.P[z].us)if(K.ar(u)==a)v+=(z==s?-1:1)*K.uval(g,z,u);if(v>bv){bv=v;b=a}}c.ar=b;return 1};if(/^(an opponent|a player)$/i.test(m[1]))return()=>1;return null}],
 [/^This unit can't attack( bases)?( for this phase| this phase)?$/i,()=>(g,s,c)=>{if(c.u)c.u.np=c.u.np;return 1}],

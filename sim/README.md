@@ -108,7 +108,7 @@ No Glory, Only Results was found wrong on the way and is fixed, with nine more c
 
 ## Checked against Karabast
 
-`referee/` replays simulated games inside Karabast, the open-source rules engine, and compares the board after every action. On December 30, 2026, over one game of every ordered pairing of the thirteen decks (156 games), the two agreed on 6,128 of 6,355 actions. What it found and what it can't check yet are in [referee/README.md](referee/README.md). All 40 cards in the three most played Lando lists were also checked one by one against their text and behave as printed.
+`referee/` replays simulated games inside Karabast, the open-source rules engine, and compares the board after every action. On December 30, 2026, over one game of every ordered pairing of the thirteen decks (156 games), the two agreed on 6,366 of 6,398 actions (99.5%), and 140 games agreed from start to finish. What it found and what it can't check yet are in [referee/README.md](referee/README.md). All 40 cards in the three most played Lando lists were also checked one by one against their text and behave as printed.
 
 ## How far to trust it
 
@@ -129,7 +129,7 @@ No Glory, Only Results was found wrong on the way and is fixed, with nine more c
 - When the opponent chooses, they take the option that is better for them right now. A named card is the one their deck has most of.
 - Talzin loses too often in raw games, like Lando. The fit corrects for part of it.
 - Doctor Pershing's Support lends his card draw. T-6 Shuttle's action always attacks with the unit it boosts.
-- Lando's credit action uses the average chance of hitting the right aspect.
+- Lando's credit action names the aspect his deck has most of. The First Legion's "name a Trait" does nothing.
 - Most effects pick the target worth the most; the player logic doesn't weigh other targets.
 
 ## Adding or changing a deck

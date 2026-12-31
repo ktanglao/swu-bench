@@ -18,7 +18,7 @@ const sideOf=(g,u)=>g.P[0].us.includes(u)?0:g.P[1].us.includes(u)?1:-1,nl=u=>K.n
 const hit=(g,s,n,f)=>{const t=en(g,s,f,u=>u.sh?1.5:n>=rem(u)?uv(g,E(s),u)+1:n*.9+uv(g,E(s),u)*.02);if(!t||n<=0)return 0;K.dmg(g,E(s),t,n,s,1);return t};
 const hitOrBase=(g,s,n,f)=>{if(n<=0)return 0;const t=en(g,s,x=>(!f||f(x))&&!x.sh&&rem(x)<=n);if(t&&n<g.P[E(s)].hp)K.dmg(g,E(s),t,n,s,1);else K.base(g,E(s),n,s,1);return 1};
 const kill=u=>{u.dmg=999;return 1},give=(g,s,k,n,f)=>{const u=my(g,s,f,v=>uv(g,s,v)*.1+(v.ex?0:1)+(k=='xp'?1:0));if(!u)return 0;u[k]+=n;g.P[s].tg=1;return u};
-const steal=(g,s,u,back)=>{const z=sideOf(g,u);if(z==s||z<0)return 0;const p=g.P[z];p.us.splice(p.us.indexOf(u),1);if(u.own<0)u.own=z;g.P[s].us.push(u);if(back)u.ret=u.own;return u};
+const steal=(g,s,u,back)=>{const z=sideOf(g,u);if(z==s||z<0)return 0;const p=g.P[z];p.us.splice(p.us.indexOf(u),1);if(u.own<0)u.own=z;K.flip(u);g.P[s].us.push(u);if(back)u.ret=u.own;return u};
 const cap=(g,c,z,u)=>{removeU(g,z,u);if(!u.d.tok)c.caps=[...c.caps,[u.own>=0?u.own:z,u.d]];return 1};
 const attack=(g,s,u,o={})=>{let b,bv=o.must?-1e9:.1;for(const t of K.targets(g,s,u,o.noBase)){const v=K.avalue(g,s,u,t);if(v>bv){bv=v;b=t}}if(b===undefined)return 0;const a=g.att,d=g.dfn;K.attack(g,s,u,b);g.att=a;g.dfn=d;return 1};
 const topc=p=>p.deck[p.deck.length-1],hv=(p,d)=>K.hv(p,d),odd=d=>d&&d.c%2==1,keep=(p,d)=>hv(p,d);
@@ -226,6 +226,8 @@ SEC_181:{x:'Create a Spy token.\nYou may disclose Aggression. If you do, create 
 SEC_184:{x:'',ab:{play:(g,s)=>g.P[s].hand.some(d=>d.t=='Event')&&(K.pev(g,'pdisc',s,{rev:1}),hit(g,s,1))}},
 SEC_187:{x:'Hidden',ab:{def:(g,s,c)=>{if(c.u&&g.P[s].us.includes(c.u)&&!c.u.d.tok)toOwner(g,s,c.u,'hand');return 1}}},
 SEC_188:{x:'',ab:{atk:(g,s)=>{const p=g.P[s];if(p.dep||!p.lex)return 0;p.lex=0;return 1}}},
+/* Lando Calrissian, Trust Me: an enemy unit captures one of yours, which comes back when that unit leaves play. The capturer picked is the one closest to leaving */
+SEC_068:{x:'Grit',ab:{play:(g,s,c)=>{const run=(h,k)=>{const v=low(h,s,u=>nl(u)&&u!==k.u),t=en(h,s,()=>1,u=>-rem(u));if(!v||!t)return 0;K.heal(h,s,6);return cap(h,t,s,v)};if(!g.sim&&trial(g,s,c,run)<=trial(g,s,c,()=>0)+.05)return 0;return run(g,c)}}},
 SEC_192:{x:'',ab:{play:(g,s,c)=>{const t=en(g,s,u=>nl(u)&&is(u,'VEHICLE'));if(!t||!c.u)return 0;steal(g,s,t);t.held=1;c.u.holds=1;return 1},die:(g,s)=>{for(const u of live(g,s,u=>u.held)){u.held=0;steal(g,E(s),u);u.own=-1}return 1}}},
 SEC_193:{x:'',ab:{play:(g,s,c)=>{const t=opPick(g,s,nl);if(t&&uv(g,E(s),t)<9&&c.u)return cap(g,c.u,E(s),t);if(c.u)c.u.ex=0;return 1},die:(g,s)=>{let b=null,bv=0;for(const m of live(g,s))for(const t of live(g,E(s),t=>nl(t)&&K.ar(t)==K.ar(m))){const v=uv(g,E(s),t);if(v>bv){bv=v;b=[m,t]}}return b&&cap(g,b[0],E(s),b[1])}}},
 SEC_194:{x:'Plot',ev:(g,s)=>{if(!live(g,E(s),u=>u.atkB).length)return 0;return fromHand(g,s,d=>d.t=='Unit',{amb:1})}},
