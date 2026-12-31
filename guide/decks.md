@@ -138,3 +138,20 @@ Chosen December 29, 2026 and tested again December 30 with the stronger player, 
 | Rey | 2 Kelnacca, 2 Lost and Forgotten | 2 Ben Kenobi (Don't Be Afraid), 2 Haymaker | 37% to 38%, too close to call |
 
 **Shared cards:** Kyle uses 2 0-0-0 and Bossk uses 3. Kyle and Bossk share Mining Guild Trespasser, Kyle and Nigel share Overgrowth and Outer Rim Garrison, and Zyan's two decks share Sullustan Sapper. Those are all commons.
+
+### Is Moff Gideon right for Sidious?
+
+Gideon (ASH_097) is playable but not the best use of the slot. Stronger player, 6,050 games per version, single games / estimated matches:
+
+| Version | Single | Est. match |
+| --- | --- | --- |
+| Current list, 2 Gideon | 43.4 | 46.4 |
+| 2 Craving Power instead | 45.5 | 47.3 |
+| 2 Droid Missile Platform instead | 45.5 | 47.3 |
+| 2 Highsinger instead | 45.0 | 47.1 |
+| 2 Commander Pyre instead | 43.8 | 46.5 |
+| 2 BT-1 instead | 42.7 | 46.1 |
+| Craving Power + Platform list, no Gideon | 47.9 | 48.3 |
+| Same additions, keeping 2 Gideon (cuts 2 0-0-0, 1 Breach, 1 Garrison, 1 Haxion) | 46.3 | 47.7 |
+
+Gideon has 2 power, so he never sets off Sidious (needs 4 damage), and the only non-unique Imperial he can return is Prototype TIE Advanced. Single swaps are close to noise; do not buy cards only to replace him.
