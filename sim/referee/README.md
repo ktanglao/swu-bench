@@ -2,7 +2,7 @@
 
 [Karabast](https://github.com/SWU-Karabast/forceteki) is the open-source rules engine people play Star Wars: Unlimited on. It implements every card and has a test for each. The referee replays simulated games inside it and reports every action where the two engines disagree.
 
-Last run: December 30, 2026, on 21 games (7 pairings, 3 games each): 807 of 841 actions agree, 16 differ and 18 could not be run.
+Last run: December 30, 2026, on 156 games, one for every ordered pairing of the thirteen decks in `DECKS`: 6,128 of 6,355 actions agree (96.4%), 138 differ and 89 could not be run. That run came just before the ten fixes from the code reading below were merged in, so those are not counted in it. Most of what still differs is on the list under "What it can't check yet". The largest groups are IG-2000 and Ninth Sister (several targets at once), The First Legion's attack (a choice the referee can't answer), Boba Fett deployed as a pilot (the opponent assigns the damage), and Cunning Ploy and Nightfall (the board is compared before the attack they grant has ended).
 
 ## How it works
 
@@ -22,7 +22,7 @@ npm install --ignore-scripts && NODE_ENV=test node scripts/build-test.js   # abo
 KARABAST=$PWD ../swu-bench/sim/referee/run.sh "Lando:Vader,HemRed:Vader" 3
 ```
 
-Deck names are the keys of `DECKS` in `engine.js`. Three games of seven pairings take about five minutes. Results go to `/tmp/referee.json`, one entry per action: `result` is `match`, `mismatch` (with the differing fields) or `error` (the referee couldn't take the action).
+Deck names are the keys of `DECKS` in `engine.js`. A game takes about nine seconds; all 156 pairings take about 17 minutes as two runs side by side, each with half of the pairings and its own output file. Results go to `/tmp/referee.json`, one entry per action: `result` is `match`, `mismatch` (with the differing fields) or `error` (the referee couldn't take the action).
 
 Karabast is about 130 times slower per action than the simulator (2.5 ms against 19 microseconds), so it can check games but can't replace the engine for full runs.
 
@@ -38,6 +38,9 @@ Fixed in the simulator on December 30, 2026:
 - **Returning a unit to hand or deck** (I've Got A Bad Feeling, The Axe Forgets, New Tactics, Qui-Gon Jinn) left its upgrades nowhere. They now go to the discard pile, and the unit goes to its owner.
 - **Shadow of Stygeon Prime** exhausted the unit it was played on. It only stops the unit readying.
 - **Snub Fighter Squadron** skipped its 1 damage when the enemy had no space unit. It must deal it, so it now picks the friendly space unit it hurts least.
+- **Damage that isn't optional** was skipped when it had no enemy to hit. For cards read from their text, "deal N damage to a unit" without "you may" or "up to" now lands on the friendly unit it hurts least when there is nothing else.
+- **Darth Maul, Sith Revealed** could put both points of damage on one unit, or skip the second. The second now goes to a different unit, friendly if need be.
+- **Lost and Forgotten** healed nothing when the unit it defeated was General Grievous, whose "bases can't be healed" was still counted. The unit now leaves before the heal.
 
 ## Reading the code side by side
 
@@ -62,6 +65,7 @@ Still open, in rough order of effect: Condemn can't go on a leader unit and does
 
 - Choices of several cards at once (Pre Vizsla, IG-2000) and choices the opponent makes (Syril Karn). These show up as mismatches.
 - An upgrade played on an enemy unit is set up in Karabast as that unit's controller's card, so it lands in the wrong discard pile there.
-- States the simulator keeps as flags rather than cards (the upgrades above), which Karabast can't be set up with.
+- States the simulator keeps as flags rather than cards (the upgrades above), which Karabast can't be set up with. Upgrades on a base are set up: Verdant Fortress and the others the simulator counts in `fort` and `F`.
+- An attack granted by an event (Cunning Ploy, Nightfall) is sometimes still open in Karabast when the boards are compared, so the attacker shows its bonus there.
 - Random results: a card discarded at random, or a shuffle.
 - Whether the simulator chooses well. A match only means its result was a legal one.
