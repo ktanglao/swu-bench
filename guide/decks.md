@@ -170,3 +170,18 @@ Kyle's main deck with 2 Secessionist Convert and 1 Commander Pyre (his photo of 
 | 3 Corpo Thugs for 2 Moff Gideon and 1 0-0-0 | 54.5% |
 
 So don't sideboard. Corpo Thugs lowered the result in all 15 swaps tried in the first round (1,600 games each).
+
+### Zyan's Bossk: from 54 cards to 50
+
+His photo of December 31 shows 54 cards: the `zyan-bossk` list with 1 fewer War Juggernaut, and 1 more each of Wat Tambor, Inferno Squad and Frozen in Carbonite, plus 2 Breaking In. Stronger player, 7,700 games per version against the field, 1,400 against Kyle's Sidious:
+
+| Version | Single, field | Est. match | Against Sidious |
+| --- | --- | --- | --- |
+| All 54 | 36.7 | 43.7 | 38.1 |
+| Cut 2 Snub Fighter Squadron, 2 War Juggernaut | 40.3 | 45.1 | 41.2 |
+| Cut 2 Justifier, 2 Snub Fighter Squadron | 40.0 | 45.0 | 39.3 |
+| Cut 2 Sullustan Sapper, 2 War Juggernaut | 38.6 | 44.5 | 39.9 |
+| Cut 2 Hold For Questioning, 2 Wat Tambor | 38.5 | 44.4 | 39.4 |
+| Cut 2 Maim, 2 War Juggernaut | 38.2 | 44.3 | 39.3 |
+
+Recommended: the Snub Fighter and Juggernaut cut. The top two are a tie. Worst cards to cut in the first round: Shadow of Stygeon Prime, Adamant Ewoks, Commander Pyre. `inbox.json` still holds the older list.
