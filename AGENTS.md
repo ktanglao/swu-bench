@@ -116,7 +116,7 @@ In the face-off, `findSwap()` tries up to 14 swaps from cards you own (`tryList(
 
 ## Strategy guides
 
-`strat(id)` opens a guide full screen in the one dialog, reusing the deck pop-up's look (`.pk.sg`), so Back closes it. `guideOf(deck)` finds the guide by leader, and `stratBtn(deck)` puts a "Strategy guide" button on Deck and in the deck pop-up when there is one. Home has a slim row, `stratRow()`, that opens the list of guides (`stratList()`). To add a guide, add an entry to `STRATS` in `strategy.js`: it appears everywhere by itself. Matchup bars show estimated match wins or real records, never raw shares of games.
+`strat(id)` opens a guide full screen in the one dialog, reusing the deck pop-up's look (`.pk.sg`), so Back closes it. A guide with `vs` is for one matchup: it's listed with the others and linked from its leader's main guide, but never picked for a deck. `guideOf(deck)` finds the guide by leader, and `stratBtn(deck)` puts a "Strategy guide" button on Deck and in the deck pop-up when there is one. Home has a slim row, `stratRow()`, that opens the list of guides (`stratList()`). To add a guide, add an entry to `STRATS` in `strategy.js`: it appears everywhere by itself. Matchup bars show estimated match wins or real records, never raw shares of games.
 
 ## Aspect icons
 

@@ -9,6 +9,9 @@
 //   mtips, mnote   advice per opponent, and where the numbers come from
 //   side           [against, [[copies, id] to put in], [[copies, id] to take out], note]
 //   sidecards, snote   the whole sideboard, and a note on it
+// A guide for one matchup also has vs, the other leader's card id. It opens from the list and from the main guide for its leader,
+// never by itself on a deck. For these: combos is what to do about their cards, odds is [what happened, % of games won], and side
+// and sidecards can be left out, which leaves only snote.
 const STRATS=[
 {id:'sidious',by:'Kyle’s Sidious',name:'Darth Sidious',sub:'There Is No Mercy, on Origin Tree',leader:'HMW_011',base:'HMW_024',
  plan:'Remove a unit most rounds and keep hitting the base. Every hit of 4 or more damage adds 1 damage somewhere else.',
@@ -37,6 +40,29 @@ const STRATS=[
   ['Hemlock or Boba Fett',[[3,'ASH_171']],[[2,'ASH_097'],[1,'LAW_174']],'The best swap we tested. The gain is small.'],
   ['Bossk',[[3,'IC27_181'],[3,'HMW_143']],[[3,'LAW_175'],[3,'HMW_155']],'From an older test. Skip it if you’re already winning.']],
  sidecards:[[3,'ASH_171'],[3,'IC27_181'],[3,'HMW_143'],[1,'LAW_178']],snote:'Pegasus Tri-Wing takes the place of Corpo Thugs, which didn’t help in the bad matchups.'},
+{id:'sidious-rey',by:'Kyle’s Sidious and Nigel’s Rey',name:'Sidious against Rey',sub:'For playing Nigel’s Rey, In Balance',leader:'HMW_011',base:'HMW_024',vs:'IC27_002',
+ plan:'Nigel wants to block, heal and win late. Kill the units that matter, keep hitting his base, and don’t let the game drag.',
+ facts:[['60%','estimated match wins for you'],['68%','of simulated single games won'],['4','the round you pull ahead']],
+ hand:['Keep a hand with a unit for round 1 and another for round 2. You won 75% of games that started that way, and under 60% when you missed one.','Overgrowth is the best card to see early. It sets up round 4.','Go first if you can: 70% of games won, against 65% going second.'],
+ steps:[
+  ['Rounds 1 and 2','Play a unit in both','He starts slowly, so get attackers down before his Sentinels arrive.',['LAW_172','IC27_058','LAW_190']],
+  ['Round 4','Overgrowth, then deploy Sidious','Remove a unit, go up to 6 resources and deploy in the same round. You won 75% of games that way, against 67% when he came down in round 5.',['HMW_151','HMW_011']],
+  ['Round 6 or so','General Grievous turns off his healing','He deals 4 to the base and stops every heal in Nigel’s deck. He stops your Secessionist Convert’s healing too.',['HMW_159']],
+  ['After that','Close it out','Put half to three quarters of your attacks into the base. That won 81% of games. Mostly fighting units won far fewer.',['HMW_186','HMW_146']]],
+ combos:[
+  ['Finish units, don’t just hurt them',['IC27_002','HMW_011'],'Rey can only give Experience to a damaged unit. Use Sidious’s extra damage to finish something off or hit the base, not to scratch a healthy unit.'],
+  ['Kill whoever carries an upgrade',['ASH_135','LAW_129','LAW_168'],'You won 80% of games when he never played The Darksaber or Mastery, 64% after one upgrade and 53% after two or more. Save Haymaker for that unit.'],
+  ['Pop the Shield first',['ASH_029','HMW_011'],'Scorpenek arrives with a Shield. Spend Sidious’s 1 damage on it before the big hit.'],
+  ['Open Fire kills these two exactly',['IC27_136','IC27_075','ASH_072'],'Red Leader and Doctor Pershing both have 4 HP, as long as nothing has raised it.'],
+  ['Go around his Sentinels',['IC27_032','ASH_109','LAW_175'],'A Sentinel only guards its own arena. If the ground is blocked, attack in space, or the other way round.'],
+  ['Expect Lost and Forgotten',['LAW_133','LOF_091','HMW_011'],'From 6 resources he can defeat any unit that isn’t a leader. Put Craving Power on Sidious, where that can’t reach it.']],
+ tips:[
+  ['Watch for damaged units before Rey acts.','If one of his is hurt and still standing, she can grow it. That also turns on Cinta Kaz, Peppi Bow and Finn, who all get better with an upgrade.'],
+  ['Agree on one ruling first.','Haymaker and Overgrowth have your unit deal the damage. This guide counts that as damage you dealt, so it sets off Sidious. Check it with Nigel before you start.'],
+  ['Don’t slow down when you’re ahead on units.','With more units than Nigel at the start of round 5 you won 89% of games.']],
+ mnote:'From about 5,500 simulated games between these two lists, December 30, 2026. The simulated players aren’t experts, and this shows what went along with winning, not what caused it.',
+ odds:[['Units in rounds 1 and 2',75],['Only one of them',57],['Sidious in round 4',75],['Sidious in round 5',67],['No upgrades for Nigel',80],['Two or more upgrades',53],['Ahead on units, round 5',89],['Behind on units, round 5',53]],
+ snote:'Leave your deck as it is. Eight sideboard swaps were tried and none clearly helped, including Rogue-class Starfighter, Banking Clan Warship, Corpo Thugs and Persecutor.'},
 {id:'vader',by:'the tournament-winning',name:'Darth Vader',sub:'No One to Stop Us, on Otoh Gunga',leader:'IC27_001',base:'HMW_033',
  plan:'Play cheap units that reward you for dying, and sacrifice one to Vader every round. Steal or defeat their best unit, clear the board, and win late.',
  facts:[['1st','of 38, Milton Keynes qualifier, December 19'],['7','resources to deploy Vader'],['18 of 61','cards leave February 12']],
