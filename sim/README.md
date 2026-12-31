@@ -77,9 +77,9 @@ Checks after changing either file: run `node sim/golden.js`, play random decks o
 
 | Method | Log loss, lower is better | Average miss |
 | --- | --- | --- |
-| Raw simulated games, as matches | 0.770 | 17.7 points |
+| Raw simulated games, as matches | 0.757 | 16.8 points |
 | Saying 50% every time | 0.693 | 13.4 |
-| Fitted, on decks it never saw | 0.691 | 11.6 |
+| Fitted, on decks it never saw | 0.690 | 11.4 |
 | Sample size alone, the best possible | | about 8 |
 
 Earlier numbers were fitted to an older, smaller set of match records, so they don't compare directly: 0.693 and 12.4 after the first rules fixes, 0.692 and 12.3 before them. Those fixes made the rules right but the prediction no better, because units surviving under bonuses such as Victor Leader's makes Vader (JTL) stronger, and he was already the deck the simulator overrates most.
