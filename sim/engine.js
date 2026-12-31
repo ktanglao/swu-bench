@@ -238,7 +238,7 @@ function playUnit(g,s,d,o){const old=d.u&&g.P[s].us.find(u=>u.d.full==d.full&&re
  if(d.k.support)xatk(g,s,{sup:d.id,over:d.k.overwhelm,sab:d.k.saboteur,tw:d.raid},v=>v!==u);
  ambush(g,s,u);return u}
 /* Fett's Firespray, Settling the Score, lets Ambush attacks hit the base */
-function ambush(g,s,u,stay){if(!g.P[s].us.includes(u)||!kw(g,s,u,'ambush'))return;u.ex=0;let b,bv=.3;for(const t of targets(g,s,u,!g.P[s].us.some(v=>v.d.id=='HMW_053'))){const v=avalue(g,s,u,t);if(v>bv){bv=v;b=t}}if(b!==undefined)attack(g,s,u,b);else if(!stay)u.ex=1}
+function ambush(g,s,u,stay){if(!g.P[s].us.includes(u)||!kw(g,s,u,'ambush'))return;/* a unit that came in ready (Nightbrother's) stays ready when it declines its Ambush attack */const was=u.ex;u.ex=0;let b,bv=.3;for(const t of targets(g,s,u,!g.P[s].us.some(v=>v.d.id=='HMW_053'))){const v=avalue(g,s,u,t);if(v>bv){bv=v;b=t}}if(b!==undefined)attack(g,s,u,b);else if(!stay)u.ex=was}
 function pay(p,c){const k=Math.min(p.rd,c);p.rd-=k;p.cr-=c-k}
 const tax=(g,s)=>g.P[E(s)].us.some(u=>u.d.id=='IC27_043'&&u.ex)?3:0;
 function apply(g,a){const s=g.cur,p=g.P[s];g.att=null;g.dep=0;

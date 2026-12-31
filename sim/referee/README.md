@@ -2,7 +2,7 @@
 
 [Karabast](https://github.com/SWU-Karabast/forceteki) is the open-source rules engine people play Star Wars: Unlimited on. It implements every card and has a test for each. The referee replays simulated games inside it and reports every action where the two engines disagree.
 
-Last run: December 31, 2026, on 312 games, two for every ordered pairing of the thirteen decks in `DECKS` with a different seed and first player: 12,507 of 12,509 actions agree, and 310 games agree from the first action to the last. The two actions that differ are under "What it can't check yet". The day before, on the first game of each pairing only, it was 6,175 of 6,395 (96.6%) with 44 of 156 games agreeing throughout; the work in between is under "Run over every pairing".
+Last run: December 31, 2026, on 312 games, two for every ordered pairing of the thirteen decks in `DECKS` with a different seed and first player: 12,507 of 12,509 actions agree, and 310 games agree from the first action to the last. The two actions that differ are under "What it can't check yet". The day before, on the first game of each pairing only, it was 6,175 of 6,395 (96.6%) with 44 of 156 games agreeing throughout; the work in between is under "Run over every pairing". The group's four decks in `inbox.json` were then played twice against each of the thirteen and against each other (128 games): 4,770 of 4,772 actions agree and 126 games agree throughout.
 
 ## How it works
 
@@ -24,7 +24,7 @@ npm install --ignore-scripts && NODE_ENV=test node scripts/build-test.js   # abo
 KARABAST=$PWD ../swu-bench/sim/referee/run.sh "Lando:Vader,HemRed:Vader" 3
 ```
 
-Deck names are the keys of `DECKS` in `engine.js`. A game takes about nine seconds. Memory grows with every attempt, so run all 156 pairings in batches of about 13, two batches side by side, each with its own output file: two games of each pairing take about 35 minutes that way. `DEBUG="#1|6|play Ninth Sister"` prints every attempt for the actions whose game, round and name contain that text, when jasmine is run directly as `run.sh` does.
+A deck is a key of `DECKS` in `engine.js`, the `id` of a deck in `inbox.json` (`kyle-sidious-9:Vader`), or the start of a recommended deck's name with underscores for spaces (`Tarkin’s_fortress:Mace`). A game takes about nine seconds. Memory grows with every attempt, so run all 156 pairings in batches of about 13, two batches side by side, each with its own output file: two games of each pairing take about 35 minutes that way. `DEBUG="#1|6|play Ninth Sister"` prints every attempt for the actions whose game, round and name contain that text, when jasmine is run directly as `run.sh` does.
 
 Karabast is about 130 times slower per action than the simulator (2.5 ms against 19 microseconds), so it can check games but can't replace the engine for full runs.
 
@@ -64,8 +64,9 @@ On December 30, 2026 the referee was run on all 156 pairings and each group of d
 - **Supreme Leader Snoke** drew a card for a friendly unit that survived his damage and was defeated by something else straight after.
 - **General Grievous** went on blocking healing after he was defeated in the same blast as the unit that heals.
 - **A token carrying a leader pilot** was put in the discard pile when defeated.
+- **A unit that enters ready with Ambush** (one Nightbrother brings back from the discard pile) was exhausted when it had nothing worth attacking. It stays ready. Found with the group's decks.
 
-Fixed in the referee, which had been reporting these as differences: a Trait to name (The First Legion); choices several prompts deep (IG-2000, Ninth Sister, Plot cards, Cunning Ploy); upgrades that belong to the other player; upgrades on a base; captives; a unit moved to the ground (Blue Leader); a damaged vehicle that only survives through its leader pilot's HP; two bases with the same name; the same token on two units; healing to share out (Barriss Offee); random numbers used up by the referee's own look at each action, which made Lando's Credit come out differently; damage and Weakness tokens set up before the upgrade or pilot that keeps a unit alive; cards already picked from a search being clicked again; a card to name (Garindan); and long chains of choices, by steering toward what the simulator's result still needs.
+Fixed in the referee, which had been reporting these as differences: a Trait to name (The First Legion); choices several prompts deep (IG-2000, Ninth Sister, Plot cards, Cunning Ploy); upgrades that belong to the other player; upgrades on a base; captives; a unit moved to the ground (Blue Leader); a damaged vehicle that only survives through its leader pilot's HP; two bases with the same name; the same token on two units; healing to share out (Barriss Offee); random numbers used up by the referee's own look at each action, which made Lando's Credit come out differently; damage and Weakness tokens set up before the upgrade or pilot that keeps a unit alive; cards already picked from a search being clicked again; a card to name (Garindan); prompts where each card has its own buttons (Qui-Gon Jinn, Influencing Chance); T-6 Shuttle 1974's action; a unit that asks whether it attacks or uses its action; twins that differ only in power for the phase; and long chains of choices, by steering toward what the simulator's result still needs.
 
 ## Reading the code side by side
 
@@ -88,8 +89,8 @@ Still open, in rough order of effect: Condemn can't go on a leader unit and does
 
 ## What it can't check yet
 
-- **Boba Fett deployed as a pilot while a Plot card is played** (the two actions that still differ): Cinta Kaz from the resource row, an attack she grants, Boba's 4 damage to share out and indirect damage for the opponent to assign add up to more choices than 1,500 attempts cover. `DEEP=2500` settled one more of these before memory ran short.
+- **A leader deployed as a pilot while a Plot card is played** (the two actions that still differ among the thirteen decks, and one with the group's: Darth Vader with Lurking Snub Fighter and Garindan): Cinta Kaz from the resource row, an attack she grants, Boba's 4 damage to share out and indirect damage for the opponent to assign add up to more choices than 1,500 attempts cover. `DEEP=2500` settled one more of these before memory ran short.
 - **Cards that never came up.** 312 games is two per pairing. A card nobody drew, or a situation that didn't arise, hasn't been compared.
-- **Random results** that Karabast rolls itself, apart from deck order: a card discarded at random.
+- **Random results** that Karabast rolls itself, apart from deck order: a card discarded at random, and a card drawn straight after Annihilator shuffles a deck (the other action that differs with the group's decks).
 - **Whether the simulator chooses well.** A match only means its result was a legal one.
 - **The First Legion** names no Trait in the simulator, and Annihilator doesn't shuffle the deck it searches.

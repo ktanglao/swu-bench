@@ -108,7 +108,7 @@ No Glory, Only Results was found wrong on the way and is fixed, with nine more c
 
 ## Checked against Karabast
 
-`referee/` replays simulated games inside Karabast, the open-source rules engine, and compares the board after every action. On December 31, 2026, over two games of every ordered pairing of the thirteen decks (312 games), the two agreed on 12,507 of 12,509 actions, and 310 games agreed from start to finish. What it found and what it can't check yet are in [referee/README.md](referee/README.md). All 40 cards in the three most played Lando lists were also checked one by one against their text and behave as printed.
+`referee/` replays simulated games inside Karabast, the open-source rules engine, and compares the board after every action. On December 31, 2026, over two games of every ordered pairing of the thirteen decks (312 games), the two agreed on 12,507 of 12,509 actions, and 310 games agreed from start to finish. The group's four decks, played twice against each of the thirteen and each other (128 games), agreed on 4,770 of 4,772. What it found and what it can't check yet are in [referee/README.md](referee/README.md). All 40 cards in the three most played Lando lists were also checked one by one against their text and behave as printed.
 
 ## How far to trust it
 
