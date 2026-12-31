@@ -65,7 +65,7 @@ function units(q,g,s,c){if(q.it){const u=q.it=='u'?c.u:q.it=='d'?c.d||g.dfn:q.it
 const gain=(g,s,z,u,mut)=>{const v={...u};mut(v,z);const a=K.uval(g,z,u),b=rem(v)>0?K.uval(g,z,v):0;return(z==s?1:-1)*(b-a)*(u.lead&&rem(v)<=0?1.4:1)};
 function on(q,g,s,c,mut,act,o={}){let L=units(q,g,s,c);if(!L.length)return 0;
  if(q.n<99&&!q.it){const sg=z=>o.foe?z==s?-1:1:1;L=L.map(([z,u])=>[z,u,o.val?o.val(z,u):sg(z)*gain(g,s,z,u,mut)]).sort((a,b)=>b[2]-a[2]).filter((x,i)=>i<q.n&&(x[2]>1e-6||o.must&&!i))}
- if(!L.length)return 0;c.ts=L.map(x=>x[1]);c.t=c.ts[0];for(const[z,u]of L)act(z,u);return 1}
+ if(!L.length)return 0;c.ts=L.map(x=>x[1]);c.t=c.ts[0];if(L.length>1)K.atOnce(g,()=>{for(const[z,u]of L)act(z,u)});else act(L[0][0],L[0][1]);return 1}
 /* ---- amounts and conditions ---- */
 function amt(x){x=x.trim();let m;if(/^\d+$/.test(x))return()=>+x;if(/^(X|that (much|many|amount)|the (amount|damage) .*)$/i.test(x))return(g,s,c)=>c.n||0;
  if(m=x.match(/^twice (the number of .+)$/i)){const f=amt(m[1]);return f&&((g,s,c)=>2*f(g,s,c))}if(m=x.match(/^the number of (.+)$/i)&&0);

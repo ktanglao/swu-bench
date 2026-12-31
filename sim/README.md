@@ -2,7 +2,7 @@
 
 Plays full games between two decks to compare lists. It needs only Node (no packages) and reads the cards and decks straight from `../index.html`, so a deck added to the site can be simulated right away.
 
-Last run: December 30, 2026. 21 decks, 600 games per matchup, about 20 minutes on two cores after a 7-minute refit. Every script that plays many games uses all processor cores.
+Last run: December 31, 2026. 21 decks, 600 games per matchup, about 30 minutes on two cores after a 7-minute refit. Every script that plays many games uses all processor cores.
 
 **Every published number is an estimated match win rate**, not a raw share of games. See "From games to matches".
 
@@ -67,7 +67,7 @@ Checks after changing either file: run `node sim/golden.js`, play random decks o
 - `LOOK` in `engine.js` sets this: `k` actions checked, `m` how close to the best they must score, `d` reply and follow-up pairs, `b` how much the outcome counts against the score now. `LOOK='{"k":0}' node ...` turns it off and gives the old, faster player.
 - The score weighs base HP, each unit's power, HP and keywords, cards in hand and resources (`uval`, `side`, `score`, weights in `W`).
 - Random seeds are fixed, so the same code gives the same numbers.
-- Speed: about 18 ms a game with the look-ahead and 2 ms without, on one core. Each position the look-ahead tries (copy the game, play an action, score it) takes under 2 microseconds, so little is left to gain there; the remaining cost is how many positions it tries. Checking three actions instead of five (`k`) is about 30% faster and won 47.9% of 1,452 games against five, give or take 2.6, which is too close to call. Staying within 4 points of the best action instead of 8 (`m`) won 44.4% and is worse.
+- Speed: about 21 ms a game with the look-ahead and 2.4 ms without, on one core. The rules fixes of December 30 and 31 cost about a sixth of the speed gained before them: units now leave mid-attack and damage to several units waits for all of it to land. Each position the look-ahead tries (copy the game, play an action, score it) takes under 2 microseconds, so little is left to gain there; the remaining cost is how many positions it tries. Checking three actions instead of five (`k`) is about 30% faster and won 47.9% of 1,452 games against five, give or take 2.6, which is too close to call. Staying within 4 points of the best action instead of 8 (`m`) won 44.4% and is worse.
 
 ## From games to matches
 
@@ -108,7 +108,7 @@ No Glory, Only Results was found wrong on the way and is fixed, with nine more c
 
 ## Checked against Karabast
 
-`referee/` replays simulated games inside Karabast, the open-source rules engine, and compares the board after every action. On December 30, 2026, over one game of every ordered pairing of the thirteen decks (156 games), the two agreed on 6,366 of 6,398 actions (99.5%), and 140 games agreed from start to finish. What it found and what it can't check yet are in [referee/README.md](referee/README.md). All 40 cards in the three most played Lando lists were also checked one by one against their text and behave as printed.
+`referee/` replays simulated games inside Karabast, the open-source rules engine, and compares the board after every action. On December 31, 2026, over two games of every ordered pairing of the thirteen decks (312 games), the two agreed on 12,507 of 12,509 actions, and 310 games agreed from start to finish. What it found and what it can't check yet are in [referee/README.md](referee/README.md). All 40 cards in the three most played Lando lists were also checked one by one against their text and behave as printed.
 
 ## How far to trust it
 

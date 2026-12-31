@@ -2,14 +2,16 @@
 
 [Karabast](https://github.com/SWU-Karabast/forceteki) is the open-source rules engine people play Star Wars: Unlimited on. It implements every card and has a test for each. The referee replays simulated games inside it and reports every action where the two engines disagree.
 
-Last run: December 30, 2026, on 156 games, one for every ordered pairing of the thirteen decks in `DECKS`: 6,366 of 6,398 actions agree (99.5%), 17 differ and 15 could not be run. 140 of the 156 games agree from the first action to the last. Earlier the same day, before the work described under "Run over every pairing", it was 6,175 of 6,395 (96.6%) with 44 games agreeing throughout. What is left is listed under "What it can't check yet".
+Last run: December 31, 2026, on 312 games, two for every ordered pairing of the thirteen decks in `DECKS` with a different seed and first player: 12,507 of 12,509 actions agree, and 310 games agree from the first action to the last. The two actions that differ are under "What it can't check yet". The day before, on the first game of each pairing only, it was 6,175 of 6,395 (96.6%) with 44 of 156 games agreeing throughout; the work in between is under "Run over every pairing".
 
 ## How it works
 
 1. `engine.js` plays a game. For every action the referee keeps the board before it and the board after it.
 2. For each round, it builds the board at the start of the round in Karabast's test harness, then repeats the round's actions there one at a time. Replaying the round matters: cards such as Vader's leader ("if you attacked with a Vehicle this phase") or Hello There depend on what already happened.
-3. Karabast asks for choices the simulator makes by itself (targets, optional triggers, the order of triggers, Plot cards). The referee tries the possible answers, up to 400 attempts (`TRIES`), and the action passes when any of them gives the simulator's board. It tries the likeliest first: cards and bases the simulator's action changed, then buttons that say yes (Done, Trigger, Reveal), then other buttons, then the remaining cards. Where the simulator's action already fixes a choice (the attack target, deploying as a pilot, the unit an upgrade goes on), it takes that one. Damage to split is split the way the simulator's result shows it went, in three orders (surviving units, defeated units and bases first in turn), and healing to share out goes where damage came off.
+3. Karabast asks for choices the simulator makes by itself (targets, optional triggers, the order of triggers, Plot cards). The referee tries the possible answers, up to 400 attempts (`TRIES`) and then, if answers were left untried, 1,500 (`DEEP`). The action passes when any of them gives the simulator's board. It tries the likeliest first: a unit or base that still differs from the simulator's result (it should be gone, or carry more damage or fewer Shields), then cards the action moved, then buttons that say yes (Done, Trigger, Reveal), then other buttons, then the remaining cards. The same prompt reached with the same cards picked on the same board is explored once, whatever order they were clicked in. Where the simulator's action already fixes a choice (the attack target, deploying as a pilot, the unit an upgrade goes on), it takes that one, telling two units of one name apart by damage, exhaustion and upgrades. Damage to split is split the way the simulator's result shows it went, in five orders, and healing to share out goes where damage came off.
 4. Boards are compared on base damage, hand, discard pile, deck size, resources, credits, and every unit's power, remaining HP, exhaustion, upgrades, captives and whether it has lost its keywords. When Karabast ends the game, the action passes if the simulator ended it for the same player: Karabast stops there, while the simulator finishes what was under way.
+5. Some choices leave no mark on the board until later: which unit Yoda protected, which of two like units was picked. When an action differs, the latest earlier actions of the round that had a choice are answered another way that still gave the simulator's board, and the action is tried again.
+6. Karabast shuffles with its own dice, so after each action that agreed its decks are put in the simulator's order.
 5. After an action that doesn't match, the rest of that round starts again from the simulator's next board, marked `partial` in the output, because history before that point is lost.
 
 ## Running it
@@ -22,7 +24,7 @@ npm install --ignore-scripts && NODE_ENV=test node scripts/build-test.js   # abo
 KARABAST=$PWD ../swu-bench/sim/referee/run.sh "Lando:Vader,HemRed:Vader" 3
 ```
 
-Deck names are the keys of `DECKS` in `engine.js`. A game takes about nine seconds; all 156 pairings take about 20 minutes as two runs side by side, each with half of the pairings and its own output file. `DEBUG="|6|play Ninth Sister"` prints every attempt for the actions whose game, round and name contain that text, when jasmine is run directly as `run.sh` does. Results go to `/tmp/referee.json`, one entry per action: `result` is `match`, `mismatch` (with the differing fields) or `error` (the referee couldn't take the action).
+Deck names are the keys of `DECKS` in `engine.js`. A game takes about nine seconds. Memory grows with every attempt, so run all 156 pairings in batches of about 13, two batches side by side, each with its own output file: two games of each pairing take about 35 minutes that way. `DEBUG="#1|6|play Ninth Sister"` prints every attempt for the actions whose game, round and name contain that text, when jasmine is run directly as `run.sh` does.
 
 Karabast is about 130 times slower per action than the simulator (2.5 ms against 19 microseconds), so it can check games but can't replace the engine for full runs.
 
@@ -58,8 +60,12 @@ On December 30, 2026 the referee was run on all 156 pairings and each group of d
 - **Damage that isn't optional** was skipped when it had no enemy to hit. For cards read from their text, "deal N damage to a unit" without "you may" or "up to" now lands on the friendly unit it hurts least when there is nothing else.
 - **Darth Maul, Sith Revealed** could put both points of damage on one unit, or skip the second. The second now goes to a different unit, friendly if need be.
 - **Lost and Forgotten** healed nothing when the unit it defeated was General Grievous, whose "bases can't be healed" was still counted. The unit now leaves before the heal.
+- **Damage to several units at once** (Supreme Leader Snoke, K-2SO, War Juggernaut, Topple the Summit, and any text read as damage to several units) landed one unit at a time, so an ability set off by the first unit's damage could change what happened to the next. All of it lands first; what it sets off follows. Combat damage between attacker and defender works the same way: a Shield on the attacker is no longer knocked off by a trigger before the defender's damage arrives.
+- **Supreme Leader Snoke** drew a card for a friendly unit that survived his damage and was defeated by something else straight after.
+- **General Grievous** went on blocking healing after he was defeated in the same blast as the unit that heals.
+- **A token carrying a leader pilot** was put in the discard pile when defeated.
 
-Fixed in the referee, which had been reporting these as differences: a Trait to name (The First Legion); choices several prompts deep (IG-2000, Ninth Sister, Plot cards, Cunning Ploy); upgrades that belong to the other player; upgrades on a base; captives; a unit moved to the ground (Blue Leader); a damaged vehicle that only survives through its leader pilot's HP; two bases with the same name; the same token on two units; healing to share out (Barriss Offee); and random numbers used up by the referee's own look at each action, which made Lando's Credit come out differently.
+Fixed in the referee, which had been reporting these as differences: a Trait to name (The First Legion); choices several prompts deep (IG-2000, Ninth Sister, Plot cards, Cunning Ploy); upgrades that belong to the other player; upgrades on a base; captives; a unit moved to the ground (Blue Leader); a damaged vehicle that only survives through its leader pilot's HP; two bases with the same name; the same token on two units; healing to share out (Barriss Offee); random numbers used up by the referee's own look at each action, which made Lando's Credit come out differently; damage and Weakness tokens set up before the upgrade or pilot that keeps a unit alive; cards already picked from a search being clicked again; a card to name (Garindan); and long chains of choices, by steering toward what the simulator's result still needs.
 
 ## Reading the code side by side
 
@@ -82,13 +88,8 @@ Still open, in rough order of effect: Condemn can't go on a leader unit and does
 
 ## What it can't check yet
 
-The 19 actions that still differ, in 16 games. The first two groups were traced; the causes given for the others are the likeliest reading of the differences and have not all been confirmed:
-
-- **Boba Fett deployed as a pilot** (3) with a Plot card played at the same moment, and **Darth Vader, Any Methods Necessary** (2): too many choices in a row for 400 attempts.
-- **Karabast's test setup stops** on some boards (4): a unit kept alive only by another card's bonus is defeated while the board is still being built, and Stolen AT-Hauler waiting in a discard pile can't be set up as playable.
-- **Two units with the same name** (3): the referee can't tell which Mandalorian or Black Sun Patroller an earlier choice landed on, so a later action looks different.
-- **Effects for the phase that leave no mark on the board** (2): which unit Yoda, A Disturbing Puzzle chose, and one Doctor Hemlock attack with several such effects in force.
-- **Deck order after a search** (3): Karabast puts the rest of a searched deck back in random order, so the next card discarded from it can differ (Ninth Sister, Sabine Wren).
-- **Nightbrother and Bo-Katan Kryze** (2): not traced yet.
-
-Also not checked: random results such as a card discarded at random, and whether the simulator chooses well. A match only means its result was a legal one.
+- **Boba Fett deployed as a pilot while a Plot card is played** (the two actions that still differ): Cinta Kaz from the resource row, an attack she grants, Boba's 4 damage to share out and indirect damage for the opponent to assign add up to more choices than 1,500 attempts cover. `DEEP=2500` settled one more of these before memory ran short.
+- **Cards that never came up.** 312 games is two per pairing. A card nobody drew, or a situation that didn't arise, hasn't been compared.
+- **Random results** that Karabast rolls itself, apart from deck order: a card discarded at random.
+- **Whether the simulator chooses well.** A match only means its result was a legal one.
+- **The First Legion** names no Trait in the simulator, and Annihilator doesn't shuffle the deck it searches.
