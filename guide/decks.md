@@ -169,4 +169,4 @@ Kyle's main deck with 2 Secessionist Convert and 1 Commander Pyre (his photo of 
 | Old advice: 3 Rogue-class and 3 Warship for 3 Prototype TIE and 3 Dianoga | 60.8% |
 | 3 Corpo Thugs for 2 Moff Gideon and 1 0-0-0 | 54.5% |
 
-So don't sideboard. Corpo Thugs lowered the result in all 16 swaps tried in the first round (1,600 games each).
+So don't sideboard. Corpo Thugs lowered the result in all 15 swaps tried in the first round (1,600 games each).
