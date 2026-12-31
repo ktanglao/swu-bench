@@ -2,7 +2,7 @@
 
 Plays full games between two decks to compare lists. It needs only Node (no packages) and reads the cards and decks straight from `../index.html`, so a deck added to the site can be simulated right away.
 
-Last run: December 30, 2026. 21 decks, 600 games per matchup. The engine has since been made 1.8 times as fast without changing a single game (33 ms a game down to 18, measured with `golden.js --time`), and every script that plays many games now uses all processor cores.
+Last run: December 30, 2026. 21 decks, 600 games per matchup, about 20 minutes on two cores after a 7-minute refit. Every script that plays many games uses all processor cores.
 
 **Every published number is an estimated match win rate**, not a raw share of games. See "From games to matches".
 
@@ -73,11 +73,11 @@ Checks after changing either file: run `node sim/golden.js`, play random decks o
 
 `est()` in `engine.js` turns a share of simulated games into an estimated share of real best-of-three matches: first best of three, then a shrink (`slope`), then a small correction for each known deck (`deck`), all from `scale.json`.
 
-`fit.js` fits those to 55 real pairings (1,161 matches, from `games.json`) and tests them on decks left out of the fit. December 30, 2026, 500 games per pairing:
+`fit.js` fits those to 55 real pairings (1,161 matches, from `games.json`) and tests them on decks left out of the fit. December 30, 2026, 800 games per pairing:
 
 | Method | Log loss, lower is better | Average miss |
 | --- | --- | --- |
-| Raw simulated games, as matches | 0.773 | 17.7 points |
+| Raw simulated games, as matches | 0.770 | 17.7 points |
 | Saying 50% every time | 0.693 | 13.4 |
 | Fitted, on decks it never saw | 0.691 | 11.6 |
 | Sample size alone, the best possible | | about 8 |
