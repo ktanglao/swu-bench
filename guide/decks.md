@@ -185,3 +185,21 @@ His photo of December 31 shows 54 cards: the `zyan-bossk` list with 1 fewer War 
 | Cut 2 Maim, 2 War Juggernaut | 38.2 | 44.3 | 39.3 |
 
 Recommended: the Snub Fighter and Juggernaut cut. The top two are a tie. Worst cards to cut in the first round: Shadow of Stygeon Prime, Adamant Ewoks, Commander Pyre. `inbox.json` still holds the older list.
+
+### Zyan's Warrior: photo of January 1, 2027
+
+53 cards. New since `zyan-warrior-3`: 3 Greef Karga, 2 B1 Security Team, 2 Tusken Bantha Rider, 1 L3-37, and more Breaking In, Volley Fire and I've Got A Bad Feeling. Gone: both X-Wings, Infiltrator's Skill, Sabine Wren. Base not visible, taken as Jundland Wastes.
+
+Stronger player, single games / estimated matches against the field. Rows from different runs are only roughly comparable:
+
+| Version | Games | Single | Est. match |
+| --- | --- | --- | --- |
+| Old saved list | 1,540 | 18.2 | 33.3 |
+| All 53 | 1,540 | 22.6 | 35.7 |
+| A: cut 2 Broken Horn, 1 New Tactics | 7,480 | 25.4 | 37.8 |
+| B: cut 2 Broken Horn, 2 New Tactics, 2 Qui-Gon; add 3 Dune Sea Nomads | 7,480 | 29.3 | 39.8 |
+| B, keeping Qui-Gon and cutting 2 Black One | 4,180 | 29.1 | 39.8 |
+| B, and 2 Kanan Jarrus (IC27_121) for 2 Black One | 4,180 | 30.2 | 40.3 |
+| B, and 3 Canyon Frontrunner for 2 Gaderffii Stick and 1 L3-37 | 4,180 | 31.5 | 41.1 |
+
+Against Kyle's Sidious the last list won 51% of single games, B about 43%. Do not cut Tribubble Bongo Sub, Greef Karga, Tusken Bantha Rider or Sol. 331 other cards were screened with the faster player (commons and the owned rest). `inbox.json` still holds the older list.
